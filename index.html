@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LiveVibe</title>
+<meta name="description" content="LiveVibe: il passaporto dei tuoi concerti. Diario degli eventi, video, playlist ufficiali, mappa, badge e community.">
+<meta name="theme-color" content="#0b0911">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app" class="phone">
+  <main id="screen" class="screen"></main>
+  <div id="player" hidden></div>
+  <nav id="tabbar" class="tabbar" aria-label="Navigazione principale"></nav>
+  <div id="overlay" hidden></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/italy.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/screens-social.js"></script>
+<script src="js/screens-events.js"></script>
+<script src="js/screens-me.js"></script>
+<script>LV.app.init();</script>
+</body>
+</html>
