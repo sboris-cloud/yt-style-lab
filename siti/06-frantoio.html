@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frantoio Calìa, Bitonto</title>
+<meta name="description" content="Frantoio Calìa a Bitonto: olio extravergine di Coratina e Ogliarola, molitura per conto terzi da ottobre a dicembre, analisi pubblicate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano: contadino e preciso
+   IDEA il foglio d'analisi dell'olio e la bolla di molitura, i due documenti veri di un frantoio
+   PICTURE un ramo di ulivo con le olive che passano dal verde al nero, come la stagione da ottobre a dicembre; più sotto la resa che sale mentre i polifenoli scendono
+   COLOUR bianco calce, inchiostro #20231a, foglia #6f7d5e, argento #c3cbb5, olio nuovo #b6bd25, terra rossa #b4512e
+   TYPE Young Serif per i titoli, Public Sans per testo e numeri
+   LAYOUT laptop: titolo a sinistra, ramo che attraversa la destra; telefono: titolo, ramo, pulsanti */
+:root{color-scheme:light;--bg:#fff;--ink:#20231a;--mute:#5a5f4f;--leaf:#6f7d5e;--silver:#c3cbb5;--oil:#b6bd25;--terra:#b4512e;--pane:#f3f4ec;--rule:#dfe2d5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"Young Serif",serif;font-size:23px;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--terra)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px 20px;border-radius:999px}
+.btn:hover{background:var(--terra)}
+.btn.oil{background:var(--oil);color:var(--ink)}
+.btn.oil:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(40px,5vw,72px)}
+h1{font-size:clamp(42px,5vw,72px)}
+.hero p{font-size:19px;max-width:40ch;margin:22px 0 30px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ramo{display:block;width:100%;height:auto}
+.stag{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:4px 4% 0 4%}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(36px,4vw,56px);margin-bottom:16px}
+.lead{font-size:19px;color:var(--mute);max-width:60ch;margin:0 0 40px}
+.oli{background:var(--pane)}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.olio{background:#fff;padding:26px;display:flex;flex-direction:column}
+.olio h3{font-size:30px}
+.olio .cult{color:var(--mute);font-size:15px;margin:6px 0 16px}
+.olio p{margin:0 0 16px;font-size:16px}
+.an{margin:0 0 18px;display:grid;grid-template-columns:auto auto;gap:0;font-size:15px;border-top:2px solid var(--ink)}
+.an dt,.an dd{padding:8px 0;border-bottom:1px solid var(--rule);margin:0}
+.an dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.olio .prezzi{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700}
+.olio .prezzi span{white-space:nowrap}
+.olio .prezzi small{font-weight:400;color:var(--mute)}
+.lotto{font-size:14px;color:var(--mute);margin-top:18px}
+.cg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.righe{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:center;font-variant-numeric:tabular-nums}
+.righe .h{font-size:14px;color:var(--mute);font-weight:500;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.righe .d{font-weight:500;white-space:nowrap;font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;white-space:nowrap}
+.bar i{display:block;height:18px;border-radius:2px}
+.bar.pf i{background:var(--leaf)}
+.bar.rs i{background:var(--oil)}
+.cg .nota{font-size:15.5px;color:var(--mute);margin:0}
+.terzi{background:var(--ink);color:#eef0e4}
+.terzi h2{color:#fff}
+.terzi .lead{color:#c8ccb8}
+.tg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.passi{list-style:none;margin:0;padding:0}
+.passi li{padding:16px 0;border-top:1px solid #4a4e3e}
+.passi b{display:block;color:#fff;font-size:18px}
+.passi span{color:#c8ccb8}
+.bolla{background:#f7f5ea;color:var(--ink);padding:24px;font-size:15px;transform:rotate(1deg)}
+.bolla h3{font-size:22px;margin-bottom:4px}
+.bolla .sub{color:var(--mute);margin:0 0 14px}
+.bolla dl{display:grid;grid-template-columns:auto auto;margin:0;border-top:1px dashed #9a9a86}
+.bolla dt,.bolla dd{margin:0;padding:8px 0;border-bottom:1px dashed #c9c7b4}
+.bolla dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bolla dl>:nth-last-child(-n+2){font-size:18px;border-bottom:0}
+.tar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.tar b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:34px;color:var(--oil);line-height:1.1}
+.tar span{color:#c8ccb8;font-size:15px}
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.vg h3{font-size:28px;margin-bottom:8px}
+.vg p{color:var(--mute);margin:0 0 12px}
+.vg .pr{font-weight:700;color:var(--ink)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.cg,.tg,.vg{grid-template-columns:minmax(0,1fr)}.og{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.tar{grid-template-columns:minmax(0,1fr);gap:12px}.righe{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.bar{font-size:13px}.bar i{height:14px}.stag{margin:0 2%}.hero p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Frantoio Calìa</a><nav><a href="#oli">Gli oli</a><a href="#olive">Porta le tue olive</a><a href="#visite">Visite</a><a class="btn" href="#acquista">Acquista</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Olio di Coratina, molito entro sei ore dalla raccolta</h1>
+      <p>Frantoio di famiglia a Bitonto dal 1962. Da ottobre a dicembre maciniamo le olive dei nostri ulivi e quelle di chi ce le porta.</p>
+      <div class="cta"><a class="btn oil" href="#acquista">Olio nuovo 2026</a><a class="btn" href="#olive">Porta le tue olive</a></div>
+    </div>
+    <div>
+      <svg class="ramo" id="ramo" viewBox="0 0 760 470" role="img" aria-label="Ramo di ulivo con olive che passano dal verde al nero da sinistra a destra"></svg>
+      <div class="stag"><span>ottobre</span><span>novembre</span><span>dicembre</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="oli" id="oli">
+  <div class="w">
+    <h2>Tre oli, con le analisi</h2>
+    <p class="lead">Ogni lotto viene analizzato da un laboratorio esterno. Pubblichiamo i numeri perché dicono più degli aggettivi: acidità bassa vuol dire olive sane, polifenoli alti vuol dire amaro, piccante e un olio che dura.</p>
+    <div class="og">
+      <div class="olio"><h3>Primo Ottobre</h3><span class="cult">Coratina, raccolta 6–18 ottobre</span><p>Amaro e piccante, erba tagliata e carciofo. Per legumi, verdure cotte, carne alla brace.</p>
+        <dl class="an"><dt>Acidità</dt><dd>0,16 %</dd><dt>Polifenoli</dt><dd>842 mg/kg</dd><dt>Perossidi</dt><dd>5,1 meq O₂/kg</dd></dl>
+        <div class="prezzi"><span>0,5 l <small>19 €</small></span></div></div>
+      <div class="olio"><h3>Calìa</h3><span class="cult">Coratina e Ogliarola, fine ottobre–novembre</span><p>L'olio di tutti i giorni a casa nostra. Fruttato medio, mandorla verde, piccante equilibrato.</p>
+        <dl class="an"><dt>Acidità</dt><dd>0,21 %</dd><dt>Polifenoli</dt><dd>548 mg/kg</dd><dt>Perossidi</dt><dd>6,4 meq O₂/kg</dd></dl>
+        <div class="prezzi"><span>0,75 l <small>16 €</small></span><span>3 l latta <small>46 €</small></span><span>5 l latta <small>72 €</small></span></div></div>
+      <div class="olio"><h3>Ogliarola</h3><span class="cult">Ogliarola barese, novembre</span><p>Dolce, poco amaro, mela e mandorla. Per il pesce crudo, la mozzarella, i bambini.</p>
+        <dl class="an"><dt>Acidità</dt><dd>0,24 %</dd><dt>Polifenoli</dt><dd>312 mg/kg</dd><dt>Perossidi</dt><dd>6,9 meq O₂/kg</dd></dl>
+        <div class="prezzi"><span>0,5 l <small>14 €</small></span></div></div>
+    </div>
+    <p class="lotto">Campagna olearia 2026/27. Limite di legge per l'extravergine: acidità fino a 0,8 %, perossidi fino a 20 meq O₂/kg.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w cg">
+    <div>
+      <h2>Raccogliere presto costa di più</h2>
+      <p class="lead" style="margin-bottom:20px">A ottobre le olive sono verdi e danno poco olio, ma è l'olio più ricco di polifenoli. A dicembre ne danno quasi il doppio, più dolce e meno longevo. È la scelta che fa ogni frantoio, e il motivo per cui l'olio precoce costa di più.</p>
+      <p class="nota">Le nostre Coratine, campagna 2026: misure alla molitura.</p>
+    </div>
+    <div class="righe" id="righe" role="table" aria-label="Polifenoli e resa in olio per settimana di raccolta">
+      <span class="h">Raccolta</span><span class="h">Polifenoli, mg/kg</span><span class="h">Resa in olio</span>
+    </div>
+  </div>
+</section>
+
+<section class="terzi" id="olive">
+  <div class="w">
+    <h2>Porta le tue olive</h2>
+    <p class="lead">Se avete degli ulivi, maciniamo le vostre olive separate da quelle degli altri e l'olio ve lo portate a casa il giorno stesso.</p>
+    <div class="tg">
+      <ol class="passi">
+        <li><b>Prenotate il turno</b><span>Al telefono o su WhatsApp, almeno il giorno prima. In stagione siamo aperti dal lunedì al sabato, dalle 7 alle 19.</span></li>
+        <li><b>Portate le olive entro 48 ore dalla raccolta</b><span>In cassette forate, non in sacchi: le olive devono respirare. Minimo 2 quintali.</span></li>
+        <li><b>Assistete alla molitura</b><span>Ciclo continuo a due fasi, gramolatura sotto i 27 °C. Circa un'ora e mezza per 5 quintali.</span></li>
+        <li><b>Ritirate l'olio con la bolla</b><span>Nei vostri contenitori in acciaio, o nei nostri fusti inox da 50 litri a 45 €.</span></li>
+      </ol>
+      <div class="bolla" aria-label="Esempio di bolla di molitura">
+        <h3>Bolla di molitura</h3><p class="sub">Esempio, 14 novembre 2026</p>
+        <dl><dt>Olive conferite</dt><dd>520 kg</dd><dt>Varietà</dt><dd>Coratina</dd><dt>Resa</dt><dd>15,8 %</dd><dt>Olio ottenuto</dt><dd>82,2 kg</dd><dt>Litri, a 0,916 kg/l</dt><dd>89,7 l</dd><dt>Molitura, 5,2 q × 18 €</dt><dd>93,60 €</dd></dl>
+      </div>
+    </div>
+    <div class="tar">
+      <p><b>18 € al quintale</b><span>molitura, IVA esclusa; 16 € sopra i 20 quintali</span></p>
+      <p><b>14–19 %</b><span>la resa media della Coratina in stagione, da ottobre a dicembre</span></p>
+      <p><b>Il giorno stesso</b><span>ritirate l'olio, già filtrato se lo chiedete</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="w vg">
+    <div><h3>Il frantoio in funzione</h3><p>Il sabato mattina in stagione, alle 10: vedete la molitura dall'arrivo delle olive all'olio che esce dal separatore, e lo assaggiate su pane caldo di Bitonto.</p><p class="pr">12 € a persona, un'ora</p></div>
+    <div id="acquista"><h3>Comprare l'olio</h3><p>In frantoio tutto l'anno, dal lunedì al sabato. Spediamo in Italia in 48 ore; l'olio nuovo parte dalla prima settimana di novembre.</p><p class="pr">Spedizione gratuita sopra i 60 €. Telefono e WhatsApp +39 080 000 1962</p></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Frantoio Calìa, strada vicinale Torre Calìa 4, 70032 Bitonto (BA)</span><span>P.IVA 00000000000</span><span>Sito di esempio: azienda inventata, analisi verosimili.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Frantoio</a>
+<script>
+{
+  const s=document.getElementById('ramo');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const P=t=>{const x=24+t*710,y=430-t*330-Math.sin(t*Math.PI)*80;return[x,y]};
+  const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const fasi=[[143,170,58],[176,168,52],[122,58,84],[44,29,36]];
+  const colore=t=>{const k=Math.min(2.999,t*3),i=Math.floor(k);return`rgb(${lerp(fasi[i],fasi[i+1],k-i).join(',')})`};
+  let stem='';for(let i=0;i<=60;i++){const p=P(i/60);stem+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+  let foglie='',olive='';
+  for(let i=0;i<48;i++){const t=.02+i/48*.97,p=P(t),q=P(t+.01),ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI,side=i%2?1:-1,L=88+rnd()*46,W=13+rnd()*6,a=ang+side*(30+rnd()*30);
+    foglie+=`<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M0 0Q${L*.45} ${-W} ${L} 0Q${L*.45} ${W} 0 0Z" fill="${rnd()>.5?'#6f7d5e':'#c3cbb5'}"/><path d="M2 0H${L*.92}" stroke="${'#55634a'}" stroke-width=".8" opacity=".6"/></g>`}
+  for(let i=0;i<19;i++){const t=.05+i/19*.92+rnd()*.02,p=P(t),side=i%2?1:-1,dx=(8+rnd()*12)*side,dy=24+rnd()*14;
+    olive+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${(p[0]+dx/2).toFixed(1)} ${(p[1]+dy/2).toFixed(1)} ${(p[0]+dx).toFixed(1)} ${(p[1]+dy).toFixed(1)}" stroke="#55634a" stroke-width="1.6" fill="none"/><ellipse cx="${(p[0]+dx).toFixed(1)}" cy="${(p[1]+dy+13).toFixed(1)}" rx="13" ry="18" fill="${colore(t)}"/><ellipse cx="${(p[0]+dx-4).toFixed(1)}" cy="${(p[1]+dy+7).toFixed(1)}" rx="3.5" ry="5.5" fill="#fff" opacity=".35"/>`}
+  s.innerHTML=`<path d="${stem}" fill="none" stroke="#4a4a36" stroke-width="6" stroke-linecap="round"/>${foglie}${olive}`;
+
+  const dati=[['6 ott',882,11.6],['20 ott',794,13.1],['3 nov',679,14.8],['17 nov',561,16.2],['1 dic',448,17.6],['15 dic',356,18.7]];
+  document.getElementById('righe').insertAdjacentHTML('beforeend',dati.map(d=>`<span class="d" role="cell">${d[0]}</span><span class="bar pf" role="cell"><i style="width:${(d[1]/900*72).toFixed(1)}%"></i>${d[1]}</span><span class="bar rs" role="cell"><i style="width:${(d[2]/20*72).toFixed(1)}%"></i>${d[2].toString().replace('.',',')} %</span>`).join(''));
+}
+</script>
+</body>
+</html>
