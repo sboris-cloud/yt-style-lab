@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forno Ventura, Torino</title>
+<meta name="description" content="Forno Ventura, pane a lievito madre a Torino: orari delle infornate, prezzi al chilo, due negozi a San Salvario e Vanchiglia, consegne a ristoranti e bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano: forno di quartiere, caldo e pratico
+   IDEA la lavagna delle infornate appesa dietro al bancone
+   PICTURE lo scaffale del pane disegnato: biova, filone, pagnotta, grissini, focaccia, cornetto; sotto, subito, gli orari di oggi con l'infornata che sta per uscire
+   COLOUR bianco farina, carta da pane #c99c66, crosta #3a2414, blu Savoia #1f3f8f come accento
+   TYPE Archivo largo e nerissimo per l'insegna, Newsreader per il testo
+   LAYOUT laptop: titolo sopra, scaffale su tutta la larghezza, infornate subito sotto; telefono: titolo, scaffale su due file, infornate */
+:root{color-scheme:light;--bg:#fff;--ink:#2e1c10;--mute:#6a5646;--kraft:#c99c66;--kraft2:#e9d3b2;--crust:#3a2414;--blue:#1f3f8f;--rule:#ead9c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.sans{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.02em;line-height:1;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0;font-family:Archivo,sans-serif}
+.logo{font-weight:900;font-stretch:125%;font-size:21px;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:26px;align-items:center;font-weight:600;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font:700 16px Archivo,sans-serif;padding:13px 20px;border-radius:6px}
+.btn:hover{background:var(--crust)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;align-items:end;padding-block:clamp(28px,4vw,52px) 26px}
+h1{font-size:clamp(40px,5.4vw,78px);font-weight:900}
+.intro p{margin:0;font-size:19px;color:var(--mute)}
+.scaffale{background:var(--kraft2)}
+.pani{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px;padding-top:28px;border-bottom:14px solid var(--crust)}
+.pane{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pane svg{width:100%;height:120px;display:block}
+.pane b{font-family:Archivo,sans-serif;font-size:16px;margin-top:10px}
+.pane span{font-size:15px;color:var(--mute);margin-bottom:14px}
+.infornate{padding-block:clamp(40px,5vw,72px)}
+.ig{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px)}
+h2{font-size:clamp(32px,3.6vw,50px);font-weight:900;margin-bottom:14px}
+.lead{font-size:19px;color:var(--mute);margin:0 0 20px;max-width:56ch}
+.ora{display:inline-block;font:600 15px Archivo,sans-serif;background:var(--kraft2);padding:8px 12px;border-radius:6px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:8.8em minmax(0,1fr) auto;gap:6px 22px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink)}
+.lista time{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em}
+.lista b{font-family:Archivo,sans-serif;font-size:19px;display:block}
+.lista p{margin:2px 0 0;color:var(--mute)}
+.stato{font:700 14px Archivo,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;align-self:center}
+.stato.dopo{background:var(--blue);color:#fff}
+.stato.fatto{background:var(--kraft2);color:var(--mute)}
+.prezzi{background:var(--crust);color:#f6e9d6}
+.prezzi h2{color:#fff}
+.prezzi .lead{color:#dcc6a8}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.pg div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #5d4330}
+.pg b{font-family:Archivo,sans-serif;font-size:18px;color:#fff;display:block}
+.pg small{color:#cdb595;font-size:15.5px}
+.pg em{font-style:normal;font-family:Archivo,sans-serif;font-weight:700;white-space:nowrap;color:#fff}
+.mulini{margin-top:26px;color:#dcc6a8;font-size:16px;max-width:70ch}
+.negozi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.neg{background:var(--kraft2);padding:28px}
+.neg h3{font-size:28px;font-weight:900;margin-bottom:6px}
+.neg .ind{color:var(--mute);margin:0 0 14px}
+.neg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-family:Archivo,sans-serif;font-size:16px}
+.neg dd{margin:0}
+.b2b{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start;border-top:2px solid var(--ink);padding-top:40px}
+.b2b ul{margin:0;padding:0;list-style:none}
+.b2b li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.ieri{margin-top:40px;background:var(--blue);color:#fff;padding:22px 26px;font-size:18px;border-radius:6px}
+.ieri b{font-family:Archivo,sans-serif}
+section{padding-block:clamp(48px,6vw,96px)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.intro,.ig,.b2b{grid-template-columns:minmax(0,1fr)}.pani{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:0}.pane{border-bottom:12px solid var(--crust);margin-bottom:18px}.pg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.negozi{grid-template-columns:minmax(0,1fr)}.pane svg{height:84px}.lista li{grid-template-columns:6.6em minmax(0,1fr)}.lista time{font-size:30px}.stato{grid-column:2;justify-self:start}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Forno Ventura</a><nav><a href="#infornate">Infornate</a><a href="#prezzi">Il pane</a><a href="#negozi">Negozi</a><a class="btn" href="#ristoranti">Per ristoranti</a></nav></header>
+  <div class="intro">
+    <h1>Pane a lievito madre, sfornato quattro volte al giorno</h1>
+    <p>Due forni a Torino, a San Salvario e in Vanchiglia. Farine piemontesi macinate a pietra, impasti che riposano una notte intera.</p>
+  </div>
+</div>
+<div class="scaffale">
+  <div class="w">
+    <div class="pani" aria-label="Lo scaffale del pane">
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><defs><radialGradient id="cr1" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e8b46c"/><stop offset=".7" stop-color="#b9772f"/><stop offset="1" stop-color="#7d4a1d"/></radialGradient></defs><ellipse cx="80" cy="114" rx="66" ry="5" fill="#3a2414" opacity=".25"/><path d="M14 112c0-40 28-62 66-62s66 22 66 62z" fill="url(#cr1)"/><path d="M40 82c14-10 28-14 40-14s26 4 40 14" stroke="#f3d29a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>Biova</b><span>la piemontese</span></div>
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="74" ry="5" fill="#3a2414" opacity=".25"/><path d="M8 112c0-22 20-36 72-36s72 14 72 36z" fill="url(#cr1)"/><path d="M34 98l16-14M64 96l16-14M94 96l16-14M122 98l14-12" stroke="#f3d29a" stroke-width="4.5" stroke-linecap="round"/></svg><b>Filone</b><span>di tipo 1</span></div>
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="60" ry="5" fill="#3a2414" opacity=".25"/><path d="M22 112c0-50 24-76 58-76s58 26 58 76z" fill="#8a5326"/><path d="M22 112c0-50 24-76 58-76s58 26 58 76z" fill="url(#cr1)" opacity=".8"/><path d="M80 52v44M58 74h44" stroke="#f0d6a6" stroke-width="5" stroke-linecap="round"/></svg><b>Pagnotta</b><span>di segale</span></div>
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="50" ry="5" fill="#3a2414" opacity=".25"/><g stroke-linecap="round" stroke-width="5"><path d="M50 112L62 18" stroke="#d29a52"/><path d="M60 112L70 14" stroke="#c48a45"/><path d="M70 112L78 20" stroke="#dba965"/><path d="M80 112L84 12" stroke="#c88e48"/><path d="M90 112L92 18" stroke="#d6a05a"/><path d="M100 112L100 14" stroke="#c48a45"/><path d="M110 112L106 22" stroke="#dba965"/></g><rect x="52" y="74" width="58" height="10" rx="2" fill="#1f3f8f"/></svg><b>Grissini</b><span>stirati a mano</span></div>
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="70" ry="5" fill="#3a2414" opacity=".25"/><rect x="12" y="84" width="136" height="28" rx="5" fill="#d9a352"/><rect x="12" y="84" width="136" height="9" rx="4" fill="#ecc278"/><g fill="#b7782f"><circle cx="34" cy="98" r="3.5"/><circle cx="58" cy="102" r="3.5"/><circle cx="82" cy="97" r="3.5"/><circle cx="106" cy="102" r="3.5"/><circle cx="128" cy="97" r="3.5"/><circle cx="46" cy="106" r="3"/><circle cx="94" cy="107" r="3"/><circle cx="118" cy="107" r="3"/></g></svg><b>Focaccia</b><span>alta, all'olio</span></div>
+      <div class="pane"><svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="58" ry="5" fill="#3a2414" opacity=".25"/><path d="M24 108c10-36 34-56 56-56s46 20 56 56c-14-8-24-10-30-6-8-14-16-20-26-20s-18 6-26 20c-6-4-16-2-30 6z" fill="url(#cr1)"/><path d="M58 98c6-12 14-18 22-18s16 6 22 18" stroke="#f3d29a" stroke-width="3" fill="none"/><path d="M42 104c4-8 8-12 12-14M118 104c-4-8-8-12-12-14" stroke="#f3d29a" stroke-width="3" fill="none"/></svg><b>Cornetto</b><span>al burro</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="infornate" id="infornate">
+  <div class="w ig">
+    <div>
+      <h2>Le infornate di oggi</h2>
+      <p class="lead">Uguali nei due negozi, dal martedì al sabato. La domenica solo le prime due.</p>
+      <span class="ora" id="ora">Orario di Torino</span>
+    </div>
+    <ol class="lista" id="lista">
+      <li data-h="6.5"><time>6:30</time><div><b>Biova, filoni, pagnotte</b><p>Il pane del mattino, ancora tiepido quando apriamo alle 7.</p></div><span class="stato"></span></li>
+      <li data-h="8"><time>8:00</time><div><b>Cornetti al burro e girelle</b><p>Burro di centrifuga piemontese, sfogliati il giorno prima.</p></div><span class="stato"></span></li>
+      <li data-h="11.5"><time>11:30</time><div><b>Focaccia e pizza al padellino</b><p>La focaccia alta all'olio e la pizza al padellino, come nelle piole torinesi.</p></div><span class="stato"></span></li>
+      <li data-h="16.5"><time>16:30</time><div><b>Seconda infornata di pane e grissini</b><p>Per chi esce dal lavoro e il pane lo vuole caldo per cena.</p></div><span class="stato"></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="prezzi" id="prezzi">
+  <div class="w">
+    <h2>Il pane, al chilo</h2>
+    <p class="lead">Si vende a peso, anche a mezzo pane. Ogni impasto lievita almeno diciotto ore.</p>
+    <div class="pg">
+      <div><span><b>Biova</b><small>Grano tenero tipo 1, crosta sottile</small></span><em>4,80 €/kg</em></div>
+      <div><span><b>Filone di tipo 1</b><small>Il più venduto, mollica aperta</small></span><em>5,60 €/kg</em></div>
+      <div><span><b>Integrale di tipo 2</b><small>Macinato a pietra, dura una settimana</small></span><em>6,40 €/kg</em></div>
+      <div><span><b>Pagnotta di segale</b><small>Segale 70%, con semi di finocchio</small></span><em>7,20 €/kg</em></div>
+      <div><span><b>Grissini stirati</b><small>Allungati a mano, uno per uno</small></span><em>18 €/kg</em></div>
+      <div><span><b>Focaccia all'olio</b><small>Olio extravergine ligure</small></span><em>16 €/kg</em></div>
+      <div><span><b>Pizza al padellino</b><small>Margherita, a pezzo</small></span><em>3,50 €</em></div>
+      <div><span><b>Cornetto al burro</b><small>Anche integrale o alla crema</small></span><em>1,60 €</em></div>
+    </div>
+    <p class="mulini">Le farine arrivano da due mulini a pietra, uno nel Cuneese e uno nel Canavese. Ogni sacco ha la data di macinatura: le usiamo entro un mese.</p>
+  </div>
+</section>
+
+<section id="negozi">
+  <div class="w">
+    <h2>I due negozi</h2>
+    <p class="lead">Stesso pane, stessi orari, stesso forno a vista.</p>
+    <div class="negozi">
+      <div class="neg"><h3>San Salvario</h3><p class="ind">Via Belfiore 23, angolo via Saluzzo. Tram 9 e 18.</p><dl><dt>Mar–Sab</dt><dd>7:00–19:30</dd><dt>Domenica</dt><dd>8:00–13:00</dd><dt>Lunedì</dt><dd>chiuso</dd><dt>Telefono</dt><dd>011 000 2331</dd></dl></div>
+      <div class="neg"><h3>Vanchiglia</h3><p class="ind">Via Vanchiglia 12, vicino a Palazzo Nuovo. Bus 55 e 68.</p><dl><dt>Mar–Sab</dt><dd>7:00–19:30</dd><dt>Domenica</dt><dd>8:00–13:00</dd><dt>Lunedì</dt><dd>chiuso</dd><dt>Telefono</dt><dd>011 000 2332</dd></dl></div>
+    </div>
+    <p class="ieri"><b>Il pane della sera.</b> Quello che resta alle 19 lo vendiamo a metà prezzo; il resto lo ritira ogni sera la mensa di quartiere di San Salvario.</p>
+  </div>
+</section>
+
+<section id="ristoranti" style="padding-top:0">
+  <div class="w b2b">
+    <div>
+      <h2>Per ristoranti, bar e piole</h2>
+      <p class="lead">Consegniamo ogni mattina in città entro le 7, con il nostro furgone. Ordini entro le 14 del giorno prima.</p>
+      <a class="btn" href="#ristoranti">ordini@fornoventura.it</a>
+    </div>
+    <ul>
+      <li>Minimo d'ordine 30 € a consegna, consegna gratuita</li>
+      <li>Pani su misura per il vostro menu, anche pane da hamburger e panini da tramezzino</li>
+      <li>Fattura mensile, pagamento a 30 giorni</li>
+      <li>Prova gratuita di una settimana prima di decidere</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="w"><span>Forno Ventura snc, via Belfiore 23, 10125 Torino</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Forno</a>
+<script>
+{
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})),h=now.getHours()+now.getMinutes()/60;
+  document.getElementById('ora').textContent='A Torino sono le '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  let prossima=null;
+  document.querySelectorAll('#lista li').forEach(li=>{const t=+li.dataset.h,s=li.querySelector('.stato');
+    if(h>=t&&h<t+1.5){s.textContent='appena sfornato';s.className='stato dopo'}
+    else if(h>=t+1.5){s.textContent='già uscito';s.className='stato fatto'}
+    else if(!prossima){prossima=li;const m=Math.round((t-h)*60);s.textContent=m<=90?`tra ${m} minuti`:'la prossima';s.className='stato dopo'}
+  });
+  if(h>=18){document.querySelectorAll('#lista .stato').forEach((s,i)=>{s.textContent=i?'':'domani mattina';s.className=i?'stato':'stato dopo'})}
+}
+</script>
+</body>
+</html>
