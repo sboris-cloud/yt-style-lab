@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tenuta Sciarelle, vini dell'Etna nord</title>
+<meta name="description" content="Tenuta Sciarelle, undici ettari tra 650 e 900 metri sul versante nord dell'Etna. Quattro vini, visite in cantina su prenotazione.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: minerale, a voce bassa
+   IDEA il vulcano come mappa: le curve di livello del versante nord, con le vigne alla loro quota
+   PICTURE carta topografica disegnata a tutto schermo, il cratere fuori campo in alto a destra, tre vigne segnate in rosso lava
+   COLOUR basalto #141210, cenere #e3ddd2, grigio lapillo #8f877c, lava #e0532e
+   TYPE Gloock per i titoli, Archivo per testo e dati
+   LAYOUT laptop: carta a tutto schermo, titolo nell'angolo in alto a sinistra; telefono: carta alta 80svh con il titolo sopra */
+:root{color-scheme:dark;--bg:#141210;--bg2:#1d1a17;--ink:#e3ddd2;--mute:#9a9288;--lava:#e0532e;--rule:#3a352f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0}
+.hero{position:relative;height:min(100svh,960px);min-height:620px}
+.carta{position:absolute;inset:0}
+.carta svg{position:absolute;inset:0;width:100%;height:100%}
+.carta text{font:500 13px Archivo,sans-serif;fill:#8f877c}
+.carta .v{font-size:14px;font-weight:700;fill:#e3ddd2}
+.carta .q{fill:#e0532e;font-weight:700}
+.hero .w{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(24px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:Gloock,serif;font-size:24px;text-decoration:none}
+nav{display:flex;gap:28px;font-weight:500;font-size:15px;align-items:center}
+nav a{text-decoration:none}
+nav a:hover{color:var(--lava)}
+.titolo{max-width:560px;margin-top:clamp(48px,10vh,120px);padding:0}
+h1{font-size:clamp(46px,5.6vw,82px)}
+.titolo p{font-size:19px;max-width:40ch;margin:20px 0 28px;color:#cfc8bc}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:2px}
+.btn:hover{background:var(--lava);color:#fff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:clamp(64px,8vw,120px)}
+h2{font-size:clamp(38px,4.4vw,62px);margin-bottom:18px}
+.lead{font-size:19px;color:#cfc8bc;max-width:60ch;margin:0 0 44px}
+.monte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);padding-top:28px}
+.monte b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,3vw,44px);line-height:1.05;color:var(--ink)}
+.monte span{color:var(--mute);font-size:15.5px}
+.vini{background:var(--bg2)}
+.scheda{display:grid;grid-template-columns:9em repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.scheda>div{padding:14px 18px 14px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.scheda .h{padding-top:22px;padding-bottom:22px}
+.scheda .h h3{font-size:28px}
+.scheda .h small{display:block;color:var(--mute);font-size:14px;margin-top:6px;font-family:Archivo,sans-serif}
+.scheda .l{color:var(--mute)}
+.scheda .p{font-family:Gloock,serif;font-size:26px}
+.scheda .top{color:var(--lava)}
+.visite{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.visita{border:1px solid var(--rule);padding:26px;display:flex;flex-direction:column;gap:10px}
+.visita h3{font-size:30px}
+.visita .m{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px}
+.visita p{margin:0;color:#cfc8bc}
+.visita .pr{margin-top:auto;font-family:Gloock,serif;font-size:30px;color:var(--ink);padding-top:8px}
+.visite-note{margin-top:22px;color:var(--mute);font-size:15.5px;max-width:70ch}
+.compra{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end;border-top:1px solid var(--rule);padding-top:48px}
+.compra ul{list-style:none;margin:0;padding:0;color:#cfc8bc}
+.compra li{padding:10px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#e3ddd2;color:#141210;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.92}
+@media (max-width:980px){nav a:not(.btn){display:none}.monte{grid-template-columns:repeat(2,minmax(0,1fr))}.visite{grid-template-columns:minmax(0,1fr)}.compra{grid-template-columns:minmax(0,1fr)}
+.scheda{grid-template-columns:minmax(0,1fr)}.scheda .l{display:none}.scheda>div{display:flex;justify-content:space-between;gap:16px}.scheda>div[data-l]::before{content:attr(data-l);color:var(--mute)}.scheda>div:not(.h){padding:8px 0}.scheda .h{display:block;border-bottom:0;padding-top:34px}}
+@media (max-width:600px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}.carta{order:2}.carta{position:relative;height:56svh;min-height:400px;margin-top:24px}.titolo{background:none;padding:0}.monte{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="carta" id="carta" role="img" aria-label="Carta a curve di livello del versante nord dell'Etna con le tre vigne della tenuta a 650, 750 e 900 metri"><svg id="sv"></svg></div>
+  <div class="w">
+    <header><a class="logo" href="#">Tenuta Sciarelle</a><nav><a href="#montagna">La montagna</a><a href="#vini">I vini</a><a href="#visite">Visite</a><a class="btn o" href="#acquista">Acquista</a></nav></header>
+    <div class="titolo">
+      <h1>Vino di montagna sul versante nord dell'Etna</h1>
+      <p>Undici ettari tra 650 e 900 metri a Castiglione di Sicilia. Alberelli di nerello mascalese e carricante su sabbia nera, alcuni piantati più di cento anni fa.</p>
+      <div class="cta"><a class="btn" href="#visite">Prenota una visita</a><a class="btn o" href="#vini">I quattro vini</a></div>
+    </div>
+  </div>
+</div>
+
+<section id="montagna">
+  <div class="w">
+    <h2>La montagna decide</h2>
+    <p class="lead">Sul versante nord l'uva matura lentamente: aria fresca che scende dal cratere, notti fredde anche in agosto, suoli di lava di età diverse a pochi metri l'uno dall'altro. Ogni vigna ha la sua quota, e ogni vino la sua vigna.</p>
+    <div class="monte">
+      <p><b>650–900 m</b><span>altitudine delle tre vigne, terrazzate con muretti a secco in pietra lavica</span></p>
+      <p><b>18 °C</b><span>di differenza tra il giorno e la notte a settembre, in vigna a Pietrarossa</span></p>
+      <p><b>Fine ottobre</b><span>quando vendemmiamo il nerello, tra le ultime vendemmie d'Italia</span></p>
+      <p><b>1.400</b><span>alberelli in Contrada Pietrarossa piantati a piede franco, prima della fillossera</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="vini" id="vini">
+  <div class="w">
+    <h2>I vini</h2>
+    <p class="lead">Quattro etichette, tutte Etna DOC. Fermentazioni spontanee, legno grande, nessuna correzione.</p>
+    <div class="scheda">
+      <div class="l"></div>
+      <div class="h"><h3>Cenere</h3><small>Etna Bianco</small></div>
+      <div class="h"><h3>Lapillo</h3><small>Etna Rosato</small></div>
+      <div class="h"><h3>Sciarelle</h3><small>Etna Rosso</small></div>
+      <div class="h"><h3 class="top">Pietrarossa</h3><small>Etna Rosso, Contrada</small></div>
+      <div class="l">Uve</div><div data-l="Uve">Carricante 90%, catarratto</div><div data-l="Uve">Nerello mascalese</div><div data-l="Uve">Nerello mascalese 90%, cappuccio</div><div data-l="Uve">Nerello mascalese, piede franco</div>
+      <div class="l">Quota</div><div data-l="Quota">650 e 750 m</div><div data-l="Quota">750 m</div><div data-l="Quota">650 e 750 m</div><div data-l="Quota">900 m</div>
+      <div class="l">Suolo</div><div data-l="Suolo">Sabbia vulcanica</div><div data-l="Suolo">Lapilli e sabbia</div><div data-l="Suolo">Sabbia su lava antica</div><div data-l="Suolo">Lava rossa ossidata</div>
+      <div class="l">Affinamento</div><div data-l="Affinamento">8 mesi in acciaio</div><div data-l="Affinamento">5 mesi in acciaio</div><div data-l="Affinamento">12 mesi in botte grande</div><div data-l="Affinamento">18 mesi in tonneau</div>
+      <div class="l">Bottiglie</div><div data-l="Bottiglie">12.000</div><div data-l="Bottiglie">6.000</div><div data-l="Bottiglie">25.000</div><div data-l="Bottiglie">3.200</div>
+      <div class="l">In cantina</div><div class="p" data-l="In cantina">24 €</div><div class="p" data-l="In cantina">19 €</div><div class="p" data-l="In cantina">26 €</div><div class="p" data-l="In cantina">58 €</div>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="w">
+    <h2>Venire in cantina</h2>
+    <p class="lead">Dal martedì al sabato, su prenotazione, al massimo dodici persone per gruppo. Vi accoglie qualcuno della famiglia o chi lavora in vigna con noi.</p>
+    <div class="visite">
+      <div class="visita"><h3>Vigna e cantina</h3><div class="m"><span>90 minuti</span><span>ore 10:30 e 16:00</span></div><p>Una passeggiata tra gli alberelli di Pietrarossa, il palmento in pietra del 1870, tre vini in degustazione.</p><span class="pr">35 €</span></div>
+      <div class="visita"><h3>Pranzo nel palmento</h3><div class="m"><span>3 ore</span><span>ore 12:30</span></div><p>La visita, poi pranzo con le verdure dell'orto e la carne di un allevatore di Randazzo. Cinque vini, compresa una vecchia annata.</p><span class="pr">85 €</span></div>
+      <div class="visita"><h3>Un giorno di vendemmia</h3><div class="m"><span>Mezza giornata</span><span>ottobre</span></div><p>Cesoie in mano con la squadra, colazione in vigna, pigiatura in cantina. Le date si decidono a settembre, guardando l'uva.</p><span class="pr">60 €</span></div>
+    </div>
+    <p class="visite-note">Scarpe chiuse: in vigna si cammina sulla sabbia vulcanica. Bambini benvenuti, per loro succo d'uva. Da Catania un'ora di auto; con la Circumetnea, stazione di Passopisciaro e poi dieci minuti a piedi.</p>
+  </div>
+</section>
+
+<section id="acquista" style="padding-top:0">
+  <div class="w compra">
+    <div>
+      <h2>Acquistare</h2>
+      <p class="lead" style="margin:0">In cantina durante le visite, oppure scrivendoci: spediamo in tutta Italia in casse da sei, anche miste.</p>
+    </div>
+    <ul>
+      <li>Spedizione gratuita sopra le 12 bottiglie, 12 € sotto</li>
+      <li>Consegna in 2–4 giorni lavorativi, con corriere refrigerato in estate</li>
+      <li>Per ristoranti ed enoteche: vendite@tenutasciarelle.it</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="w"><span>Tenuta Sciarelle, Contrada Pietrarossa, 95012 Castiglione di Sicilia (CT)</span><span>+39 0942 000 318, visite@tenutasciarelle.it</span><span>P.IVA 00000000000. Sito di esempio: azienda inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Cantina</a>
+<script>
+{
+  const box=document.getElementById('carta'),s=document.getElementById('sv');
+  const vigne=[{q:650,n:'Sciarelle'},{q:750,n:'Palmento'},{q:900,n:'Pietrarossa'}];
+  // nord in alto: il cratere è sotto, fuori dalla carta; la valle dell'Alcantara resta vuota in alto a sinistra
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<600;
+    const cx=small?W*.72:W*.8,cy=small?H*1.32:H*1.5;
+    const r300=small?Math.hypot(cx,cy)*.98:Math.hypot(cx-Math.min(W*.46,680),cy-Math.min(H*.58,560));
+    const r1800=small?H*.3:(cy-H)*.75,step=50,nk=(1800-300)/step,passo=(r300-r1800)/nk;
+    const R=(k,t)=>{const r=r1800+k*passo;return r*(1+.035*Math.sin(3*t+.6)+.022*Math.sin(5*t+1.9+k*.02)+.012*Math.sin(11*t+k*.05))};
+    const P=(k,t)=>{const r=R(k,t);return[cx+r*Math.cos(t),cy-r*Math.sin(t)]};
+    let o='';
+    for(let k=0;k<=nk;k++){const q=1800-k*step;let d='';
+      for(let i=0;i<=200;i++){const t=i/200*Math.PI,p=P(k,t);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}
+      const maj=q%250===0;o+=`<path d="${d}" fill="none" stroke="${maj?'#5f574d':'#38332d'}" stroke-width="${maj?1.5:1}"/>`;
+      if(maj){const t=small?2.0:2.12,p=P(k,t);if(p[0]>30&&p[0]<W-30&&p[1]>30&&p[1]<H-10)o+=`<text x="${p[0].toFixed(0)}" y="${(p[1]-5).toFixed(0)}" text-anchor="middle" paint-order="stroke" stroke="#141210" stroke-width="4">${q} m</text>`}
+    }
+    const tx=small?[.22,.5,.78]:[.56,.69,.83];
+    vigne.forEach((v,j)=>{const k=(1800-v.q)/step,r=r1800+k*passo,c=Math.max(-1,Math.min(1,(tx[j]*W-cx)/r)),t=Math.acos(c),p=P(k,t);
+      let pl='';for(let i=-7;i<=7;i++){const tt=t+i*(small?.012:.008),a1=R(k,tt)-passo*.42,a2=R(k,tt)+passo*.42;pl+=`<path d="M${(cx+a1*Math.cos(tt)).toFixed(1)} ${(cy-a1*Math.sin(tt)).toFixed(1)}L${(cx+a2*Math.cos(tt)).toFixed(1)} ${(cy-a2*Math.sin(tt)).toFixed(1)}" stroke="#e0532e" stroke-width="2"/>`}
+      o+=pl+`<text class="v" x="${p[0].toFixed(0)}" y="${(p[1]-passo*.6-20).toFixed(0)}" text-anchor="middle" paint-order="stroke" stroke="#141210" stroke-width="5">${v.n}</text><text class="q" x="${p[0].toFixed(0)}" y="${(p[1]-passo*.6-4).toFixed(0)}" text-anchor="middle" paint-order="stroke" stroke="#141210" stroke-width="5">${v.q} m</text>`});
+    o+=`<text x="${W-16}" y="${H-16}" text-anchor="end" paint-order="stroke" stroke="#141210" stroke-width="4">${small?'Curve ogni 50 m, nord in alto':'Versante nord, curve ogni 50 m, nord in alto. Il cratere, a 3.357 m, è più a sud.'}</text>`;
+    s.innerHTML=o};
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
