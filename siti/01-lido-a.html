@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bagno Elvira, Marina di Pietrasanta</title>
+<meta name="description" content="Bagno Elvira, stabilimento balneare di famiglia a Marina di Pietrasanta dal 1956. Tariffe per fila, cucina a pranzo, prenotazioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: estate in famiglia, allegra ma ordinata
+   IDEA l'insegna dipinta e la tenda a righe di un bagno versiliese
+   PICTURE la spiaggia vista dall'alto: sette file di ombrelloni numerate, che sono anche il listino
+   COLOUR bianco, oltremare #1b3ea8, rosso tenda #e23d28, sabbia #f3e7cd
+   TYPE Jost 800 per l'insegna, Jost 400/500 per il testo
+   LAYOUT laptop: tenda in alto, titolo e prenotazione a sinistra, pianta della spiaggia a destra; telefono: titolo, pianta, prenotazione */
+:root{color-scheme:light;--bg:#fff;--ink:#0d1a3f;--blue:#1b3ea8;--red:#e23d28;--sand:#f3e7cd;--sand2:#e9d7b0;--mute:#4a5578}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tenda{height:56px;background:repeating-linear-gradient(90deg,var(--red) 0 44px,#fff 44px 88px);position:relative}
+.tenda::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:radial-gradient(circle at 22px 0,var(--red) 21px,transparent 22px) 0 0/88px 22px,radial-gradient(circle at 22px 0,#fff 21px,transparent 22px) 44px 0/88px 22px;filter:drop-shadow(0 1px 0 rgba(13,26,63,.12))}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:34px 8px}
+.logo{font-weight:800;font-size:20px;color:var(--blue);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:26px;align-items:center;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px;white-space:nowrap}
+.btn:hover{background:var(--ink)}
+.btn.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.alt:hover{background:var(--blue);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,88px)}
+h1{font-weight:800;font-size:clamp(56px,8.6vw,124px);line-height:.9;letter-spacing:-.035em;color:var(--blue);margin:0}
+.dal{font-size:clamp(19px,1.6vw,22px);margin:22px 0 28px;max-width:30ch;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:18px;font-size:15px;color:var(--mute)}
+.pianta{width:100%;height:auto;display:block;border-radius:18px}
+section{padding-block:clamp(48px,7vw,104px)}
+h2{font-weight:800;font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.03em;margin:0 0 18px;color:var(--blue)}
+.lead{font-size:19px;max-width:58ch;margin:0 0 36px}
+.tariffe{background:var(--sand)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:14px 12px;border-bottom:1px solid var(--sand2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--mute);font-size:15px}
+tbody th{font-weight:600}
+tbody tr:first-child td,tbody tr:first-child th{color:var(--red)}
+td{font-size:18px}
+caption{text-align:left;color:var(--mute);font-size:15px;padding-bottom:8px}
+.cane{font-weight:400;color:var(--mute);font-size:15px}
+.sotto p{margin:0}
+.sotto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;font-size:16px}
+.sotto b{display:block;font-size:18px}
+.giorno{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.ore{list-style:none;margin:0;padding:0}
+.ore li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:18px;padding:18px 0;border-top:2px solid var(--ink)}
+.ore time{font-weight:800;font-size:30px;line-height:1;color:var(--red);letter-spacing:-.02em}
+.ore b{display:block;font-size:19px;font-weight:600}
+.ore span{color:var(--mute)}
+.cucina{background:var(--blue);color:#fff}
+.cucina h2{color:#fff}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.piatto{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.piatto small{display:block;opacity:.78;font-size:15px}
+.piatto em{font-style:normal;font-weight:600;white-space:nowrap}
+.cucina .note{color:#cdd6f5}
+.servizi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px}
+.servizi h3{font-size:21px;margin:0 0 6px;font-weight:600;padding-top:14px;border-top:2px solid var(--red)}
+.servizi p{margin:0;color:var(--mute)}
+.storia{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.storia p{font-size:19px;margin:0 0 16px;max-width:60ch}
+.cartolina{background:var(--sand);border-radius:6px;padding:22px;transform:rotate(1.2deg)}
+.cartolina svg{display:block;width:100%;height:auto}
+.cartolina p{font-size:15px;color:var(--mute);margin:10px 0 0}
+.arrivo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px solid var(--ink);padding-top:28px}
+.arrivo h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.arrivo p{margin:0;color:var(--mute)}
+.prenota{background:var(--red);color:#fff;padding-block:clamp(56px,8vw,112px)}
+.prenota h2{color:#fff;font-size:clamp(40px,6vw,84px);max-width:14ch}
+.prenota .lead{color:#fff}
+.prenota .btn{background:#fff;color:var(--red)}
+.prenota .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.recapiti{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px;font-size:19px;font-weight:500}
+footer{background:var(--ink);color:#c9d0e6;font-size:15px;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:900px){nav a:not(.btn){display:none}.hero,.giorno,.storia{grid-template-columns:minmax(0,1fr)}.servizi,.arrivo,.sotto{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){body{font-size:16px}.servizi,.arrivo,.sotto{grid-template-columns:minmax(0,1fr)}th,td{padding:10px 5px;font-size:14px}.cane{display:block;font-size:13px}thead th{font-size:13px}.ore time{font-size:24px}.ore li{grid-template-columns:4.4em minmax(0,1fr)}.tenda{height:40px}header{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="tenda" aria-hidden="true"></div>
+<div class="w">
+  <header>
+    <a class="logo" href="#">Bagno Elvira</a>
+    <nav><a href="#tariffe">Tariffe</a><a href="#giornata">La giornata</a><a href="#cucina">Cucina</a><a href="#arrivare">Come arrivare</a><a class="btn" href="#prenota">Prenota</a></nav>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Bagno Elvira</h1>
+      <p class="dal">Sette file di ombrelloni a Marina di Pietrasanta. La stessa famiglia dal 1956.</p>
+      <div class="cta"><a class="btn" href="#prenota">Prenota un ombrellone</a><a class="btn alt" href="#tariffe">Vedi le tariffe</a></div>
+      <p class="note">Aperti dal 25 aprile al 27 settembre, tutti i giorni dalle 7:30 alle 19:30.</p>
+    </div>
+    <svg class="pianta" viewBox="0 0 640 560" role="img" aria-label="La spiaggia del Bagno Elvira vista dall'alto: il mare, la battigia, sette file di ombrelloni, la passerella e le cabine">
+      <defs>
+        <g id="u"><circle r="17" fill="#fff"/><path d="M0 0L0-17A17 17 0 0 1 12 -12Z M0 0L17 0A17 17 0 0 1 12 12Z M0 0L0 17A17 17 0 0 1 -12 12Z M0 0L-17 0A17 17 0 0 1 -12 -12Z" fill="#e23d28"/><circle r="2.4" fill="#0d1a3f"/></g>
+        <g id="l"><rect x="-13" y="9" width="10" height="20" rx="2" fill="#fff" stroke="#d9c49a"/><rect x="3" y="9" width="10" height="20" rx="2" fill="#fff" stroke="#d9c49a"/></g>
+        <linearGradient id="mare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16348f"/><stop offset="1" stop-color="#2b5fd0"/></linearGradient>
+      </defs>
+      <rect width="640" height="560" fill="#f3e7cd"/>
+      <rect width="640" height="96" fill="url(#mare)"/>
+      <path d="M0 96 Q40 88 80 96 T160 96 T240 96 T320 96 T400 96 T480 96 T560 96 T640 96 V112 H0Z" fill="#e7d4a8"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"><path d="M30 34h70M190 22h90M380 44h60M500 26h100M90 66h50M300 70h80M540 62h60"/></g>
+      <text x="24" y="58" fill="#fff" font-family="Jost,sans-serif" font-size="22" font-weight="600">mare</text>
+      <rect x="304" y="112" width="28" height="448" fill="#c99a5b"/>
+      <g stroke="#b3864a" stroke-width="1.5"><path id="assi" d="M304 120h28"/></g>
+      <g id="file"></g>
+      <g id="cabine"></g>
+    </svg>
+  </div>
+</div>
+
+<section class="tariffe" id="tariffe">
+  <div class="w">
+    <h2>Tariffe 2027</h2>
+    <p class="lead">Ogni posto ha un ombrellone e due lettini. La fila 1 è quella sul mare; più si va indietro, più c'è ombra di pineta nel pomeriggio e meno si spende.</p>
+    <div class="tw"><table>
+      <caption>Prezzi in euro, ombrellone e due lettini</caption><thead><tr><th scope="col">Fila</th><th scope="col">Giorno</th><th scope="col">Sett.</th><th scope="col">Mese</th><th scope="col">Stagione</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fila 1</th><td>45</td><td>280</td><td>960</td><td>2.900</td></tr>
+        <tr><th scope="row">Fila 2</th><td>40</td><td>250</td><td>860</td><td>2.550</td></tr>
+        <tr><th scope="row">Fila 3</th><td>36</td><td>225</td><td>780</td><td>2.300</td></tr>
+        <tr><th scope="row">Fila 4</th><td>33</td><td>205</td><td>710</td><td>2.100</td></tr>
+        <tr><th scope="row">Fila 5–6</th><td>30</td><td>185</td><td>640</td><td>1.900</td></tr>
+        <tr><th scope="row">Fila 7 <span class="cane">cani ammessi</span></th><td>28</td><td>170</td><td>590</td><td>1.750</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sotto">
+      <p><b>Bassa stagione</b>Fino al 13 giugno e dal 7 settembre il giornaliero costa il 30% in meno.</p>
+      <p><b>Extra</b>Lettino in più 10 € al giorno. Cabina per la stagione 620 €.</p>
+      <p><b>Mezza giornata</b>Dalle 14:00, 60% del prezzo del giorno, se il posto è libero.</p>
+    </div>
+  </div>
+</section>
+
+<section id="giornata">
+  <div class="w giorno">
+    <div>
+      <h2>La giornata</h2>
+      <p class="lead">Il bagno apre presto e chiude quando il sole va dietro alle Apuane. In mezzo, qualche appuntamento fisso.</p>
+    </div>
+    <ol class="ore">
+      <li><time>7:30</time><div><b>Apriamo gli ombrelloni</b><span>Chi arriva prima del bagnino trova il caffè già pronto al bar.</span></div></li>
+      <li><time>10:00</time><div><b>Scuola di nuoto per bambini</b><span>Luglio e agosto, dal lunedì al venerdì, gruppi da sei. 70 € la settimana.</span></div></li>
+      <li><time>12:30</time><div><b>Apre la cucina</b><span>Fino alle 15:00. Si mangia sotto la tettoia o si ordina all'ombrellone.</span></div></li>
+      <li><time>16:30</time><div><b>Schiacciata calda</b><span>Arriva dal forno di Pietrasanta e di solito finisce in mezz'ora.</span></div></li>
+      <li><time>18:30</time><div><b>Aperitivo sulla rena</b><span>Fino alle 21:00, aperto anche a chi non ha l'ombrellone.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cucina" id="cucina">
+  <div class="w">
+    <h2>La cucina</h2>
+    <p class="lead">Piatti di mare e di Versilia, scritti ogni mattina sulla lavagna. Questi sono quelli che non togliamo mai.</p>
+    <div class="menu">
+      <div class="piatto"><div>Spaghetti alle arselle<small>Arselle della nostra costa, quando il mare le dà</small></div><em>18 €</em></div>
+      <div class="piatto"><div>Tordelli al ragù<small>Come li fa la nonna Elvira, il giovedì</small></div><em>15 €</em></div>
+      <div class="piatto"><div>Frittura di paranza<small>Con verdure in pastella</small></div><em>22 €</em></div>
+      <div class="piatto"><div>Insalata di farro della Garfagnana<small>Pomodori, cetrioli, tonno sott'olio</small></div><em>13 €</em></div>
+      <div class="piatto"><div>Acciughe marinate<small>Pane di Altopascio tostato</small></div><em>12 €</em></div>
+      <div class="piatto"><div>Torta coi bischeri<small>Il dolce di Pietrasanta: riso, cioccolato, uvetta</small></div><em>6 €</em></div>
+    </div>
+    <p class="note">Coperto 2 €. Su richiesta piatti senza glutine: chiedete in cassa, cuciniamo a parte.</p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>Cosa trovate</h2>
+    <p class="lead">Niente di speciale, ma tutto quello che serve. E fatto bene.</p>
+    <div class="servizi">
+      <div><h3>Cabine e docce calde</h3><p>Trentadue cabine in legno, ridipinte ogni primavera. Docce calde comprese nel prezzo.</p></div>
+      <div><h3>Passerella fino al mare</h3><p>Arriva alla battigia. Abbiamo una sedia da spiaggia per entrare in acqua: chiedetela al bagnino.</p></div>
+      <div><h3>Cani in fila 7</h3><p>Ciotole d'acqua, un'area all'ombra e la doccia per loro vicino alle cabine.</p></div>
+      <div><h3>Tavole e SUP</h3><p>Deposito per tavole e kayak dei clienti stagionali. Due SUP a noleggio, 15 € l'ora.</p></div>
+      <div><h3>Bagnino tutto il giorno</h3><p>Dalle 9:00 alle 19:00 senza pause, con la torretta davanti alla fila 1.</p></div>
+      <div><h3>Libri da scambiare</h3><p>Una libreria al bar: lasciate un libro, prendetene un altro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w storia">
+    <div>
+      <h2>Dal 1956</h2>
+      <p>Elvira Pardini aprì il bagno con dodici ombrelloni e una baracca di legno dove friggeva il pesce del marito. Oggi lo mandano avanti i nipoti, Giulia e Tommaso.</p>
+      <p>Sono cambiati i lettini e il menu si è allungato. La tenda a righe rosse è rimasta quella, e molte famiglie tornano nello stesso posto da tre generazioni.</p>
+    </div>
+    <figure class="cartolina" style="margin:0">
+      <svg viewBox="0 0 400 250" role="img" aria-label="Disegno della prima baracca del bagno nel 1956">
+        <rect width="400" height="250" fill="#f7efdc"/>
+        <rect width="400" height="92" fill="#9fb8e6"/>
+        <rect y="92" width="400" height="40" fill="#3e64c1"/>
+        <path d="M60 210V140h150v70" fill="#fff" stroke="#0d1a3f" stroke-width="2"/>
+        <path d="M48 142l87-34 87 34z" fill="#e23d28" stroke="#0d1a3f" stroke-width="2"/>
+        <rect x="90" y="166" width="34" height="44" fill="#1b3ea8"/>
+        <rect x="146" y="160" width="40" height="24" fill="#f3e7cd" stroke="#0d1a3f" stroke-width="2"/>
+        <g transform="translate(290 168)"><path d="M0 42V0" stroke="#0d1a3f" stroke-width="2.5"/><path d="M-44 4Q0-30 44 4Z" fill="#fff" stroke="#0d1a3f" stroke-width="2"/><path d="M-44 4Q-30-14-15-18L-8 4ZM8 4l7-22Q30-14 44 4Z" fill="#e23d28"/></g>
+        <text x="20" y="236" font-family="Jost,sans-serif" font-size="17" font-weight="600" fill="#0d1a3f">Bagno Elvira, estate 1956</text>
+      </svg>
+      <p>Disegno dalla prima cartolina del bagno, appesa ancora al bar.</p>
+    </figure>
+  </div>
+</section>
+
+<section id="arrivare" style="padding-top:0">
+  <div class="w">
+    <h2>Come arrivare</h2>
+    <p class="lead">Viale delle Tamerici 31, Marina di Pietrasanta. Tra il pontile di Tonfano e Fiumetto.</p>
+    <div class="arrivo">
+      <div><h3>In auto</h3><p>Parcheggio convenzionato a 200 metri in via Versilia: 8 € al giorno mostrando la ricevuta dell'ombrellone.</p></div>
+      <div><h3>In treno</h3><p>Stazione di Pietrasanta, poi bus 31 per Tonfano: fermata Tamerici, davanti all'ingresso. 15 minuti.</p></div>
+      <div><h3>In bici</h3><p>Rastrelliera coperta all'ingresso. La ciclabile del lungomare passa davanti al bagno.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="prenota" id="prenota">
+  <div class="w">
+    <h2>Prenotate il vostro posto</h2>
+    <p class="lead">Per la stagione e per i mesi rispondiamo da gennaio. Per il giornaliero basta un messaggio il giorno prima: vi diciamo subito quale fila è libera.</p>
+    <div class="cta"><a class="btn" href="#prenota">Scrivici su WhatsApp</a><a class="btn alt" href="#prenota">Chiama il bagno</a></div>
+    <div class="recapiti"><span>+39 0584 000 214</span><span>WhatsApp +39 333 000 1956</span><span>ciao@bagnoelvira.it</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span><b>Bagno Elvira</b>, Viale delle Tamerici 31, 55045 Marina di Pietrasanta (LU)</span>
+    <span>Concessione demaniale n. 000/1956. P.IVA 00000000000</span>
+    <span>Sito di esempio: attività inventata.</span>
+  </div>
+</footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Lido, variante A</a>
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const file=document.getElementById('file'), cab=document.getElementById('cabine'), assi=document.getElementById('assi').parentNode;
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  for(let y=124;y<560;y+=10)assi.appendChild(mk('path',{d:`M304 ${y}h28`}));
+  for(let r=0;r<7;r++){
+    const y=150+r*52;
+    file.appendChild(mk('text',{x:14,y:y+7,'font-family':'Jost,sans-serif','font-size':20,'font-weight':800,fill:r===0?'#e23d28':'#1b3ea8'})).textContent=r+1;
+    for(let i=0;i<12;i++){
+      const x=52+i*46+(i>=6?30:0)+(r%2?8:0);
+      file.appendChild(mk('use',{href:'#l',x,y}));
+      file.appendChild(mk('use',{href:'#u',x,y}));
+    }
+  }
+  for(let i=0;i<14;i++){
+    const x=40+i*40+(i>=7?24:0);
+    cab.appendChild(mk('rect',{x,y:520,width:30,height:34,fill:'#fff',stroke:'#0d1a3f','stroke-width':1.5}));
+    cab.appendChild(mk('rect',{x,y:520,width:30,height:8,fill:i%2?'#1b3ea8':'#e23d28'}));
+  }
+}
+</script>
+</body>
+</html>
