@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ciasa Lersc, hotel in Val Badia</title>
+<meta name="description" content="Ciasa Lersc, ventidue stanze in un bosco di larici a 1.640 metri sopra La Villa, in Val Badia. Mezza pensione, sauna nel bosco, prezzi per stagione.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: calma, alpina, precisa
+   IDEA l'enrosadira: la parete del Sasso della Croce che diventa rosa al tramonto, vista dal bosco dell'hotel
+   PICTURE scena a strati: cielo della sera, parete dolomitica rosa, ghiaioni, bosco di larici dorati, l'hotel con le finestre accese
+   COLOUR cielo #22314f→#b6aecb, roccia rosa #f2ae98, larice #cf9638, abete #24332f, bianco neve, rosso tirolese #b8322a come accento
+   TYPE Familjen Grotesk per i titoli, Literata per il testo
+   LAYOUT laptop: scena a tutto schermo con il titolo nel cielo a sinistra; telefono: titolo sul cielo, scena sotto */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2430;--mute:#55606f;--red:#b8322a;--sky:#22314f;--rule:#e2e4e8;--snow:#f3f4f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Literata,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.sans{font-family:"Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.04;margin:0}
+.hero{position:relative;height:min(100svh,980px);min-height:640px;background:var(--sky);color:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(24px + env(safe-area-inset-top,0px)) 0;font-family:"Familjen Grotesk",sans-serif}
+.logo{font-weight:700;font-size:22px;text-decoration:none}
+nav{display:flex;gap:26px;font-weight:500;font-size:16px;align-items:center}
+nav a{text-decoration:none}
+.lingue{display:flex;gap:10px;opacity:.85;font-size:14px}
+.lingue b{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px "Familjen Grotesk",sans-serif;padding:13px 20px;border-radius:4px}
+.btn:hover{background:#fff;color:var(--red)}
+.btn.w2{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+.btn.w2:hover{background:#fff;color:var(--ink)}
+.titolo{max-width:600px;margin-top:clamp(56px,11vh,130px)}
+h1{font-size:clamp(46px,5.4vw,80px);font-weight:700}
+.titolo p{font-size:19px;max-width:38ch;margin:20px 0 28px;color:#e6e7f0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.quota{position:absolute;right:max(5vw,16px);bottom:28px;z-index:1;font-family:"Familjen Grotesk",sans-serif;color:#fff;text-align:right;font-size:15px}
+.quota b{display:block;font-size:30px;line-height:1}
+section{padding-block:clamp(64px,8vw,120px)}
+h2{font-size:clamp(38px,4.4vw,60px);font-weight:700;margin-bottom:16px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin:0 0 44px}
+.stagioni{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.stag h3{font-size:34px;font-weight:700}
+.stag .date{font-family:"Familjen Grotesk",sans-serif;color:var(--red);font-weight:600;margin:6px 0 12px}
+.stag p{margin:0 0 20px;color:var(--mute)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:"Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+td,th{padding:12px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+caption{text-align:left;color:var(--mute);font-size:15px;padding-bottom:6px;font-family:Literata,serif}
+.stanze{background:var(--snow)}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.st{background:#fff;padding:28px;display:flex;flex-direction:column;gap:8px}
+.st h3{font-size:28px;font-weight:700}
+.st .m{font-family:"Familjen Grotesk",sans-serif;color:var(--mute);font-size:15px}
+.st p{margin:0;color:var(--mute)}
+.st .sup{margin-top:auto;padding-top:14px;font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:18px;border-top:1px solid var(--rule)}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
+.due h3{font-size:30px;font-weight:700;margin-bottom:12px}
+.due p{margin:0 0 14px;color:var(--mute)}
+.piatti{list-style:none;padding:0;margin:14px 0 0}
+.piatti li{padding:10px 0;border-top:1px solid var(--rule)}
+.piatti b{font-family:"Familjen Grotesk",sans-serif;font-size:18px}
+.arrivo{background:var(--sky);color:#fff}
+.arrivo h2{color:#fff}
+.arrivo .lead{color:#c9cee0}
+.vie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.vie div{border-top:1.5px solid rgba(255,255,255,.4);padding-top:16px}
+.vie h3{font-size:24px;font-weight:700;margin-bottom:8px}
+.vie p{margin:0;color:#d5d9e7}
+.fine{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end}
+.fine .rec{font-family:"Familjen Grotesk",sans-serif;font-size:24px;font-weight:600;margin:0 0 4px}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn),.lingue{display:none}.stagioni,.due,.fine{grid-template-columns:minmax(0,1fr)}.sg,.vie{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero{height:auto;min-height:0;display:flex;flex-direction:column;background:#22314f}.hero svg{position:relative;order:2;height:52svh;min-height:360px}.titolo{margin-top:40px}.quota{bottom:16px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg viewBox="0 0 1440 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22314f"/><stop offset=".55" stop-color="#5b6286"/><stop offset="1" stop-color="#c8b3c4"/></linearGradient>
+      <linearGradient id="roccia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6bba3"/><stop offset=".7" stop-color="#e18f80"/><stop offset="1" stop-color="#9c6a78"/></linearGradient>
+      <linearGradient id="ghiaia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d8aa0"/><stop offset="1" stop-color="#6d6383"/></linearGradient>
+      <linearGradient id="ombra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6383" stop-opacity="0"/><stop offset="1" stop-color="#5b5578" stop-opacity=".75"/></linearGradient>
+      <linearGradient id="prato" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f5a3c"/><stop offset="1" stop-color="#2a3226"/></linearGradient>
+      <clipPath id="cr"><path id="parete" d="M690 640 L728 520 L760 470 L796 360 L828 330 L850 270 L880 258 L900 214 L930 204 L950 230 L975 218 L996 188 L1022 182 L1042 208 L1070 200 L1090 226 L1124 220 L1150 250 L1180 244 L1206 276 L1246 284 L1276 322 L1312 330 L1352 372 L1400 392 L1440 424 V660 H690Z"/></clipPath>
+    </defs>
+    <rect width="1440" height="940" fill="url(#cielo)"/>
+    <path d="M0 610 L120 560 L260 590 L380 540 L520 585 L560 600 L0 640Z" fill="#7a7194" opacity=".7"/>
+    <use href="#parete" fill="url(#roccia)"/>
+    <g clip-path="url(#cr)" id="strie"></g>
+    <path d="M640 650 Q780 580 920 592 Q1060 556 1200 586 Q1320 572 1440 586 V700 H640Z" fill="url(#ghiaia)"/>
+    <path d="M0 668 Q300 640 640 668 Q900 646 1440 668 V940 H0Z" fill="#3a4636"/>
+    <g id="bosco"></g>
+    <path d="M0 800 Q400 740 760 790 Q1100 770 1440 800 V940 H0Z" fill="url(#prato)"/>
+    <g transform="translate(440 744)">
+      <path d="M-8 52V0h176v52z" fill="#3b2b22"/>
+      <path d="M-24 4 80-44 184 4z" fill="#2a1f1a"/>
+      <path d="M-24 4 80-44 184 4" fill="none" stroke="#e8e4f0" stroke-width="3" opacity=".5"/>
+      <g fill="#ffcc78"><rect x="10" y="14" width="18" height="14"/><rect x="42" y="14" width="18" height="14"/><rect x="100" y="14" width="18" height="14"/><rect x="132" y="14" width="18" height="14"/><rect x="70" y="-18" width="20" height="14"/><rect x="72" y="34" width="16" height="18"/></g>
+      <path d="M-8 30h176" stroke="#5a4232" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="w">
+    <header><a class="logo" href="#">Ciasa Lersc</a><nav><a href="#stagioni">Stagioni e prezzi</a><a href="#stanze">Stanze</a><a href="#arrivare">Arrivare</a><span class="lingue"><b>IT</b><a href="#">DE</a><a href="#">EN</a></span><a class="btn" href="#prenota">Prenota</a></nav></header>
+    <div class="titolo">
+      <h1>Ventidue stanze in un bosco di larici</h1>
+      <p>A 1.640 metri sopra La Villa, in Val Badia. Davanti c'è il Sasso della Croce, che al tramonto diventa rosa. I ladini la chiamano enrosadira.</p>
+      <div class="cta"><a class="btn" href="#prenota">Verifica le date</a><a class="btn w2" href="#stagioni">Prezzi</a></div>
+    </div>
+  </div>
+  <p class="quota"><b>1.640 m</b>La Villa, Alta Badia</p>
+</div>
+
+<section id="stagioni">
+  <div class="w">
+    <h2>Due stagioni, alla pari</h2>
+    <p class="lead">Prezzi a persona a notte in camera Stube, con mezza pensione: colazione fino alle 10:30 e cena di cinque portate. Tassa di soggiorno 2,80 € a notte a parte.</p>
+    <div class="stagioni">
+      <div class="stag">
+        <h3>Inverno</h3><p class="date">Dal 4 dicembre al 5 aprile</p>
+        <p>Lo skibus per l'Alta Badia ferma a 200 metri, sulla Sellaronda in venti minuti. Deposito sci riscaldato, noleggio convenzionato in paese.</p>
+        <div class="tw"><table><caption>Mezza pensione, a persona</caption>
+          <tr><td>4–23 dicembre</td><td>165 €</td></tr>
+          <tr><td>24 dicembre–6 gennaio</td><td>290 €</td></tr>
+          <tr><td>7 gennaio–31 gennaio</td><td>190 €</td></tr>
+          <tr><td>1 febbraio–20 marzo</td><td>230 €</td></tr>
+          <tr><td>21 marzo–5 aprile</td><td>175 €</td></tr>
+        </table></div>
+      </div>
+      <div class="stag">
+        <h3>Estate e autunno</h3><p class="date">Dall'11 giugno al 17 ottobre</p>
+        <p>Si parte a piedi dalla porta: il rifugio Santa Croce è a due ore. In ottobre i larici diventano oro, e per noi è il mese più bello.</p>
+        <div class="tw"><table><caption>Mezza pensione, a persona</caption>
+          <tr><td>11–30 giugno</td><td>140 €</td></tr>
+          <tr><td>Luglio</td><td>175 €</td></tr>
+          <tr><td>Agosto</td><td>210 €</td></tr>
+          <tr><td>Settembre</td><td>160 €</td></tr>
+          <tr><td>1–17 ottobre</td><td>150 €</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stanze" id="stanze">
+  <div class="w">
+    <h2>Le stanze</h2>
+    <p class="lead">Tutte in legno di cirmolo e larice, con il piumino d'oca e le finestre che si aprono sul bosco. Niente moquette, niente minibar.</p>
+    <div class="sg">
+      <div class="st"><h3>Stube</h3><span class="m">22 m², 12 stanze, fino a 2 persone</span><p>Rivestita in cirmolo come le vecchie stue ladine. Vista sul bosco.</p><span class="sup">Prezzo base</span></div>
+      <div class="st"><h3>Panorama</h3><span class="m">28 m², 8 stanze, fino a 3 persone</span><p>Balcone verso il Sasso della Croce, la vasca vicino alla finestra.</p><span class="sup">+ 25 € a persona</span></div>
+      <div class="st"><h3>Suite del Larice</h3><span class="m">45 m², 2 suite, fino a 5 persone</span><p>Due stanze e due bagni, pensata per le famiglie. I bambini fino a 6 anni non pagano.</p><span class="sup">+ 60 € a persona</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w due">
+    <div>
+      <h3>La sauna nel bosco</h3>
+      <p>Una sauna finlandese in una casetta di larice, cinquanta metri dietro l'hotel, con una vasca d'acqua di torrente per raffreddarsi. Aperta dalle 15 alle 20, compresa nel prezzo.</p>
+      <p>Non c'è una spa con piscina, e non ci sarà. Ci sono il bosco, la sauna, un bagno turco e una stanza del riposo con la vetrata sulla valle.</p>
+    </div>
+    <div>
+      <h3>La cucina</h3>
+      <p>La cena la prepara Martina, la figlia dei proprietari. Prodotti dei contadini della valle, e ogni sera un piatto ladino.</p>
+      <ul class="piatti">
+        <li><b>Turtres</b> frittelle ripiene di spinaci e ricotta</li>
+        <li><b>Cajincí</b> mezzelune di pasta con spinaci, burro e parmigiano</li>
+        <li><b>Furtaies</b> dolce fritto a spirale, con la marmellata di mirtilli rossi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="arrivo" id="arrivare">
+  <div class="w">
+    <h2>Arrivare, anche senza auto</h2>
+    <p class="lead">Chi arriva in treno riceve la carta ospite: autobus e treni regionali gratis in tutto l'Alto Adige per tutto il soggiorno.</p>
+    <div class="vie">
+      <div><h3>In treno</h3><p>Fino a Brunico, poi l'autobus 460 per Corvara: fermata La Villa, dieci minuti in salita a piedi. Vi veniamo a prendere noi con i bagagli.</p></div>
+      <div><h3>In auto</h3><p>Autostrada del Brennero, uscita Bressanone, poi Val Pusteria e Val Badia. Da Bolzano un'ora e mezza. Garage coperto, 12 € al giorno.</p></div>
+      <div><h3>Transfer</h3><p>Dalla stazione di Brunico 45 € a tratta, dagli aeroporti di Innsbruck e Venezia su richiesta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prenota">
+  <div class="w fine">
+    <div>
+      <h2>Prenotare</h2>
+      <p class="lead" style="margin:0">Scriveteci le date e quante persone siete. Rispondiamo entro un giorno con le stanze libere e il prezzo finale, senza costi nascosti.</p>
+    </div>
+    <div><p class="rec">+39 0471 000 640</p><p class="rec">bun.de@ciasalersc.it</p><p style="color:var(--mute);margin:8px 0 0">Bun dé, in ladino: buongiorno.</p></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Ciasa Lersc, Strada Lersc 12, 39030 La Villa, Badia (BZ)</span><span>CIN IT000000000000000. P.IVA 00000000000</span><span>Sito di esempio: struttura inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Hotel di montagna</a>
+<script>
+{
+  const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const st=document.getElementById('strie');
+  for(let x=690;x<1440;x+=7+rnd()*14){const w=1.5+rnd()*5,y=170+rnd()*140;st.appendChild(mk('rect',{x,y,width:w,height:160+rnd()*300,fill:rnd()>.45?'#ffd9c6':'#a8657a',opacity:(.1+rnd()*.22).toFixed(2)}))}
+  [[300,.5],[352,.35],[410,.3]].forEach(([y,o])=>st.appendChild(mk('path',{d:`M690 ${y} Q1000 ${y-14} 1440 ${y+6}`,stroke:'#a8657a','stroke-width':2,fill:'none',opacity:o})));
+  st.appendChild(mk('rect',{x:690,y:360,width:750,height:300,fill:'url(#ombra)'}));
+  const bo=document.getElementById('bosco');
+  const albero=(x,y,h,c)=>{let d='';for(let i=0;i<4;i++){const yy=y-h*(i*.22),w=h*(.36-i*.07);d+=`M${x-w} ${yy}L${x} ${yy-h*.42}L${x+w} ${yy}Z`}
+    bo.appendChild(mk('path',{d,fill:c}));bo.appendChild(mk('rect',{x:x-1.5,y,width:3,height:h*.12,fill:'#2b2320'}))};
+  const col=['#cf9638','#d9a744','#b9822f','#24332f','#c48a32'];
+  for(let r=0;r<3;r++)for(let i=0;i<70;i++){const x=rnd()*1480-20,y=690+r*36+rnd()*34,h=34+r*16+rnd()*24;if(x<660&&y-h*1.1<660)continue;if(x>410&&x<640&&y>712)continue;albero(x,y,h,col[Math.floor(rnd()*col.length)])}
+}
+</script>
+</body>
+</html>
