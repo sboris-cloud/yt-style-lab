@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Dentistico Morandi, Bergamo</title>
+<meta name="description" content="Studio Dentistico Morandi a Bergamo: prima visita di 45 minuti con panoramica, piano di cura scritto, prezzi indicativi pubblicati.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE lavoro: sobrio, preciso, rassicurante
+   IDEA il piano di cura scritto che un buon dentista consegna: voci, denti, prezzi, firma
+   PICTURE un odontogramma vero (le due arcate viste dall'alto, numerazione FDI) con tre denti segnati come in un preventivo
+   COLOUR bianco, inchiostro #0f1720, blu cobalto #2346d8, smalto #f4f3ef per i pannelli
+   TYPE Hanken Grotesk 800 per i titoli, 400/500 per il testo
+   LAYOUT laptop: titolo e fatti a sinistra, piano di cura a destra; telefono: titolo, piano, pulsanti */
+:root{color-scheme:light;--bg:#fff;--ink:#0f1720;--mute:#4f5965;--blue:#2346d8;--pane:#f4f3ef;--rule:#dfe1e5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 20px;border-bottom:1px solid var(--rule)}
+.logo{text-decoration:none;font-weight:800;font-size:18px;line-height:1.1}
+.logo span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+nav{display:flex;gap:28px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:8px;white-space:nowrap}
+.btn:hover{background:var(--ink)}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+h1{font-weight:800;font-size:clamp(40px,4.8vw,66px);line-height:1.03;letter-spacing:-.025em;margin:0 0 22px}
+.sub{font-size:19px;max-width:48ch;margin:0 0 30px;color:var(--mute)}
+.fatti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1.5px solid var(--ink);padding-top:18px;margin-bottom:30px}
+.fatti b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.fatti span{font-size:15px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.piano{background:var(--pane);border-radius:14px;padding:24px}
+.piano h2{font-size:15px;font-weight:600;margin:0;display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+.piano svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.voci{list-style:none;margin:0;padding:0;font-size:15.5px}
+.voci li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid #dcdad3}
+.voci .n{font-weight:800;color:var(--blue)}
+.voci .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.voci .tot{font-weight:800;border-top:1.5px solid var(--ink)}
+.firma{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+section{padding-block:clamp(56px,7vw,104px)}
+h2.t{font-weight:800;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:60ch;margin:0 0 40px}
+.percorso{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.percorso::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--blue)}
+.percorso li{position:relative;padding:40px 24px 0 0}
+.percorso li::before{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.percorso li:first-child::before{background:var(--blue)}
+.percorso h3{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.percorso .d{display:block;font-weight:600;color:var(--blue);font-size:15px;margin-bottom:8px}
+.percorso p{margin:0;color:var(--mute);font-size:16px}
+.costi{background:var(--pane)}
+.cg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:15px 0;border-bottom:1px solid #d8d6cf;text-align:left;vertical-align:top}
+th{font-weight:600}
+th small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;padding-left:16px}
+td small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.cg .note{font-size:15.5px;color:var(--mute);margin:0 0 14px}
+.cg .note b{color:var(--ink)}
+.tec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.tec h3{font-size:21px;margin:0 0 6px;font-weight:800}
+.tec p{margin:0;color:var(--mute)}
+.tec div{border-top:1.5px solid var(--ink);padding-top:16px}
+.team{width:100%;border-collapse:collapse}
+.team td,.team th{text-align:left;white-space:normal;font-weight:400;padding:18px 16px 18px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.team th{font-weight:800;font-size:19px;width:30%}
+.team .ruolo{color:var(--blue);font-weight:600;width:24%}
+.team .albo{color:var(--mute);font-size:15px;width:22%}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.info h3{font-size:21px;margin:0 0 10px;font-weight:800}
+.orari{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-variant-numeric:tabular-nums}
+.orari dt{font-weight:600}
+.orari dd{margin:0;color:var(--mute)}
+.info p{margin:0 0 10px;color:var(--mute)}
+.info .tel{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.fine{background:var(--blue);color:#fff}
+.fine h2{color:#fff}
+.fine .lead{color:#dfe5ff}
+.fine .btn{background:#fff;color:var(--blue)}
+.fine .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+footer{font-size:14.5px;color:var(--mute);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.cg{grid-template-columns:minmax(0,1fr)}.percorso{grid-template-columns:minmax(0,1fr)}.percorso::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}.percorso li{padding:0 0 28px 44px}.tec,.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.fatti{gap:12px}.fatti p{margin:0}.fatti b{font-size:19px}.fatti span{font-size:13px;display:block;line-height:1.35}.sub{font-size:17px}.team th,.team td{display:block;width:auto!important;padding:2px 0;border:0}.team tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.logo span{display:none}.btn{padding:12px 16px}.piano{padding:18px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <a class="logo" href="#">Studio Dentistico Morandi<span>Bergamo, via dei Tigli 18</span></a>
+    <nav><a href="#percorso">Prima visita</a><a href="#costi">Costi</a><a href="#team">Team</a><a href="#orari">Orari</a><a class="btn" href="#prenota">Prenota</a></nav>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Prima visita di 45 minuti. Poi un piano scritto, con i prezzi.</h1>
+      <p class="sub">Odontoiatria generale, endodonzia, implantologia e allineatori. Ogni cura parte da un preventivo dettagliato dente per dente, valido sei mesi.</p>
+      <div class="fatti">
+        <p><b>60 €</b><span>prima visita con radiografia panoramica</span></p>
+        <p><b>48 ore</b><span>per avere il piano di cura scritto</span></p>
+        <p><b>In giornata</b><span>le urgenze, se chiamate entro le 11</span></p>
+      </div>
+      <div class="cta"><a class="btn" href="#prenota">Prenota la prima visita</a><a class="btn line" href="#costi">Vedi i costi</a></div>
+    </div>
+    <figure class="piano" style="margin:0">
+      <h2><span>Piano di cura, esempio</span><span>Paziente M.R.</span></h2>
+      <svg id="odo" viewBox="0 0 400 300" role="img" aria-label="Odontogramma delle due arcate con i denti 16, 36 e 46 segnati"></svg>
+      <ul class="voci">
+        <li><span class="n">16</span><span>Otturazione in composito</span><span class="p">120 €</span></li>
+        <li><span class="n">36</span><span>Devitalizzazione al microscopio</span><span class="p">380 €</span></li>
+        <li><span class="n">46</span><span>Corona in zirconia</span><span class="p">750 €</span></li>
+        <li><span class="n"></span><span>Igiene professionale</span><span class="p">90 €</span></li>
+        <li class="tot"><span></span><span>Totale</span><span class="p">1.340 €</span></li>
+      </ul>
+      <p class="firma">Tre sedute in quattro settimane. Rateizzabile in 10 mesi senza interessi.</p>
+    </figure>
+  </div>
+</div>
+
+<section id="percorso">
+  <div class="w">
+    <h2 class="t">Come funziona</h2>
+    <p class="lead">Nessuna cura il giorno della prima visita, salvo urgenze. Prima capite cosa c'è da fare e quanto costa, poi decidete.</p>
+    <ol class="percorso">
+      <li><span class="d">45 minuti</span><h3>Visita</h3><p>Controllo di denti, gengive e articolazione. Panoramica e foto intraorali, nello studio.</p></li>
+      <li><span class="d">Entro 48 ore</span><h3>Piano e preventivo</h3><p>Ve lo mandiamo per email e lo rivediamo insieme, al telefono o in studio, senza costi.</p></li>
+      <li><span class="d">Sedute da 30 a 90 minuti</span><h3>Cure</h3><p>Fissate tutte all'inizio. Se qualcosa cambia, il preventivo si aggiorna per iscritto prima.</p></li>
+      <li><span class="d">Ogni 6 mesi</span><h3>Controllo e igiene</h3><p>Vi richiamiamo noi. Il primo controllo dopo le cure è compreso.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="costi" id="costi">
+  <div class="w cg">
+    <div>
+      <h2 class="t">Quanto costa</h2>
+      <p class="lead" style="margin-bottom:24px">I prezzi di partenza delle cure più frequenti. Il preventivo dopo la visita è quello che conta, e non cambia senza il vostro consenso.</p>
+      <p class="note"><b>Pagamenti.</b> Contanti, carte, bonifico. Rate fino a 10 mesi senza interessi sopra i 600 €.</p>
+      <p class="note"><b>Fondi sanitari.</b> Lavoriamo con i principali fondi integrativi in forma indiretta: vi prepariamo noi la documentazione.</p>
+      <p class="note"><b>Detrazione.</b> Le spese odontoiatriche si detraggono al 19% nella dichiarazione dei redditi.</p>
+    </div>
+    <div class="tw"><table>
+      <tr><th>Prima visita<small>Con panoramica e foto</small></th><td>60 €</td></tr>
+      <tr><th>Igiene professionale<small>Circa 50 minuti</small></th><td>90 €</td></tr>
+      <tr><th>Otturazione in composito</th><td>da 110 €</td></tr>
+      <tr><th>Devitalizzazione<small>Incisivo, premolare, molare</small></th><td>da 280 €<small>molare 380 €</small></td></tr>
+      <tr><th>Corona in zirconia</th><td>750 €</td></tr>
+      <tr><th>Impianto con corona<small>Chirurgia, impianto, corona definitiva</small></th><td>da 1.650 €</td></tr>
+      <tr><th>Allineatori trasparenti<small>Due arcate, controlli compresi</small></th><td>da 3.200 €</td></tr>
+      <tr><th>Sbiancamento in studio</th><td>350 €</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2 class="t">Gli strumenti che usiamo</h2>
+    <p class="lead">Ne citiamo tre, perché cambiano qualcosa per voi.</p>
+    <div class="tec">
+      <div><h3>Radiografie digitali</h3><p>Una dose di radiazioni fino a dieci volte più bassa delle lastre tradizionali, e le immagini le vedete subito sullo schermo con noi.</p></div>
+      <div><h3>Scanner intraorale</h3><p>Per corone e allineatori niente pasta per le impronte: una scansione di pochi minuti.</p></div>
+      <div><h3>Microscopio operatorio</h3><p>Per le devitalizzazioni: canali più puliti, meno ritrattamenti negli anni.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" style="padding-top:0">
+  <div class="w">
+    <h2 class="t">Chi vi cura</h2>
+    <p class="lead">Quattro persone. Vedete sempre gli stessi medici, dalla prima visita all'ultimo controllo.</p>
+    <div class="tw"><table class="team">
+      <tr><th>Dott.ssa Chiara Morandi</th><td class="ruolo">Odontoiatra, direttore sanitario</td><td>Endodonzia e conservativa. Laurea a Milano, perfezionamento in endodonzia a Torino.</td><td class="albo">Albo Odontoiatri di Bergamo n. 0000</td></tr>
+      <tr><th>Dott. Luca Brembilla</th><td class="ruolo">Odontoiatra</td><td>Chirurgia e implantologia. Lavora con lo studio dal 2016.</td><td class="albo">Albo Odontoiatri di Bergamo n. 0000</td></tr>
+      <tr><th>Dott.ssa Sara Pesenti</th><td class="ruolo">Igienista dentale</td><td>Igiene, sbiancamenti e prevenzione per bambini e ragazzi.</td><td class="albo">Albo Igienisti Dentali n. 0000</td></tr>
+      <tr><th>Elena Rota</th><td class="ruolo">Segreteria</td><td>Appuntamenti, preventivi, pratiche con i fondi sanitari.</td><td class="albo"></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="orari" style="padding-top:0">
+  <div class="w info">
+    <div><h3>Orari</h3><dl class="orari"><dt>Lun–Gio</dt><dd>8:30–19:30</dd><dt>Venerdì</dt><dd>8:30–17:00</dd><dt>Sabato</dt><dd>8:30–13:00, a settimane alterne</dd></dl></div>
+    <div><h3>Urgenze</h3><p>Dolore forte, gonfiore, un dente rotto: chiamate entro le 11 e vi vediamo in giornata. Fuori orario, la segreteria vi indica il servizio di guardia.</p><p class="tel">035 000 4410</p></div>
+    <div><h3>Dove siamo</h3><p>Via dei Tigli 18, 24121 Bergamo, secondo piano con ascensore. Parcheggio Malpensata a 5 minuti a piedi; fermata bus Tigli davanti al portone.</p></div>
+  </div>
+</section>
+
+<section class="fine" id="prenota">
+  <div class="w">
+    <h2 class="t">Prenotate la prima visita</h2>
+    <p class="lead">Al telefono o per email. Di solito il primo appuntamento libero è entro una settimana.</p>
+    <div class="cta"><a class="btn" href="#prenota">035 000 4410</a><a class="btn line" href="#prenota">segreteria@studiomorandi.it</a></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Studio Dentistico Morandi, via dei Tigli 18, 24121 Bergamo. P.IVA 00000000000</span><span>Direttore sanitario Dott.ssa Chiara Morandi, Albo Odontoiatri di Bergamo n. 0000</span><span>Sito di esempio: attività e persone inventate.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Dentista, variante A</a>
+<script>
+{
+  const s=document.getElementById('odo');
+  // larghezze relative dei denti dal centrale al terzo molare
+  const wid=[8.5,6.5,7.5,7,6.5,10,9,8.5],tipo=['i','i','c','p','p','m','m','m'];
+  const segnati={16:1,36:1,46:1};
+  const arcata=(cx,cy,rx,ry,su)=>{let o='';const tot=wid.reduce((a,b)=>a+b,0),span=92;
+    [-1,1].forEach(lato=>{let acc=0;wid.forEach((w,k)=>{const mid=(acc+w/2)/tot*span;acc+=w;
+      const th=mid*Math.PI/180*lato,x=cx+rx*Math.sin(th),dy=ry*(1-Math.cos(th)),y=su?cy+dy:cy-dy;
+      const rot=Math.atan2((su?1:-1)*ry*Math.sin(th),rx*Math.cos(th))*180/Math.PI;
+      const q=su?(lato<0?1:2):(lato<0?4:3),n=q*10+k+1,on=segnati[n],sz=w*3.05;
+      const r=tipo[k]==='m'?6:tipo[k]==='p'?7:8,h=tipo[k]==="i"?sz*.6:sz*.95;
+      o+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><rect x="${-sz/2}" y="${-h/2}" width="${sz}" height="${h}" rx="${Math.min(r,h/2)}" fill="${on?'#2346d8':'#fff'}" stroke="${on?'#2346d8':'#0f1720'}" stroke-width="1.4"/>${tipo[k]==='m'?`<path d="M${-sz/4} 0H${sz/4}M0 ${-h/4}V${h/4}" stroke="${on?'#fff':'#9aa1ab'}" stroke-width="1.2"/>`:''}</g>`;
+      if(on){const lx=x+(lato<0?-36:36);o+=`<text x="${lx.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="800" fill="#2346d8">${n}</text>`}
+    })});return o};
+  s.innerHTML=`<text x="200" y="22" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#4f5965">arcata superiore</text>`+arcata(200,40,150,100,true)+arcata(200,264,142,96,false)+`<text x="200" y="292" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#4f5965">arcata inferiore</text><text x="14" y="156" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#4f5965">dx</text><text x="386" y="156" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#4f5965">sx</text>`;
+}
+</script>
+</body>
+</html>

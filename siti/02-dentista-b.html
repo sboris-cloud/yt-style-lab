@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Dentistico Morandi, dentista di famiglia a Bergamo</title>
+<meta name="description" content="Dentista di famiglia a Bergamo, anche per chi ha paura: visita di conoscenza gratuita, sedazione cosciente, bambini dai 3 anni.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Figtree:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano: caldo, gentile, mai infantile
+   IDEA il cartoncino dell'appuntamento che lo studio vi dà in mano, scritto a penna
+   PICTURE il cartoncino promemoria disegnato grande, con la nota a mano per chi ha paura; più sotto una scala che sale, livello di paura per livello di cura
+   COLOUR albicocca #fbd2b6, prugna #36192a, menta #cfe8d8, bianco
+   TYPE Fraunces morbido per i titoli, Figtree per il testo, Caveat solo per la scrittura a mano sul cartoncino
+   LAYOUT laptop: titolo a sinistra nella fascia albicocca, cartoncino a destra; telefono: titolo, cartoncino, pulsante */
+:root{color-scheme:light;--bg:#fff;--ink:#36192a;--mute:#6b5160;--apri:#fbd2b6;--apri2:#f4b894;--menta:#cfe8d8;--rosa:#d8445a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;letter-spacing:-.015em;line-height:1.05;margin:0}
+.top{background:var(--apri);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.logo{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;white-space:nowrap}
+.btn:hover{background:var(--rosa)}
+.btn.soft{background:#fff;color:var(--ink)}
+.btn.soft:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(24px,5vw,72px) clamp(48px,7vw,104px)}
+h1{font-size:clamp(44px,5.6vw,80px)}
+.hero p{font-size:20px;max-width:44ch;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cart{position:relative;transform:rotate(-2.5deg);filter:drop-shadow(0 18px 24px rgba(54,25,42,.18))}
+.cart svg{display:block;width:100%;height:auto}
+section{padding-block:clamp(56px,8vw,112px)}
+h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:16px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin:0 0 40px}
+.scala{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+.gradino{background:var(--apri);border-radius:18px 18px 4px 4px;padding:22px 20px;display:flex;flex-direction:column;justify-content:flex-end}
+.gradino:nth-child(1){min-height:250px}.gradino:nth-child(2){min-height:300px;background:#f9c4a3}.gradino:nth-child(3){min-height:350px;background:var(--apri2)}.gradino:nth-child(4){min-height:400px;background:var(--ink);color:#fff}
+.gradino q{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:23px;line-height:1.15;font-weight:600;quotes:"“" "”";display:block;margin-bottom:14px}
+.gradino p{margin:0;font-size:16px}
+.gradino:nth-child(4) p{color:#f3dfe6}
+.gradino b{display:block;margin-bottom:4px}
+.bimbi{background:var(--menta)}
+.bg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1.5px solid rgba(54,25,42,.25)}
+.lista .eta{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:24px;line-height:1.1}
+.lista h3{font-size:21px;margin-bottom:4px}
+.lista p{margin:0;color:var(--mute)}
+.persone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.persone h3{font-size:23px;margin:14px 0 2px}
+.persone .r{font-weight:700;font-size:15px;color:var(--rosa)}
+.persone p{margin:8px 0 0;color:var(--mute);font-size:16px}
+.ritratto{aspect-ratio:1/1;border-radius:18px;background:var(--apri);display:grid;place-items:end start;padding:14px;font-size:13.5px;color:var(--mute)}
+.ritratto.m{background:var(--menta)}
+.urg{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:center}
+.urg h2{color:#fff}
+.urg p{color:#f3dfe6;font-size:18px;margin:0}
+.urg .num{font-family:Fraunces,serif;font-variation-settings:"SOFT" 100;font-size:clamp(36px,4vw,54px);font-weight:600;color:var(--apri);display:block;line-height:1}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:56px}
+.info h3{font-size:24px;margin-bottom:10px}
+.info p{margin:0 0 8px;color:var(--mute)}
+.prezzi{list-style:none;margin:0;padding:0}
+.prezzi li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #d9c5cd;color:var(--mute)}
+.prezzi b{color:var(--ink);white-space:nowrap}
+.fine{background:var(--apri);text-align:left}
+.fine h2{max-width:16ch}
+footer{background:var(--apri);color:var(--mute);font-size:14.5px;padding-block:0 calc(32px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;border-top:1.5px solid rgba(54,25,42,.2);padding-top:24px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.bg,.urg{grid-template-columns:minmax(0,1fr)}.persone{grid-template-columns:repeat(2,minmax(0,1fr))}.scala{grid-template-columns:repeat(2,minmax(0,1fr))}.gradino{min-height:0!important}.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.scala{grid-template-columns:minmax(0,1fr)}.hero p{font-size:18px}.cart{transform:rotate(-1.5deg)}.persone{gap:20px}.persone h3{font-size:20px}.lista li{grid-template-columns:4.6em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="w">
+    <header><a class="logo" href="#">Studio Morandi</a><nav><a href="#paura">Se avete paura</a><a href="#bambini">Bambini</a><a href="#persone">Chi siamo</a><a href="#dove">Orari</a><a class="btn" href="#prenota">Prenota</a></nav></header>
+    <div class="hero">
+      <div>
+        <h1>Il dentista di famiglia, anche per chi ha paura del dentista.</h1>
+        <p>Siamo a Bergamo dal 2004. Curiamo nonni, genitori e bambini dai tre anni, con calma, spiegando tutto prima e fermandoci quando serve.</p>
+        <div class="cta"><a class="btn" href="#prenota">Prenota una visita</a><a class="btn soft" href="#paura">Ho paura: come fate?</a></div>
+      </div>
+      <div class="cart">
+        <svg viewBox="0 0 520 330" role="img" aria-label="Cartoncino promemoria dell'appuntamento, con una nota scritta a mano">
+          <rect x="0" y="0" width="520" height="330" rx="10" fill="#fffdf9"/>
+          <rect x="0" y="0" width="520" height="64" rx="10" fill="#36192a"/>
+          <rect x="0" y="40" width="520" height="24" fill="#36192a"/>
+          <text x="28" y="41" font-family="Fraunces,serif" font-size="22" font-weight="600" fill="#fff">Studio Morandi</text>
+          <text x="492" y="41" text-anchor="end" font-family="Figtree,sans-serif" font-size="15" fill="#fbd2b6">Promemoria appuntamento</text>
+          <g font-family="Figtree,sans-serif" font-size="14" fill="#6b5160">
+            <text x="28" y="100">Giorno</text><text x="200" y="100">Ora</text><text x="320" y="100">Con</text>
+            <text x="28" y="196">Note</text>
+          </g>
+          <g stroke="#e6d6dc" stroke-width="1.5"><path d="M28 146h150M200 146h100M320 146h172M28 236h464M28 276h464"/></g>
+          <g font-family="Caveat,cursive" fill="#2b3a8f">
+            <text x="30" y="138" font-size="34" font-weight="700">martedì 14</text>
+            <text x="202" y="138" font-size="34" font-weight="700">17:30</text>
+            <text x="322" y="138" font-size="32" font-weight="700">dott.ssa Chiara</text>
+            <text x="30" y="228" font-size="29" font-weight="500">Solo per conoscerci: niente trapano, promesso.</text>
+            <text x="30" y="268" font-size="29" font-weight="500">Se vuole fermarsi, alzi la mano.</text>
+          </g>
+          <g transform="translate(436 300) rotate(-14)"><circle r="34" fill="#cfe8d8"/><text text-anchor="middle" y="-4" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#36192a">visita</text><text text-anchor="middle" y="13" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#36192a">gratuita</text></g>
+          <text x="28" y="312" font-family="Figtree,sans-serif" font-size="13" fill="#6b5160">via dei Tigli 18, Bergamo · 035 000 4410</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="paura">
+  <div class="w">
+    <h2>Se avete paura</h2>
+    <p class="lead">Succede a una persona su tre, e non c'è niente di cui vergognarsi. Ditecelo al telefono quando prenotate: per ogni livello di paura abbiamo un modo di lavorare.</p>
+    <div class="scala">
+      <div class="gradino"><q>Mi agito un po'.</q><p><b>Spieghiamo prima, sempre.</b>Vi diciamo cosa facciamo e quanto dura. Alzate la mano e ci fermiamo, senza discutere.</p></div>
+      <div class="gradino"><q>Mi fa paura l'ago.</q><p><b>Anestesia senza dolore.</b>Prima un gel che addormenta la gengiva, poi l'anestesia computerizzata: lenta, quasi non si sente.</p></div>
+      <div class="gradino"><q>Non riesco a sedermi su quella poltrona.</q><p><b>Un primo incontro per conoscerci.</b>Venti minuti, gratuiti, seduti a un tavolo. Si guarda lo studio, si parla, non si cura niente.</p></div>
+      <div class="gradino"><q>È da anni che non ci vado.</q><p><b>Sedazione cosciente.</b>Protossido d'azoto con una mascherina sul naso: restate svegli e tranquilli. Per i casi più seri lavoriamo con un anestesista.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bimbi" id="bambini">
+  <div class="w bg">
+    <div>
+      <h2>I bambini</h2>
+      <p class="lead" style="color:var(--ink)">La prima visita la facciamo verso i tre anni, quando ancora non c'è niente da curare. Così il dentista diventa un posto dove si va a contare i denti, non dove fa male.</p>
+      <a class="btn" href="#prenota">Prenota la visita per un bambino</a>
+    </div>
+    <ul class="lista">
+      <li><span class="eta">3 anni</span><div><h3>Prima visita</h3><p>Il bambino sale sulla poltrona che va su e giù, conta i denti con lo specchietto, si porta a casa uno spazzolino. 40 €.</p></div></li>
+      <li><span class="eta">6 anni</span><div><h3>Sigillature</h3><p>Una resina sui molari permanenti appena spuntati: protegge dalla carie, non si sente niente. 45 € per dente.</p></div></li>
+      <li><span class="eta">7 anni</span><div><h3>Controllo ortodontico</h3><p>Guardiamo come crescono i denti e la mandibola. Se serve un apparecchio, a questa età spesso basta per meno tempo.</p></div></li>
+      <li><span class="eta">Sempre</span><div><h3>Genitori in sala</h3><p>Potete restare accanto al bambino per tutta la visita. Lo preferiamo.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="persone">
+  <div class="w">
+    <h2>Chi trovate in studio</h2>
+    <p class="lead">Siamo in quattro. Ci conoscete al primo appuntamento e ci ritrovate a ogni controllo.</p>
+    <div class="persone">
+      <div><div class="ritratto">Ritratto, luce della finestra</div><h3>Chiara Morandi</h3><span class="r">Dentista, ha aperto lo studio</span><p>Si occupa di cure conservative e devitalizzazioni. È lei che fa le visite di conoscenza.</p></div>
+      <div><div class="ritratto m">Ritratto, luce della finestra</div><h3>Luca Brembilla</h3><span class="r">Dentista, chirurgia e impianti</span><p>Calmo, lento quando serve. Fa anche le sedazioni insieme all'anestesista.</p></div>
+      <div><div class="ritratto">Ritratto, luce della finestra</div><h3>Sara Pesenti</h3><span class="r">Igienista</span><p>Segue i bambini dalla prima visita. Ha sempre in tasca uno specchietto in più.</p></div>
+      <div><div class="ritratto m">Ritratto, luce della finestra</div><h3>Elena Rota</h3><span class="r">Segreteria</span><p>Risponde al telefono, sposta gli appuntamenti, vi aiuta con le pratiche dei fondi sanitari.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dove" style="padding-top:0">
+  <div class="w">
+    <div class="urg">
+      <div><h2>Mal di denti adesso?</h2><p>Chiamate entro le 11 e vi visitiamo oggi stesso. Fuori orario la segreteria telefonica vi dà il numero della guardia odontoiatrica.</p></div>
+      <div><span class="num">035 000 4410</span></div>
+    </div>
+    <div class="info">
+      <div><h3>Orari</h3><p>Dal lunedì al giovedì 8:30–19:30<br>Venerdì 8:30–17:00<br>Sabato mattina, a settimane alterne</p></div>
+      <div><h3>Dove</h3><p>Via dei Tigli 18, Bergamo. Secondo piano, c'è l'ascensore e la sala d'attesa ha un angolo per i passeggini. Bus fermata Tigli, davanti al portone.</p></div>
+      <div><h3>Qualche prezzo</h3><ul class="prezzi"><li>Visita di conoscenza<b>gratuita</b></li><li>Prima visita con panoramica<b>60 €</b></li><li>Visita bambini<b>40 €</b></li><li>Igiene<b>90 €</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="fine" id="prenota">
+  <div class="w">
+    <h2>Chiamateci, anche solo per fare domande.</h2>
+    <p class="lead" style="color:var(--ink)">Risponde Elena, dal lunedì al venerdì. Se preferite scrivere, vi richiamiamo noi nell'orario che ci indicate.</p>
+    <div class="cta"><a class="btn" href="#prenota">035 000 4410</a><a class="btn soft" href="#prenota">ciao@studiomorandi.it</a></div>
+  </div>
+</section>
+<footer><div class="w"><span>Studio Dentistico Morandi, via dei Tigli 18, 24121 Bergamo. P.IVA 00000000000</span><span>Direttore sanitario Dott.ssa Chiara Morandi, Albo Odontoiatri di Bergamo n. 0000</span><span>Sito di esempio: attività e persone inventate.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Dentista, variante B</a>
+</body>
+</html>

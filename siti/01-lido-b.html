@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elvira, beach club a Marina di Pietrasanta</title>
+<meta name="description" content="Elvira, spiaggia di giorno e aperitivo al tramonto a Marina di Pietrasanta. Cene sulla sabbia il venerdì e il sabato.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: sera d'estate, voce bassa
+   IDEA una sola linea d'orizzonte al tramonto, come una fotografia di mare a lunga posa
+   PICTURE cielo e mare al tramonto a tutto schermo, il sole a metà sull'orizzonte, gli ombrelloni chiusi sulla riva; più sotto la curva vera del tramonto da aprile a settembre
+   COLOUR cielo albicocca-rosa-lilla, mare indaco #1b2350, fondo rosa sabbia #f5e8e2, inchiostro indaco #1a1f45, corallo #d9583f
+   TYPE Instrument Serif per i titoli, Manrope per il testo
+   LAYOUT laptop: scena a tutto schermo con il nome nel cielo in alto a sinistra; telefono: scena alta 86svh, testo nel cielo */
+:root{color-scheme:light;--bg:#f5e8e2;--ink:#1a1f45;--mute:#585b7e;--coral:#d9583f;--night:#141a3c;--line:#e2cdc5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0}
+.hero{position:relative;height:min(100svh,940px);min-height:600px;color:var(--ink);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;height:100%;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"Instrument Serif",serif;font-size:30px;text-decoration:none}
+nav{display:flex;gap:28px;font-weight:500;font-size:15px;align-items:center}
+nav a{text-decoration:none}
+.pill{border:1px solid currentColor;border-radius:999px;padding:9px 16px}
+.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.titolo{margin-top:clamp(40px,9vh,110px);max-width:640px}
+h1{font-size:clamp(64px,10vw,150px)}
+.titolo p{font-size:clamp(18px,1.5vw,21px);max-width:34ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--coral)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.oggi{position:absolute;right:max(5vw,16px);bottom:calc(28px + env(safe-area-inset-bottom,0px));color:#f5e8e2;font-size:15px;text-align:right}
+.oggi b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;line-height:1}
+section{padding-block:clamp(56px,8vw,120px)}
+h2{font-size:clamp(42px,5vw,72px);margin-bottom:18px}
+.lead{font-size:19px;max-width:56ch;margin:0;color:var(--ink)}
+.sole{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:end}
+.fig{position:relative;height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13px Manrope,sans-serif;fill:var(--mute)}
+.fig .big{font:400 22px "Instrument Serif",serif;fill:var(--ink)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:14px}
+.legenda i{display:inline-block;width:22px;height:0;border-top:2px solid var(--coral);vertical-align:middle;margin-right:8px}
+.legenda i.d{border-top:2px dashed var(--ink)}
+.cena{background:var(--night);color:#f1e6df}
+.cena .lead{color:#f1e6df}
+.cena-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.fatti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:36px}
+.fatti b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;line-height:1.1;color:#fff}
+.fatti span{color:#b9b6cf;font-size:15px}
+.portate{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
+.portate li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.portate h3{font-size:27px;color:#fff}
+.portate p{margin:2px 0 0;color:#b9b6cf;font-size:15px}
+.cena .note{color:#b9b6cf;font-size:15px;margin-top:18px}
+.giorno{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.giorno div{border-top:1.5px solid var(--ink);padding-top:16px}
+.giorno h3{font-size:30px;margin-bottom:6px}
+.giorno p{margin:0;color:var(--mute)}
+.prezzo{font-size:15px;color:var(--ink)!important;margin-top:10px!important;font-weight:700}
+.prenota{background:linear-gradient(180deg,var(--bg),#ead2cb)}
+.pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#fff;border-radius:18px;padding:clamp(20px,3vw,32px)}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mute)}
+input,select{font:16px Manrope,sans-serif;color:var(--ink);padding:12px 14px;border:1px solid #cdb9b1;border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid var(--coral);outline-offset:1px}
+.full{grid-column:1/-1}
+.ok{grid-column:1/-1;margin:0;font-size:15px;color:var(--ink);background:#f5e8e2;border-radius:10px;padding:12px 14px}
+.recapiti{margin-top:26px;display:grid;gap:4px;font-size:17px}
+footer{background:var(--night);color:#b9b6cf;font-size:14.5px;padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:#fff;font-weight:500}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:900px){nav a:not(.pill){display:none}.sole,.cena-g,.pg{grid-template-columns:minmax(0,1fr)}.giorno{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero{height:86svh;min-height:560px}.oggi{left:max(5vw,16px);text-align:left}.fig{height:300px}form{grid-template-columns:minmax(0,1fr)}.fatti b{font-size:27px}}
+@media (prefers-reduced-motion:no-preference){#solep{animation:cala 6s ease-out both}@keyframes cala{from{transform:translateY(-26px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg viewBox="0 0 1440 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9abd2"/><stop offset=".45" stop-color="#eeb3ad"/><stop offset="1" stop-color="#f8cf9f"/></linearGradient>
+      <linearGradient id="acqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f78"/><stop offset="1" stop-color="#151b40"/></linearGradient>
+      <linearGradient id="riva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2547"/><stop offset="1" stop-color="#141a3c"/></linearGradient>
+      <clipPath id="sopra"><rect width="1440" height="600"/></clipPath>
+    </defs>
+    <rect width="1440" height="600" fill="url(#cielo)"/>
+    <g clip-path="url(#sopra)"><circle id="solep" cx="1010" cy="604" r="62" fill="#fff1d6"/></g>
+    <rect y="600" width="1440" height="340" fill="url(#acqua)"/>
+    <g fill="#ffe4bf" id="riflesso"></g>
+    <path d="M0 842 Q360 826 720 836 T1440 830 V940 H0Z" fill="url(#riva)"/>
+      </svg>
+  <div class="w">
+    <header><a class="logo" href="#">Elvira</a><nav><a href="#sera">La sera</a><a href="#cena">Cena</a><a href="#giorno">Di giorno</a><a class="pill" href="#prenota">Prenota</a></nav></header>
+    <div class="titolo">
+      <h1>Elvira</h1>
+      <p>Spiaggia a Marina di Pietrasanta dal 1956. Di giorno il mare, al tramonto l'aperitivo, il venerdì e il sabato la cena sulla sabbia.</p>
+      <div class="cta"><a class="btn" href="#prenota">Prenota la cena</a><a class="btn ghost" href="#giorno">Ombrelloni</a></div>
+    </div>
+  </div>
+  <p class="oggi"><b id="tram">21:05</b>tramonto di oggi a Marina di Pietrasanta</p>
+</div>
+
+<section id="sera">
+  <div class="w sole">
+    <div>
+      <h2>L'aperitivo segue il sole</h2>
+      <p class="lead">Non abbiamo un orario fisso: il bar della spiaggia apre un'ora e un quarto prima del tramonto e chiude quando il cielo diventa blu. A fine giugno vuol dire le 19:50, a settembre le 18:15.</p>
+    </div>
+    <div>
+      <div class="fig" id="fig" role="img" aria-label="Grafico: ora del tramonto da fine aprile a fine settembre a Marina di Pietrasanta, con l'ora di apertura dell'aperitivo un'ora e un quarto prima"><svg id="sv"></svg></div>
+      <div class="legenda"><span><i></i>Tramonto</span><span><i class="d"></i>Apre il bar della spiaggia</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cena" id="cena">
+  <div class="w cena-g">
+    <div>
+      <h2>Cena sulla sabbia</h2>
+      <p class="lead">Il venerdì e il sabato, da giugno a metà settembre, spostiamo gli ombrelloni della prima fila e apparecchiamo ventiquattro tavoli sulla rena. Un menu, cinque portate, il pesce che arriva la mattina da Viareggio.</p>
+      <div class="fatti">
+        <p><b>68 €</b><span>a persona, vini esclusi</span></p>
+        <p><b>24 tavoli</b><span>da due a otto persone</span></p>
+        <p><b>Dalle 20:30</b><span>un solo turno per sera</span></p>
+        <p><b>Cucina</b><span>Matteo Gori, prima al Bagno Elvira di giorno</span></p>
+      </div>
+    </div>
+    <div>
+      <ul class="portate">
+        <li><h3>Crudo di gamberi di Viareggio</h3><p>Pesca bianca, olio di frantoio di Seravezza</p></li>
+        <li><h3>Acciughe in tempura</h3><p>Maionese al limone salato</p></li>
+        <li><h3>Spaghettone alle arselle e bottarga</h3><p>Le arselle della nostra costa, quando il mare le dà</p></li>
+        <li><h3>Ombrina alla brace</h3><p>Fagiolini, pomodori del Puntone, salsa verde</p></li>
+        <li><h3>Torta coi bischeri, rivista</h3><p>Il dolce di Pietrasanta, con gelato al riso</p></li>
+      </ul>
+      <p class="note">Menu di luglio. Cambia ogni tre settimane; avvisateci di allergie e intolleranze quando prenotate.</p>
+    </div>
+  </div>
+</section>
+
+<section id="giorno">
+  <div class="w">
+    <h2>Di giorno</h2>
+    <p class="lead">La spiaggia resta quella di sempre: sette file di ombrelloni, la passerella fino all'acqua, il bagnino dalle 9 alle 19.</p>
+    <div class="giorno">
+      <div><h3>Ombrellone</h3><p>Ombrellone e due lettini, dalle 7:30 alle 19:30. Le prime file vanno prenotate almeno il giorno prima.</p><p class="prezzo">Da 28 € a 45 € al giorno</p></div>
+      <div><h3>Pranzo</h3><p>Dalle 12:30 alle 15:00, sotto la tettoia o all'ombrellone. Pasta, pesce, insalate, la schiacciata del pomeriggio.</p><p class="prezzo">Piatti da 12 € a 22 €</p></div>
+      <div><h3>Stagione</h3><p>Abbonamenti mensili e stagionali con la cabina. Le richieste si aprono il 15 gennaio.</p><p class="prezzo">Da 1.750 € la stagione</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="prenota" id="prenota">
+  <div class="w pg">
+    <div>
+      <h2>Prenota</h2>
+      <p class="lead">Per la cena serve una prenotazione. Per l'aperitivo no: venite e trovate posto sulla sabbia o al banco.</p>
+      <div class="recapiti"><span>+39 0584 000 214</span><span>sera@elviraspiaggia.it</span><span>Viale delle Tamerici 31, Marina di Pietrasanta</span></div>
+    </div>
+    <form id="f">
+      <label>Sera<select id="sera-sel"><option>Venerdì 2 luglio</option><option>Sabato 3 luglio</option><option>Venerdì 9 luglio</option><option>Sabato 10 luglio</option></select></label>
+      <label>Persone<select id="persone"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="full">Nome<input id="nome" required autocomplete="name"></label>
+      <label class="full">Telefono<input id="tel" type="tel" required autocomplete="tel"></label>
+      <button class="btn full" type="submit">Chiedi il tavolo</button>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="w"><span><b>Elvira</b>, Viale delle Tamerici 31, 55045 Marina di Pietrasanta (LU)</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Lido, variante B</a>
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const rif=document.getElementById('riflesso');
+  for(let i=0;i<14;i++){const w=120-i*7;rif.appendChild(mk('rect',{x:1010-w/2+((i*37)%11-5),y:612+i*15,width:w,height:3,rx:1.5,opacity:(.8-i*.05).toFixed(2)}))}
+
+  // ora del tramonto (minuti, ora legale) per Marina di Pietrasanta
+  const lat=43.957,lon=10.225,R=Math.PI/180;
+  const tramonto=d=>{const n=Math.round((d-new Date(d.getFullYear(),0,0))/864e5);const g=2*Math.PI/365*(n-.5);
+    const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+    const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+    const ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat*R)*Math.cos(de))-Math.tan(lat*R)*Math.tan(de))/R;return 720-4*(lon-ha)-eq+120};
+  const hm=m=>`${Math.floor(m/60)}:${String(Math.round(m%60)).padStart(2,'0')}`;
+  const oggi=new Date(),mese=oggi.getMonth();
+  const rif2=(mese>=3&&mese<=8)?oggi:new Date(oggi.getFullYear(),5,21);
+  document.getElementById('tram').textContent=hm(tramonto(rif2));
+  if(rif2!==oggi)document.querySelector('.oggi').lastChild.textContent='tramonto del 21 giugno a Marina di Pietrasanta';
+
+  const s=document.getElementById('sv'),box=document.getElementById('fig');
+  const a=new Date(2027,3,25),b=new Date(2027,8,27),days=[];
+  for(let t=+a;t<=+b;t+=864e5)days.push(new Date(t));
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,m={l:44,r:12,t:34,b:30};
+    const y0=17.75*60,y1=21.5*60;
+    const X=i=>m.l+i/(days.length-1)*(W-m.l-m.r),Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+    const pts=days.map((d,i)=>[X(i),Y(tramonto(d))]),ap=days.map((d,i)=>[X(i),Y(tramonto(d)-75)]);
+    const line=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+    let o='';
+    for(let h=18;h<=21;h++){const y=Y(h*60);o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e2cdc5"/><text x="0" y="${y+4}">${h}:00</text>`}
+    o+=`<path d="${line(pts)}L${X(days.length-1)} ${H-m.b}L${m.l} ${H-m.b}Z" fill="#eeb3ad" opacity=".35"/>`;
+    o+=`<path d="${line(pts)}" fill="none" stroke="#d9583f" stroke-width="3"/>`;
+    o+=`<path d="${line(ap)}" fill="none" stroke="#1a1f45" stroke-width="2" stroke-dasharray="5 5"/>`;
+    const mesi=['mag','giu','lug','ago','set'],step=W<520?2:1;
+    mesi.forEach((n,k)=>{if(k%step)return;const i=days.findIndex(d=>d.getMonth()===k+4&&d.getDate()===1);const x=X(i);o+=`<line x1="${x}" x2="${x}" y1="${H-m.b}" y2="${H-m.b+5}" stroke="#585b7e"/><text x="${x}" y="${H-6}" text-anchor="middle">${n}</text>`});
+    const ip=days.findIndex(d=>d.getMonth()===5&&d.getDate()===27),pk=pts[ip];
+    o+=`<circle cx="${pk[0]}" cy="${pk[1]}" r="5" fill="#d9583f"/><text class="big" x="${pk[0]}" y="${pk[1]-14}" text-anchor="middle">21:05</text>`;
+    const iS=days.length-1;o+=`<circle cx="${pts[iS][0]}" cy="${pts[iS][1]}" r="4" fill="#d9583f"/><text x="${pts[iS][0]-10}" y="${pts[iS][1]+18}" text-anchor="end">19:08</text>`;
+    s.innerHTML=o};
+  const ro=new ResizeObserver(draw);ro.observe(box);
+
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{e.preventDefault();ok.hidden=false;ok.textContent=`Grazie ${document.getElementById('nome').value.trim()||''}. Richiesta per ${document.getElementById('persone').value} persone, ${document.getElementById('sera-sel').value}: vi richiamiamo entro sera per confermare. (Esempio: nessun dato viene inviato.)`});
+}
+</script>
+</body>
+</html>
