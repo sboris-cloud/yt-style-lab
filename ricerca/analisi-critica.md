@@ -94,3 +94,13 @@ Molti siti mettono **un popup promozionale sopra il banner dei cookie**: panetto
 6. **Fisioterapia: via il kinesio tape dall'immagine principale**, perché è il cliché della categoria. Al suo posto il grafico del recupero della forza dopo il crociato, con la soglia del 90% per tornare allo sport: è quello che uno studio serio misura davvero.
 7. **Fotografia.** Dove ho disegnato, il brief ora chiede soprattutto persone vere: i titolari, le mani al lavoro. Nei siti visti è la differenza più forte (Gran Ander, 50 Kalò, Solito, Occhipinti).
 8. **Confermate le scelte controcorrente:** menu del giorno in home, gusti di oggi, prezzi pubblicati, situazioni e costi nel sito legale, urgenze in cima nel veterinario. Nessun sito reale lo fa, ed è proprio dove i clienti trovano meno risposte.
+
+## Verifica di sicurezza (1° dicembre 2026)
+
+Controlli fatti dopo la raccolta, su richiesta:
+
+- **Siti visitati.** I 100 domini e gli 8 link in uscita dell'indice sono stati verificati con Google Safe Browsing. 94 risultano "nessun contenuto pericoloso". Per 6 siti piccoli Google non ha dati sufficienti: nessuna segnalazione, ma neanche una conferma. Nessuno risulta segnalato come pericoloso. Gli 8 link in uscita sono tutti puliti.
+- **Come sono stati visitati.** Browser headless in un container isolato e usa e getta, senza credenziali, senza accettare cookie, senza compilare moduli e senza scaricare file. Gli script dei siti sono girati solo dentro il browser, come in una normale visita. Non è rimasto nessun file scaricato.
+- **File scaricati.** Solo i 113 caratteri WOFF2, presi esclusivamente dal servizio ufficiale `fonts.gstatic.com` (licenza OFL). Hanno tutti la firma `wOF2` corretta. Le immagini nella repo sono screenshot fatti da noi, verificate come immagini valide.
+- **Antivirus.** ClamAV 1.5.4 con firme aggiornate (3,6 milioni) sulla repo e sulla cartella di lavoro: 1.003 file analizzati, 0 infetti.
+- **Pagine pubblicate.** Nessuna risorsa esterna (script, fogli di stile, immagini, caratteri) e solo script interni scritti per questo progetto.
