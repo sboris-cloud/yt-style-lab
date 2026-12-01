@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nassa, ristorante di mare a Camogli</title>
+<meta name="description" content="Nassa, cucina di mare a Camogli: il menu cambia ogni sera con il pescato. Calendario del pesce del golfo, degustazioni, prenotazioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: sera, voce bassa, la cucina al centro
+   IDEA la lampara: la barca che di notte accende la luce per chiamare le acciughe
+   PICTURE notte sul golfo, il promontorio con le luci del paese, un gozzo con la lampara accesa e il banco di acciughe nel cono di luce; più sotto il calendario del pescato, mese per mese
+   COLOUR notte #08111b, mare #0c1b2a, luce #ffd27a, argento #c7d2db, vetro di mare #86b8a8, testo #ebe5da
+   TYPE Italiana per i titoli, Instrument Sans per il testo
+   LAYOUT laptop: scena a tutto schermo, titolo nel cielo a sinistra, barca al centro sull'acqua; telefono: titolo nel cielo, barca sotto */
+:root{color-scheme:dark;--bg:#08111b;--bg2:#0e1c2a;--ink:#ebe5da;--mute:#9fa9b3;--luce:#ffd27a;--vetro:#86b8a8;--rule:#22323f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Italiana,Didot,serif;font-weight:400;line-height:1.04;letter-spacing:0;margin:0}
+.hero{position:relative;height:min(100svh,960px);min-height:620px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(24px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:Italiana,serif;font-size:30px;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--luce)}
+.btn{display:inline-block;background:var(--luce);color:#1a1408;text-decoration:none;font-weight:600;font-size:15.5px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#fff}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.titolo{max-width:600px;margin-top:clamp(56px,12vh,140px)}
+h1{font-size:clamp(54px,7vw,108px)}
+.titolo p{font-size:19px;color:#c9d0d6;max-width:38ch;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:clamp(64px,8vw,120px)}
+h2{font-size:clamp(44px,5vw,76px);margin-bottom:18px}
+.lead{font-size:19px;color:#c9d0d6;max-width:58ch;margin:0 0 44px}
+.cal{background:var(--bg2)}
+.cw{overflow-x:auto}
+.griglia{display:grid;grid-template-columns:9.5em repeat(12,minmax(26px,1fr));gap:6px 4px;min-width:560px;font-size:14px}
+.griglia .m{color:var(--mute);text-align:center;font-size:13px;padding-bottom:6px}
+.griglia .m.ora{color:var(--luce);font-weight:600}
+.griglia .s{font-size:16px;padding-right:10px;white-space:nowrap;align-self:center}
+.griglia i{display:block;height:22px;background:#17283a;border-radius:2px}
+.griglia i.on{background:var(--vetro)}
+.griglia i.on.ora{background:var(--luce)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--mute);font-size:14.5px;margin-top:18px}
+.leg b{display:inline-block;width:18px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.formule{display:grid;gap:14px;margin-top:8px}
+.formula{border:1px solid var(--rule);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.formula h3{font-size:30px}
+.formula p{margin:2px 0 0;color:var(--mute);font-size:15.5px}
+.formula span{font-family:Italiana,serif;font-size:32px;white-space:nowrap;color:var(--luce)}
+.portate{list-style:none;margin:0;padding:0;counter-reset:p}
+.portate li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.portate h3{font-size:30px}
+.portate p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.nota{color:var(--mute);font-size:15px;margin-top:18px}
+.chi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.chi h3{font-size:38px}
+.chi .r{color:var(--vetro);font-size:15px;margin:4px 0 12px;display:block}
+.chi p{margin:0 0 12px;color:#c9d0d6}
+.pren{background:var(--bg2)}
+.pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:#0a1520;border:1px solid #33475a;padding:12px;border-radius:6px;width:100%;color-scheme:dark}
+input:focus,select:focus{outline:2px solid var(--luce);outline-offset:1px}
+.full{grid-column:1/-1}
+.ok{grid-column:1/-1;margin:0;color:var(--ink);background:#132536;padding:12px;border-radius:6px;font-size:15px}
+.rec{font-size:20px;margin:0 0 4px}
+.ora-sotto{color:var(--mute);margin:18px 0 0;font-size:15.5px}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#ebe5da;color:#08111b;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.92}
+@media (max-width:980px){nav a:not(.btn){display:none}.menu,.chi,.pg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero{height:auto;min-height:0}.hero>.w{padding-bottom:450px}.griglia{grid-template-columns:7.5em repeat(12,minmax(18px,1fr));min-width:0;gap:5px 2px}.griglia .s{font-size:14px}.griglia .m{font-size:11.5px}.griglia i{height:18px}form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.pesce{animation:nuota 7s ease-in-out infinite alternate}@keyframes nuota{to{transform:translateX(14px)}}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg viewBox="0 0 1440 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060c14"/><stop offset="1" stop-color="#14263b"/></linearGradient>
+      <linearGradient id="mare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1d2d"/><stop offset="1" stop-color="#050a10"/></linearGradient>
+      <radialGradient id="alone"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset=".25" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cono" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".42"/><stop offset=".55" stop-color="#86b8a8" stop-opacity=".12"/><stop offset="1" stop-color="#86b8a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1440" height="560" fill="url(#cielo)"/>
+    <g id="stelle" fill="#fff"></g>
+    <path d="M0 520 Q120 470 240 488 Q330 430 420 470 Q520 500 600 540 L0 560Z" fill="#0b1724"/>
+    <path d="M980 548 Q1120 470 1260 452 Q1360 440 1440 470 V560 H960Z" fill="#0a1520"/>
+    <g id="luci" fill="#ffcf7a"></g>
+    <rect y="556" width="1440" height="384" fill="url(#mare)"/>
+    <ellipse cx="770" cy="760" rx="300" ry="150" fill="url(#cono)"/>
+    <g id="riflessi" fill="#ffd27a"></g>
+    <g id="acciughe"></g>
+    <g transform="translate(770 640)">
+      <path d="M-92 0 Q-80 26 -40 30 H54 Q86 28 100 0 Z" fill="#101a24" stroke="#2b3d4e" stroke-width="1.5"/>
+      <path d="M-92 0 H100" stroke="#c7d2db" stroke-width="2" opacity=".55"/>
+      <path d="M-30 0V-74M-30-74 H6" stroke="#5a6977" stroke-width="3" fill="none"/>
+      <circle cx="10" cy="-70" r="120" fill="url(#alone)"/>
+      <circle cx="10" cy="-70" r="7" fill="#fff6dc"/>
+      <path d="M40 0 V-26 H70 V0" fill="#101a24" stroke="#2b3d4e" stroke-width="1.5"/>
+    </g>
+  </svg>
+  <div class="w">
+    <header><a class="logo" href="#">Nassa</a><nav><a href="#pescato">Il pescato</a><a href="#menu">Menu</a><a href="#chi">Chi cucina</a><a class="btn" href="#prenota">Prenota</a></nav></header>
+    <div class="titolo">
+      <h1>Il pescato decide il menu</h1>
+      <p>Cucina di mare a Camogli, trentaquattro coperti sul porticciolo. Il menu della sera si scrive quando le barche sono rientrate.</p>
+      <div class="cta"><a class="btn" href="#prenota">Prenota un tavolo</a><a class="btn g" href="#menu">Il menu di stasera</a></div>
+    </div>
+  </div>
+</div>
+
+<section class="cal" id="pescato">
+  <div class="w">
+    <h2>Cosa c'è nel golfo, mese per mese</h2>
+    <p class="lead">Cuciniamo solo il pesce che il golfo Paradiso dà in quel momento. Per questo a febbraio non trovate le acciughe, e a luglio non trovate i ricci.</p>
+    <div class="cw"><div class="griglia" id="griglia" role="table" aria-label="Calendario del pescato del golfo Paradiso"></div></div>
+    <p class="leg"><span><b style="background:#86b8a8"></b>in stagione</span><span><b style="background:#ffd27a"></b>questo mese</span><span>Calendario indicativo: decide il mare, e il fermo pesca.</span></p>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="w menu">
+    <div>
+      <h2>Tre modi di cenare</h2>
+      <p class="lead" style="margin-bottom:24px">Il menu cambia ogni sera, ma la forma resta questa. La degustazione si sceglie per tutto il tavolo.</p>
+      <div class="formule">
+        <div class="formula"><div><h3>Corto</h3><p>Cinque portate dal pescato del giorno</p></div><span>65 €</span></div>
+        <div class="formula"><div><h3>Lungo</h3><p>Otto portate, anche dalla cucina più sperimentale</p></div><span>95 €</span></div>
+        <div class="formula"><div><h3>Alla carta</h3><p>Antipasti, primi e secondi dalla lavagna</p></div><span>da 16 €</span></div>
+      </div>
+      <p class="nota">Vini in abbinamento 35 € o 50 €. Carta dei vini con 140 etichette, quasi tutte liguri e di piccoli produttori.</p>
+    </div>
+    <div>
+      <ol class="portate">
+        <li><h3>Acciughe marinate, limone di Monterosso</h3><p>Le acciughe del Mar Ligure, aperte a mano e lasciate una notte nel limone</p></li>
+        <li><h3>Gambero rosso, pomodoro verde, basilico</h3><p>Crudo, con un'acqua di pomodoro e olio della Riviera di Levante</p></li>
+        <li><h3>Tagliolini, ricci di mare, scorza di limone</h3><p>Solo da novembre ad aprile, quando i ricci sono pieni</p></li>
+        <li><h3>Totano ripieno in zimino</h3><p>Bietole, pomodoro, pane raffermo, come lo fanno a Camogli</p></li>
+        <li><h3>Panera e pinoli caramellati</h3><p>Il semifreddo al caffè dei genovesi, con le pigne di San Rocco</p></li>
+      </ol>
+      <p class="nota">Esempio di menu corto di inizio dicembre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="chi">
+  <div class="w chi">
+    <div><h3>Lorenzo Revello</h3><span class="r">In cucina</span><p>È cresciuto a Camogli, figlio di un pescatore della cooperativa. Ha lavorato otto anni in cucine di mare tra la Liguria e la Francia prima di aprire Nassa nel 2019.</p><p>Ogni mattina alle sei è sul molo quando rientrano le barche. Il menu lo scrive lì.</p></div>
+    <div><h3>Anna Schiaffino</h3><span class="r">In sala e in cantina</span><p>Sommelier, conosce uno per uno i produttori della carta: vermentino dei Colli di Luni, bianchetta genovese, rossese di Dolceacqua.</p><p>Se non sapete cosa bere, chiedete a lei, e ditele quanto volete spendere.</p></div>
+  </div>
+</section>
+
+<section class="pren" id="prenota">
+  <div class="w pg">
+    <div>
+      <h2>Prenota</h2>
+      <p class="lead" style="margin-bottom:24px">Cena dalle 19:30 alle 22:30, chiuso il mercoledì e a gennaio. Per i quattro tavoli alla finestra sul porticciolo scrivetelo nelle note.</p>
+      <p class="rec">0185 000 774</p><p class="rec">tavoli@nassacamogli.it</p>
+      <p class="ora-sotto">Via al Porto 6, Camogli, sotto la basilica.</p>
+    </div>
+    <form id="f">
+      <label>Sera<input type="date" id="g" required></label>
+      <label>Persone<select id="p"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Ora<select id="o"><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+      <label>Telefono<input type="tel" id="t" required autocomplete="tel"></label>
+      <label class="full">Nome<input id="n" required autocomplete="name"></label>
+      <label class="full">Note<input id="note" placeholder="Allergie, tavolo alla finestra, un compleanno"></label>
+      <button class="btn full" type="submit">Chiedi il tavolo</button>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="w"><span>Nassa, via al Porto 6, 16032 Camogli (GE)</span><span>P.IVA 00000000000</span><span>Sito di esempio: ristorante e persone inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Ristorante, variante B</a>
+<script>
+{
+  const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  let seed=3;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const st=document.getElementById('stelle');for(let i=0;i<90;i++)st.appendChild(mk('circle',{cx:rnd()*1440,cy:rnd()*400,r:(rnd()*1.2+.3).toFixed(2),opacity:(rnd()*.6+.2).toFixed(2)}));
+  const lu=document.getElementById('luci');for(let i=0;i<46;i++){const x=40+rnd()*480;lu.appendChild(mk('rect',{x,y:500+rnd()*46-(x<300?10:0),width:2.5,height:2.5,opacity:(rnd()*.6+.4).toFixed(2)}))}
+  for(let i=0;i<10;i++)lu.appendChild(mk('rect',{x:1060+rnd()*300,y:470+rnd()*70,width:2.5,height:2.5,opacity:.7}));
+  const ri=document.getElementById('riflessi');for(let i=0;i<16;i++){const w=90-i*4.5;ri.appendChild(mk('rect',{x:780-w/2+(i%3-1)*8,y:676+i*12,width:w,height:2.5,rx:1,opacity:(.55-i*.03).toFixed(2)}))}
+  const ac=document.getElementById('acciughe');ac.setAttribute('class','pesce');
+  for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd()),x=770+Math.cos(a)*r*230,y=780+Math.sin(a)*r*90,l=10+rnd()*8,ang=-10+rnd()*20;ac.appendChild(mk('path',{d:`M${x} ${y}q${l/2} -3 ${l} 0q-${l/2} 3 -${l} 0z`,fill:'#c7d2db',opacity:(.35+rnd()*.5).toFixed(2),transform:`rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`}))}
+
+  const mesi=['G','F','M','A','M','G','L','A','S','O','N','D'],ora=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})).getMonth();
+  const specie=[['Acciughe',[3,4,5,6,7,8]],['Seppie',[1,2,3,4]],['Muscoli',[4,5,6,7,8,9]],['Lampuga',[8,9,10]],['Totani',[8,9,10,11]],['Polpo',[0,1,2,3,9,10,11]],['Ricci di mare',[0,1,2,3,10,11]],['Gamberi rossi',[2,3,4,5,6,7,8,9,10,11]]];
+  let h='<span></span>'+mesi.map((m,i)=>`<span class="m${i===ora?' ora':''}">${m}</span>`).join('');
+  h+=specie.map(([n,on])=>`<span class="s">${n}</span>`+mesi.map((m,i)=>`<i class="${on.includes(i)?'on':''}${on.includes(i)&&i===ora?' ora':''}" title="${n}"></i>`).join('')).join('');
+  document.getElementById('griglia').innerHTML=h;
+
+  const g=document.getElementById('g'),d=new Date();if(d.getDay()===3)d.setDate(d.getDate()+1);g.value=d.toISOString().slice(0,10);
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok'),day=new Date(g.value+'T12:00');ok.hidden=false;
+    ok.textContent=day.getDay()===3?'Il mercoledì siamo chiusi: scegliete un\'altra sera.':`Grazie. Tavolo per ${document.getElementById('p').value} alle ${document.getElementById('o').value}: vi confermiamo con un messaggio entro un'ora. (Esempio: nessun dato viene inviato.)`});
+}
+</script>
+</body>
+</html>

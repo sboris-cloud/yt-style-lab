@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ristorante Nassa, Camogli: il menu di oggi</title>
+<meta name="description" content="Ristorante Nassa a Camogli: il menu di oggi con i prezzi, orari, prenotazione. Pesce del golfo Paradiso, 34 coperti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano: pratico, con l'eleganza di un menu stampato
+   IDEA la carta del giorno stampata su cartoncino, come quella che vi danno al tavolo
+   PICTURE una fascia con le facciate dipinte di Camogli e le barche davanti, poi subito il menu di oggi, composto come un foglio tipografico
+   COLOUR bianco, nero, blu golfo #1d4a73; nella fascia ocra #dfa43a, rosso #b8462f, giallo #f0cf76, rosa #e6a28d, persiane #3e6a4e
+   TYPE Libre Caslon Text per il menu, Libre Franklin per orari e moduli
+   LAYOUT laptop: fascia delle case, poi menu a due colonne e prenotazione fissa a destra; telefono: fascia bassa, pulsante prenota, menu */
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#5f5f5f;--blue:#1d4a73;--rule:#e4e1dc;--pane:#f5f3ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sans,header,form,.orari,.btn,.pp{font-family:"Libre Franklin",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(18px + env(safe-area-inset-top,0px)) 18px}
+.logo{font-family:"Libre Caslon Text",serif;font-size:24px;text-decoration:none}
+.logo span{font-family:"Libre Franklin",sans-serif;font-size:14px;color:var(--mute);margin-left:10px}
+nav{display:flex;gap:24px;align-items:center;font-size:15.5px;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15.5px;padding:12px 18px;border-radius:2px;border:0;cursor:pointer}
+.btn:hover{background:var(--ink)}
+.case{display:block;width:100%;height:clamp(150px,22vw,280px)}
+.corpo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,64px);padding-block:clamp(32px,4vw,56px)}
+.titolo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+h1{font-size:clamp(34px,3.8vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+.oggi{font-family:"Libre Franklin",sans-serif;color:var(--mute);font-size:15.5px}
+.menu{columns:2;column-gap:48px}
+.portata{break-inside:avoid;padding-top:22px}
+.portata h2{font-family:"Libre Franklin",sans-serif;font-size:14px;font-weight:600;color:var(--blue);margin:0 0 6px;letter-spacing:0}
+.piatto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 0;border-bottom:1px dotted #c9c4bb}
+.piatto b{font-weight:400;font-size:18px}
+.piatto i{grid-column:1;color:var(--mute);font-size:15.5px}
+.piatto span{grid-row:1;grid-column:2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.degu{background:var(--blue);color:#fff;padding:22px 24px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline}
+.degu h2{font-size:24px;font-weight:400;margin:0}
+.degu p{margin:0;grid-column:1/-1;color:#dce6f0;font-size:16px}
+.degu span{font-size:24px;white-space:nowrap}
+.piede{font-family:"Libre Franklin",sans-serif;font-size:14.5px;color:var(--mute);margin:18px 0 0}
+aside{position:sticky;top:20px;align-self:start;background:var(--pane);padding:24px}
+aside h2{font-size:26px;font-weight:400;margin:0 0 4px}
+.posti{font-family:"Libre Franklin",sans-serif;font-size:15px;color:var(--mute);margin:0 0 16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:13.5px;font-weight:500;color:var(--mute)}
+input,select{font:16px "Libre Franklin",sans-serif;color:var(--ink);padding:10px;border:1px solid #cfcac2;background:#fff;border-radius:0;width:100%}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.full{grid-column:1/-1}
+.ok{grid-column:1/-1;margin:0;font-size:15px;background:#fff;padding:10px 12px;border-left:3px solid var(--blue)}
+.orari{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.orari dt{font-weight:600}
+.orari dd{margin:0;color:var(--mute)}
+.tel{font-family:"Libre Franklin",sans-serif;font-size:20px;font-weight:600;margin:16px 0 0}
+section{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--rule)}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.tre h3{font-size:24px;font-weight:400;margin:0 0 8px}
+.tre p{margin:0;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font:14.5px "Libre Franklin",sans-serif;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font-weight:500;font-size:13px;line-height:1;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn),.logo span{display:none}.corpo{grid-template-columns:minmax(0,1fr)}aside{position:static}.tre{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.menu{columns:1}.degu{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="w"><header><a class="logo" href="#">Nassa<span>Camogli, sul porticciolo</span></a><nav><a href="#menu">Menu di oggi</a><a href="#info">Orari e dove</a><a class="btn" href="#prenota">Prenota</a></nav></header></div>
+<svg class="case" id="case" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Le facciate dipinte di Camogli sul porticciolo, con le barche davanti"></svg>
+<div class="w corpo">
+  <main id="menu">
+    <div class="titolo"><h1>Il menu di oggi</h1><span class="oggi" id="oggi">Scritto stamattina dopo il mercato del pesce</span></div>
+    <div class="menu">
+      <div class="portata"><h2>Antipasti</h2>
+        <div class="piatto"><b>Acciughe ripiene, fritte</b><i>Con maggiorana e parmigiano</i><span>14</span></div>
+        <div class="piatto"><b>Crudo del golfo</b><i>Gamberi rossi di Santa Margherita, scampi, pescato del giorno</i><span>26</span></div>
+        <div class="piatto"><b>Polpo, patate e olive taggiasche</b><i>Polpo di scoglio, cotto due ore</i><span>16</span></div>
+        <div class="piatto"><b>Cappon magro</b><i>Il piatto delle feste genovesi, solo in inverno</i><span>18</span></div>
+      </div>
+      <div class="portata"><h2>Primi</h2>
+        <div class="piatto"><b>Trofie al pesto di Prà</b><i>Fagiolini e patate</i><span>15</span></div>
+        <div class="piatto"><b>Pansoti con salsa di noci</b><i>Ripieni di preboggion, le erbe selvatiche liguri</i><span>15</span></div>
+        <div class="piatto"><b>Spaghetti alle vongole</b><i>Vongole veraci, prezzemolo, peperoncino</i><span>19</span></div>
+        <div class="piatto"><b>Tagliolini al nero</b><i>Calamaretti spillo e limone</i><span>20</span></div>
+      </div>
+      <div class="portata"><h2>Secondi</h2>
+        <div class="piatto"><b>Pesce del giorno al forno</b><i>Patate, olive, pinoli; chiedete cosa è arrivato</i><span>7 € l'etto</span></div>
+        <div class="piatto"><b>Frittura di paranza</b><i>Con verdure in pastella</i><span>22</span></div>
+        <div class="piatto"><b>Buridda di seppie</b><i>In umido con piselli, come a Genova</i><span>22</span></div>
+        <div class="piatto"><b>Moscardini in zimino</b><i>Bietole e pomodoro</i><span>20</span></div>
+      </div>
+      <div class="portata"><h2>Dolci</h2>
+        <div class="piatto"><b>Panera</b><i>Il semifreddo al caffè dei genovesi</i><span>8</span></div>
+        <div class="piatto"><b>Latte dolce fritto</b><i>Caldo, con zucchero e cannella</i><span>8</span></div>
+        <div class="piatto"><b>Gelato al basilico</b><i>Con fragole di Sant'Olcese, in stagione</i><span>7</span></div>
+      </div>
+    </div>
+    <div class="degu"><h2>Il mare di oggi</h2><span>65 €</span><p>Cinque portate scelte dalla cucina sul pescato del giorno, per tutto il tavolo. Vini in abbinamento 35 €.</p></div>
+    <p class="piede">Prezzi in euro. Coperto 3 €. Pane e focaccia fatti da noi. Avvisateci di allergie e intolleranze: il menu con gli allergeni è disponibile in sala.</p>
+  </main>
+  <aside id="prenota">
+    <h2>Prenota un tavolo</h2>
+    <p class="posti">34 coperti, 12 in terrazza da maggio a settembre.</p>
+    <form id="f">
+      <label>Giorno<input type="date" id="g" required></label>
+      <label>Ora<select id="ora"><option>12:30</option><option>13:00</option><option>13:30</option><option>19:30</option><option selected>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></label>
+      <label>Persone<select id="p"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Telefono<input type="tel" id="t" required autocomplete="tel"></label>
+      <label class="full">Nome<input id="n" required autocomplete="name"></label>
+      <button class="btn full" type="submit">Prenota</button>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+    <dl class="orari" id="info"><dt>Pranzo</dt><dd>12:30–14:30</dd><dt>Cena</dt><dd>19:30–22:30</dd><dt>Chiuso</dt><dd>mercoledì, e a gennaio</dd></dl>
+    <p class="tel">0185 000 774</p>
+  </aside>
+</div>
+
+<section>
+  <div class="w tre">
+    <div><h3>Dove siamo</h3><p>Via al Porto 6, Camogli. Sul porticciolo, sotto la basilica. Dalla stazione dieci minuti a piedi, in discesa.</p></div>
+    <div><h3>Gruppi e tavolate</h3><p>Fino a 20 persone con la sala tutta per voi, a pranzo dal lunedì al venerdì. Scriveteci a tavoli@nassacamogli.it.</p></div>
+    <div><h3>Il pesce</h3><p>Lo compriamo ogni mattina dai pescatori della cooperativa di Camogli e al mercato di Santa Margherita. Se il mare è grosso, il menu è più corto.</p></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Ristorante Nassa, via al Porto 6, 16032 Camogli (GE)</span><span>P.IVA 00000000000</span><span>Sito di esempio: ristorante inventato.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Ristorante, variante A</a>
+<script>
+{
+  const s=document.getElementById('case');let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const col=['#dfa43a','#b8462f','#f0cf76','#e6a28d','#d9894a','#f3dfb0','#c9604a'];
+  let o='<rect width="1440" height="300" fill="#bcd3e4"/>',x=-20;
+  while(x<1460){const w=70+Math.floor(rnd()*70),h=170+Math.floor(rnd()*110),c=col[Math.floor(rnd()*col.length)],top=258-h;
+    o+=`<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/><rect x="${x-3}" y="${top-6}" width="${w+6}" height="7" fill="#7d4a33" opacity=".55"/>`;
+    const cols=Math.max(2,Math.floor(w/32)),gap=w/cols;
+    for(let y=top+22;y<240;y+=36)for(let i=0;i<cols;i++){const wx=x+gap*i+gap/2-6,finta=rnd()<.25;
+      o+=finta?`<rect x="${wx}" y="${y}" width="12" height="20" fill="none" stroke="#fff" stroke-opacity=".7"/>`:`<rect x="${wx}" y="${y}" width="12" height="20" fill="#2d2a2a"/><rect x="${wx-5}" y="${y}" width="5" height="20" fill="#3e6a4e"/><rect x="${wx+12}" y="${y}" width="5" height="20" fill="#3e6a4e"/>`}
+    x+=w;}
+  o+='<rect y="252" width="1440" height="48" fill="#1d4a73"/>';
+  for(let i=0;i<14;i++){const bx=40+i*104+rnd()*30,c=['#fff','#e6a28d','#f0cf76'][i%3];o+=`<path d="M${bx} 268h46l-8 12h-30z" fill="${c}"/><path d="M${bx+20} 268v-14" stroke="#fff" stroke-width="1.5"/>`}
+  o+='<path d="M0 286h1440" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>';
+  s.innerHTML=o;
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));
+  const gg=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],mm=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  document.getElementById('oggi').textContent=now.getDay()===3?`Oggi, mercoledì, siamo chiusi: questo è il menu di ieri`:`${gg[now.getDay()][0].toUpperCase()+gg[now.getDay()].slice(1)} ${now.getDate()} ${mm[now.getMonth()]}, scritto dopo il mercato del pesce`;
+  const g=document.getElementById('g');const dd=new Date(now);if(dd.getDay()===3)dd.setDate(dd.getDate()+1);g.value=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,'0')}-${String(dd.getDate()).padStart(2,'0')}`;
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok'),day=new Date(g.value+'T12:00');ok.hidden=false;
+    ok.textContent=day.getDay()===3?'Il mercoledì siamo chiusi: scegliete un altro giorno.':`Richiesta ricevuta: ${document.getElementById('p').value} persone alle ${document.getElementById('ora').value}. Vi confermiamo con un messaggio entro un'ora. (Esempio: nessun dato viene inviato.)`});
+}
+</script>
+</body>
+</html>
