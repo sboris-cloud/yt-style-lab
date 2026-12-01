@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Bassi Conti, commercialisti a Padova</title>
+<meta name="description" content="Studio Bassi Conti, commercialisti a Padova per partite IVA, professionisti e piccole imprese: scadenzario fiscale, canoni mensili pubblicati, apertura partita IVA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE lavoro: calmo, competente, i numeri prima di tutto
+   IDEA lo scadenzario fiscale che un buon commercialista vi attacca al frigorifero
+   PICTURE il calendario dell'anno con le scadenze vere, la prossima evidenziata con i giorni che mancano
+   COLOUR bianco, inchiostro #10161f, righe di registro #d7e0f3, arancio scadenza #e2552e, blu registro #2446b8
+   TYPE Onest in tutti i pesi, cifre tabellari
+   LAYOUT laptop: titolo a sinistra e prossima scadenza a destra, scadenzario su tutta la larghezza, poi canoni in tabella; telefono: in colonna, scadenzario in due colonne di mesi */
+:root{color-scheme:light;--bg:#fff;--ink:#10161f;--mute:#566070;--line:#d7e0f3;--or:#e2552e;--blue:#2446b8;--pane:#f4f6fb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 0}
+.logo{font-weight:800;font-size:19px;text-decoration:none}
+nav{display:flex;gap:24px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:8px}
+.btn:hover{background:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(28px,4vw,52px) 28px}
+h1{font-size:clamp(38px,4.6vw,64px)}
+.hero p{font-size:18.5px;color:var(--mute);margin:18px 0 0;max-width:52ch}
+.prossima{background:var(--ink);color:#fff;border-radius:14px;padding:22px}
+.prossima .et{font-size:14.5px;color:#aab3c2}
+.prossima .data{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:4px 0 10px}
+.prossima .data b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.prossima .data span{color:var(--or);font-weight:600}
+.prossima ul{margin:0;padding:0;list-style:none;font-size:15.5px;color:#d6dbe4}
+.prossima li{padding:6px 0;border-top:1px solid #2a3342}
+.cal{border-top:2px solid var(--ink)}
+.mesi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.mese{border-right:1px solid var(--line);padding:12px 12px 14px;min-height:150px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 40px}
+.mese:nth-child(6n){border-right:0}.mese:nth-child(-n+6){border-bottom:1px solid var(--line)}
+.mese h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.mese.ora h3{color:var(--or)}
+.sc{display:block;font-size:14px;line-height:1.25;margin:0 0 9px;padding-left:9px;border-left:3px solid var(--blue)}
+.sc b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.sc.dich{border-color:var(--ink)}
+.sc.imu{border-color:#8a9bb8}
+.sc.next{border-color:var(--or);background:#fdeee9}
+.leg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--mute);padding-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:2px}
+section{padding-block:clamp(56px,7vw,96px)}
+h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
+.lead{font-size:18.5px;color:var(--mute);max-width:60ch;margin:0 0 32px}
+.canoni{background:var(--pane)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:14px 16px;text-align:center;border-bottom:1px solid #e6eaf3;font-size:16px}
+th:first-child,td:first-child{text-align:left}
+thead th{vertical-align:bottom;font-weight:600}
+thead th b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+thead th small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+thead th.top{background:var(--ink);color:#fff}
+thead th.top small{color:#aab3c2}
+td.si{color:var(--blue);font-weight:700}
+td.no{color:#a7afbd}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+.piva{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.cifre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cifra{border-top:2px solid var(--ink);padding-top:12px}
+.cifra b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cifra span{color:var(--mute);font-size:15.5px}
+.chi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.chi h3{font-size:22px}
+.chi .r{color:var(--blue);font-weight:600;font-size:15px}
+.chi p{margin:6px 0 0;color:var(--mute);font-size:16px}
+.cont{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:end;border-top:2px solid var(--ink);padding-top:40px}
+.cont .rec{font-size:24px;font-weight:700;margin:0 0 4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.piva,.cont{grid-template-columns:minmax(0,1fr)}.chi{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.mesi{grid-template-columns:repeat(2,minmax(0,1fr))}.mese{min-height:0;border-bottom:1px solid var(--line)}.mese:nth-child(2n){border-right:0}.mese:nth-child(6){border-right:0}.mese:nth-child(5){border-right:1px solid var(--line)}.prossima .data b{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Studio Bassi Conti</a><nav><a href="#scadenze">Scadenze</a><a href="#canoni">Canoni</a><a href="#partita-iva">Aprire la partita IVA</a><a class="btn" href="#contatti">Fissa un incontro</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Commercialisti per partite IVA e piccole imprese, a Padova</h1>
+      <p>Contabilità, dichiarazioni, buste paga, consulenza. Un canone mensile pubblicato qui sotto, senza sorprese a fine anno, e un commercialista che conosce il vostro nome.</p>
+    </div>
+    <div class="prossima" id="prossima"><span class="et">Prossima scadenza</span><div class="data"><b>—</b><span></span></div><ul></ul></div>
+  </div>
+</div>
+<div class="w" id="scadenze">
+  <div class="cal"><div class="mesi" id="mesi"></div></div>
+  <p class="leg"><span><i style="background:#2446b8"></i>Versamenti F24</span><span><i style="background:#10161f"></i>Dichiarazioni</span><span><i style="background:#8a9bb8"></i>IMU</span><span><i style="background:#e2552e"></i>La prossima</span><span>Il 16 di ogni mese: IVA mensile, ritenute e contributi dei dipendenti. Le scadenze che cadono di sabato o festivi slittano al primo giorno lavorativo.</span></p>
+</div>
+
+<section class="canoni" id="canoni">
+  <div class="w">
+    <h2>Canoni mensili</h2>
+    <p class="lead">Prezzi al mese, IVA e cassa esclusi. Comprendono tutto quello che serve durante l'anno; quello che non c'è nella tabella ve lo preventiviamo prima.</p>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Forfettario<b>70 €</b><small>al mese</small></th><th class="top">Professionista<b>150 €</b><small>regime ordinario</small></th><th>Ditta individuale<b>210 €</b><small>contabilità semplificata</small></th><th>Srl<b>da 340 €</b><small>contabilità ordinaria</small></th></tr></thead>
+      <tbody>
+        <tr><td>Dichiarazione dei redditi</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td></tr>
+        <tr><td>F24 preparati e ricordati</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td></tr>
+        <tr><td>Registrazione fatture</td><td class="no">non serve</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td></tr>
+        <tr><td>Liquidazioni e dichiarazione IVA</td><td class="no">non serve</td><td class="si">Sì</td><td class="si">Sì</td><td class="si">Sì</td></tr>
+        <tr><td>Bilancio e deposito</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="si">Sì</td></tr>
+        <tr><td>Incontri all'anno</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><td>Domande per email e telefono</td><td class="si">Senza limiti</td><td class="si">Senza limiti</td><td class="si">Senza limiti</td><td class="si">Senza limiti</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Buste paga: 28 € al mese per dipendente. Il primo anno di forfettario comprende l'apertura della partita IVA e l'iscrizione all'INPS.</p>
+  </div>
+</section>
+
+<section id="partita-iva">
+  <div class="w piva">
+    <div>
+      <h2>Aprire la partita IVA</h2>
+      <p class="lead" style="margin-bottom:20px">Si fa in un giorno, ma prima conviene un'ora con noi: il codice ATECO, il regime e la cassa previdenziale decidono quante tasse pagherete per anni.</p>
+      <a class="btn" href="#contatti">Prenota la consulenza, 60 €</a>
+    </div>
+    <div class="cifre">
+      <div class="cifra"><b>85.000 €</b><span>il limite di ricavi annui per restare nel regime forfettario</span></div>
+      <div class="cifra"><b>5 %</b><span>l'imposta sostitutiva per i primi cinque anni, se l'attività è davvero nuova; poi 15 %</span></div>
+      <div class="cifra"><b>circa 26 %</b><span>i contributi INPS della gestione separata, per chi non ha una cassa professionale</span></div>
+      <div class="cifra"><b>1 giorno</b><span>per avere il numero di partita IVA dall'Agenzia delle Entrate</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w">
+    <h2>Lo studio</h2>
+    <p class="lead">Sette persone in via Altinate. I due titolari sono iscritti all'Ordine dei Dottori Commercialisti e degli Esperti Contabili di Padova.</p>
+    <div class="chi">
+      <div><h3>Elena Bassi</h3><span class="r">Commercialista, revisore legale</span><p>Segue le società e i bilanci. Lavora con le startup innovative della città.</p></div>
+      <div><h3>Marco Conti</h3><span class="r">Commercialista</span><p>Professionisti, forfettari, partite IVA giovani. Risponde lui alle email del sabato.</p></div>
+      <div><h3>Ufficio paghe</h3><span class="r">Due consulenti del lavoro</span><p>Buste paga, assunzioni, contratti per le piccole imprese clienti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" style="padding-top:0">
+  <div class="w cont">
+    <div><h2>Fissate un primo incontro</h2><p class="lead" style="margin:0">Gratuito, mezz'ora, anche in videochiamata. Portate l'ultima dichiarazione dei redditi, se ce l'avete.</p></div>
+    <div><p class="rec">049 000 5521</p><p class="rec">studio@bassiconti.it</p><p style="color:var(--mute);margin:6px 0 0">Via Altinate 112, Padova. Lunedì–venerdì 8:30–18:00</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Studio Bassi Conti, via Altinate 112, 35121 Padova. P.IVA 00000000000</span><span>Scadenze e soglie indicative: verificate sempre con lo studio per il vostro caso.</span><span>Sito di esempio: studio e persone inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Commercialista</a>
+<script>
+{
+  const nomi=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  const S=[[0,16,'f24','IVA e ritenute di dicembre'],[1,16,'f24','IVA di gennaio, INPS artigiani'],[2,16,'f24','Saldo IVA annuale, consegna CU'],[3,30,'dich','Dichiarazione IVA'],[4,16,'f24','IVA, contributi INPS'],[5,16,'imu','IMU, acconto'],[5,30,'f24','Saldo e primo acconto imposte'],[6,16,'f24','IVA e ritenute di giugno'],[7,20,'f24','Versamenti di agosto'],[8,30,'dich','Modello 730'],[9,31,'dich','Dichiarazione dei redditi'],[10,30,'f24','Secondo acconto imposte'],[11,16,'imu','IMU, saldo'],[11,27,'f24','Acconto IVA']];
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));now.setHours(0,0,0,0);
+  const Y=now.getFullYear();
+  const lavorativo=d=>{while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d};
+  const date=S.map(s=>{let d=lavorativo(new Date(Y,s[0],s[1]));if(d<now)d=lavorativo(new Date(Y+1,s[0],s[1]));return d});
+  let ni=0;date.forEach((d,i)=>{if(d<date[ni])ni=i});
+  const nd=date[ni],stesso=S.map((s,i)=>i).filter(i=>+date[i]===+nd);
+  const gg=Math.round((nd-now)/864e5),gn=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+  const p=document.getElementById('prossima');
+  p.querySelector('.data b').textContent=`${nd.getDate()} ${nomi[nd.getMonth()].toLowerCase()}`;
+  p.querySelector('.data span').textContent=gg===0?'oggi':gg===1?'domani':`tra ${gg} giorni, ${gn[nd.getDay()]}`;
+  const voci=stesso.map(i=>S[i][3]);if(nd.getDate()>=16&&nd.getDate()<=18&&!voci.some(v=>v.includes('IVA')))voci.push('IVA mensile, ritenute e contributi');
+  p.querySelector('ul').innerHTML=voci.map(v=>`<li>${v}</li>`).join('');
+  document.getElementById('mesi').innerHTML=nomi.map((n,m)=>`<div class="mese${m===now.getMonth()?' ora':''}"><h3>${n}</h3>${S.map((s,i)=>s[0]===m?`<span class="sc ${s[2]}${stesso.includes(i)?' next':''}"><b>${date[i].getMonth()===m?date[i].getDate():s[1]}</b>${s[3]}</span>`:'').join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
