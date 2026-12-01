@@ -15,8 +15,8 @@
 </style>
 <style>
 /* VOICE quotidiano, salute: chiaro, incoraggiante, pratico
-   IDEA il kinesio tape: le strisce colorate sulle articolazioni, e il punto da cui parte ogni visita, "dove fa male?"
-   PICTURE una figura umana a linee semplici con le strisce di tape su schiena, spalla, ginocchio e caviglia; ogni striscia porta al problema che trattiamo
+   IDEA misurare invece di promettere: ogni percorso ha numeri e una soglia per dire "basta così"
+   PICTURE il grafico del recupero di forza dopo il crociato, con la soglia del 90% per tornare allo sport: quello che uno studio serio misura (il tape, cliché della categoria, resta solo come palette)
    COLOUR bianco, inchiostro #13202b, ciano tape #0f9fd4, rosa tape #ee4f7b, nero tape #1d1d1d, beige tape #e6caa9
    TYPE Lexend, disegnato per la leggibilità, in tre pesi
    LAYOUT laptop: titolo e pulsanti a sinistra, figura a destra; telefono: titolo, figura, pulsanti */
@@ -43,9 +43,11 @@ h1{font-size:clamp(38px,4.6vw,62px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .fatti{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15.5px;color:var(--mute)}
 .fatti b{color:var(--ink);font-weight:500}
-.figura{display:block;width:100%;height:auto;max-height:640px}
-.figura a text{font:500 15px Lexend,sans-serif;fill:var(--ink)}
-.figura a:hover text{fill:var(--cyan)}
+.fig{position:relative;height:clamp(320px,34vw,440px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:400 13.5px Lexend,sans-serif;fill:var(--mute)}
+.fig .tl{font-weight:500;fill:var(--ink);font-size:14.5px}
+.grafico figcaption{font-size:14.5px;color:var(--mute);margin-top:10px;max-width:56ch}
 section{padding-block:clamp(56px,7vw,96px)}
 h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
 .lead{font-size:18.5px;color:var(--mute);max-width:60ch;margin:0 0 36px}
@@ -81,8 +83,8 @@ h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
 .pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
-@media (max-width:980px){nav a:not(.btn){display:none}.hero,.tg{grid-template-columns:minmax(0,1fr)}.prob,.passi,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.cont{grid-template-columns:minmax(0,1fr)}.figura{max-height:520px}}
-@media (max-width:600px){.prob,.passi,.team{grid-template-columns:minmax(0,1fr)}.hero{display:flex;flex-direction:column}.hero>svg{order:2}.hero>div:first-child{order:1}}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.tg{grid-template-columns:minmax(0,1fr)}.prob,.passi,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.cont{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.prob,.passi,.team{grid-template-columns:minmax(0,1fr)}.hero{display:flex;flex-direction:column}.hero>figure{order:2}.hero>div:first-child{order:1}}
 </style>
 </head>
 <body>
@@ -95,34 +97,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
       <div class="cta"><a class="btn" href="#prenota">Prenota la prima valutazione</a><a class="btn l" href="#problemi">Cosa trattiamo</a></div>
       <p class="fatti"><span><b>Non serve</b> la prescrizione del medico</span><span><b>Entro 3 giorni</b> il primo appuntamento</span></p>
     </div>
-    <svg class="figura" viewBox="0 0 440 620" role="img" aria-label="Figura umana con strisce di kinesio tape su spalla, schiena, ginocchio e caviglia, ognuna collegata a un problema trattato">
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M154 132Q128 152 122 204L110 330M246 132Q272 152 278 204L290 330" stroke="#13202b" stroke-width="30"/>
-        <path d="M154 132Q128 152 122 204L110 330M246 132Q272 152 278 204L290 330" stroke="#fff" stroke-width="24"/>
-        <path d="M174 270L168 440L164 572M226 270L232 440L236 572" stroke="#13202b" stroke-width="42"/>
-        <path d="M174 270L168 440L164 572M226 270L232 440L236 572" stroke="#fff" stroke-width="36"/>
-        <path d="M150 586h30M222 586h30" stroke="#13202b" stroke-width="10"/>
-        <path d="M150 122q50-14 100 0l8 158q-58 16-116 0z" fill="#fff" stroke="#13202b" stroke-width="3"/>
-        <path d="M200 286v-20" stroke="#13202b" stroke-width="3"/>
-        <path d="M190 96v20h20V96" fill="#fff" stroke="#13202b" stroke-width="3"/>
-        <circle cx="200" cy="62" r="34" fill="#fff" stroke="#13202b" stroke-width="3"/>
-      </g>
-      <g opacity=".95">
-        <rect x="232" y="118" width="64" height="14" rx="7" fill="#ee4f7b" transform="rotate(28 264 125)"/>
-        <rect x="238" y="140" width="56" height="14" rx="7" fill="#ee4f7b" transform="rotate(64 266 147)"/>
-        <rect x="176" y="208" width="14" height="74" rx="7" fill="#0f9fd4"/>
-        <rect x="210" y="208" width="14" height="74" rx="7" fill="#0f9fd4"/>
-        <rect x="146" y="424" width="44" height="13" rx="6.5" fill="#1d1d1d" transform="rotate(-18 168 430)"/>
-        <rect x="146" y="446" width="44" height="13" rx="6.5" fill="#1d1d1d" transform="rotate(18 168 452)"/>
-        <rect x="220" y="540" width="34" height="12" rx="6" fill="#e6caa9" transform="rotate(-35 237 546)"/>
-        <rect x="218" y="556" width="38" height="12" rx="6" fill="#e6caa9"/>
-      </g>
-      <g stroke="#13202b" stroke-width="1.2" fill="none"><path d="M300 128h44M226 246h118M146 441H96M258 562h86"/></g>
-      <a href="#spalla"><text x="350" y="133">Spalla</text></a>
-      <a href="#schiena"><text x="350" y="251">Schiena</text></a>
-      <a href="#ginocchio"><text x="90" y="446" text-anchor="end">Ginocchio</text></a>
-      <a href="#caviglia"><text x="350" y="567">Caviglia</text></a>
-    </svg>
+    <figure class="grafico" style="margin:0">
+      <div class="fig" id="fig" role="img" aria-label="Grafico: forza del quadricipite della gamba operata in percentuale della gamba sana, dalla settimana 4 alla 32 dopo la ricostruzione del crociato; supera il 90 per cento alla settimana 24"><svg id="sv"></svg></div>
+      <figcaption>Un percorso tipo dopo la ricostruzione del crociato: la forza della gamba operata, in percentuale di quella sana. Si torna in campo sopra il 90%, non a una data fissa.</figcaption>
+    </figure>
   </div>
 </div>
 
@@ -185,7 +163,28 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <div><h3>Orari</h3><p>Lunedì–venerdì 7:30–20:30<br>Sabato 8:00–13:00</p></div>
   </div>
 </section>
-<footer><div class="w"><span>Studio Adige Fisioterapia, via XX Settembre 61, 37129 Verona. P.IVA 00000000000</span><span>Le informazioni non sostituiscono una valutazione clinica.</span><span>Sito di esempio: studio e persone inventati.</span></div></footer>
+<footer><div class="w"><span>Studio Adige Fisioterapia, via XX Settembre 61, 37129 Verona. P.IVA 00000000000</span><span>Le informazioni non sostituiscono una valutazione clinica.</span><span>Sito di esempio: studio e persone inventati. Nessun cookie, nessun servizio esterno.</span></div></footer>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Fisioterapia</a>
+<script>
+{
+  const box=document.getElementById('fig'),s=document.getElementById('sv');
+  const dati=[[4,52],[8,60],[12,69],[16,77],[20,84],[24,91],[28,95],[32,97]];
+  const tappe=[[12,'corsa'],[16,'salti'],[20,'scatti'],[26,'in campo']];
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<520,m={l:42,r:small?10:18,t:30,b:34};
+    const X=w=>m.l+(w/32)*(W-m.l-m.r),Y=v=>m.t+(1-(v-40)/60)*(H-m.t-m.b);
+    let o='';
+    for(let v=40;v<=100;v+=20)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e8ec"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+    o+=`<rect x="${m.l}" y="${Y(100)}" width="${W-m.l-m.r}" height="${Y(90)-Y(100)}" fill="#ee4f7b" opacity=".08"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(90)}" y2="${Y(90)}" stroke="#ee4f7b" stroke-width="2" stroke-dasharray="6 5"/>`;
+    o+=`<text class="tl" x="${m.l+8}" y="${Y(90)-10}" style="fill:#c2305c">90%: via libera allo sport</text>`;
+    const pts=dati.map(d=>[X(d[0]),Y(d[1])]);let p=`M${pts[0][0]} ${pts[0][1]}`;
+    for(let i=1;i<pts.length;i++){const p0=pts[Math.max(0,i-2)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(pts.length-1,i+1)];p+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}
+    o+=`<path d="${p} L${pts.at(-1)[0]} ${Y(40)} L${pts[0][0]} ${Y(40)}Z" fill="#0f9fd4" opacity=".08"/><path d="${p}" fill="none" stroke="#0f9fd4" stroke-width="3.5"/>`;
+    dati.forEach((d,i)=>{const [x,y]=pts[i];const k=d[1]>=90;o+=`<circle cx="${x}" cy="${y}" r="${k?6:4.5}" fill="${k?'#13202b':'#0f9fd4'}" stroke="#fff" stroke-width="2"/>`;if(!small||i%2===1)o+=`<text x="${x}" y="${y-12}" text-anchor="middle" class="${k?'tl':''}">${d[1]}%</text>`});
+    tappe.forEach(([w,t],i)=>{const x=X(w),yy=i%2?Y(41)-26:Y(41)-8;o+=`<line x1="${x}" x2="${x}" y1="${Y(40)}" y2="${yy+4}" stroke="#13202b" stroke-dasharray="2 3"/><circle cx="${x}" cy="${Y(40)}" r="3" fill="#13202b"/><text x="${x+6}" y="${yy}" class="tl">${t}</text>`});
+    for(let w=0;w<=32;w+=small?8:4)o+=`<text x="${X(w)}" y="${H-6}" text-anchor="middle">${w===0?'settimana 0':w}</text>`;
+    s.innerHTML=o};
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
 </body>
 </html>

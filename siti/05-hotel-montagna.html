@@ -48,6 +48,13 @@ nav a{text-decoration:none}
 h1{font-size:clamp(46px,5.4vw,80px);font-weight:700}
 .titolo p{font-size:19px;max-width:38ch;margin:20px 0 28px;color:#e6e7f0}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.richiesta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:rgba(14,20,36,.82);padding:14px;border-radius:8px;max-width:560px;font-family:"Familjen Grotesk",sans-serif}
+.richiesta label{display:grid;gap:4px;font-size:14px;font-weight:500;color:#e6e7f0}
+.richiesta input,.richiesta select{font:16px "Familjen Grotesk",sans-serif;padding:10px;border:0;border-radius:4px;background:#fff;color:#1d2430;width:100%}
+.richiesta .bt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.richiesta button{border:0;cursor:pointer}
+.stato{display:inline-block;margin:12px 0 0;font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:16px;background:rgba(14,20,36,.82);padding:8px 14px;border-radius:6px;max-width:560px}
+.esito{margin:10px 0 0;font-size:15.5px;max-width:560px;background:rgba(14,20,36,.82);padding:10px 14px;border-radius:6px}
 .quota{position:absolute;right:max(5vw,16px);bottom:28px;z-index:1;font-family:"Familjen Grotesk",sans-serif;color:#fff;text-align:right;font-size:15px}
 .quota b{display:block;font-size:30px;line-height:1}
 section{padding-block:clamp(64px,8vw,120px)}
@@ -110,7 +117,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <path d="M0 668 Q300 640 640 668 Q900 646 1440 668 V940 H0Z" fill="#3a4636"/>
     <g id="bosco"></g>
     <path d="M0 800 Q400 740 760 790 Q1100 770 1440 800 V940 H0Z" fill="url(#prato)"/>
-    <g transform="translate(440 744)">
+    <g transform="translate(860 748)">
       <path d="M-8 52V0h176v52z" fill="#3b2b22"/>
       <path d="M-24 4 80-44 184 4z" fill="#2a1f1a"/>
       <path d="M-24 4 80-44 184 4" fill="none" stroke="#e8e4f0" stroke-width="3" opacity=".5"/>
@@ -123,7 +130,14 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <div class="titolo">
       <h1>Ventidue stanze in un bosco di larici</h1>
       <p>A 1.640 metri sopra La Villa, in Val Badia. Davanti c'è il Sasso della Croce, che al tramonto diventa rosa. I ladini la chiamano enrosadira.</p>
-      <div class="cta"><a class="btn" href="#prenota">Verifica le date</a><a class="btn w2" href="#stagioni">Prezzi</a></div>
+      <form class="richiesta" id="ric">
+        <label>Arrivo<input type="date" id="r1" required></label>
+        <label>Partenza<input type="date" id="r2" required></label>
+        <label>Persone<select id="r3"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <div class="bt"><button class="btn" type="submit" value="p">Prenota online</button><button class="btn w2" type="submit" value="r">Richiedi un'offerta</button></div>
+      </form>
+      <p class="stato" id="stato"></p>
+      <p class="esito" id="esito" hidden></p>
     </div>
   </div>
   <p class="quota"><b>1.640 m</b>La Villa, Alta Badia</p>
@@ -213,7 +227,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
   </div>
 </section>
 
-<footer><div class="w"><span>Ciasa Lersc, Strada Lersc 12, 39030 La Villa, Badia (BZ)</span><span>CIN IT000000000000000. P.IVA 00000000000</span><span>Sito di esempio: struttura inventata.</span></div></footer>
+<footer><div class="w"><span>Ciasa Lersc, Strada Lersc 12, 39030 La Villa, Badia (BZ)</span><span>CIN IT000000000000000. P.IVA 00000000000</span><span>Sito di esempio: struttura inventata. Nessun cookie, nessun servizio esterno.</span></div></footer>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Hotel di montagna</a>
 <script>
 {
@@ -224,10 +238,24 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
   [[300,.5],[352,.35],[410,.3]].forEach(([y,o])=>st.appendChild(mk('path',{d:`M690 ${y} Q1000 ${y-14} 1440 ${y+6}`,stroke:'#a8657a','stroke-width':2,fill:'none',opacity:o})));
   st.appendChild(mk('rect',{x:690,y:360,width:750,height:300,fill:'url(#ombra)'}));
   const bo=document.getElementById('bosco');
+  {const r=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));r.setHours(12,0,0,0);const y=r.getFullYear();
+   const stagioni=[[new Date(y-1,11,4),new Date(y,3,5),'inverno'],[new Date(y,5,11),new Date(y,9,17),'estate'],[new Date(y,11,4),new Date(y+1,3,5),'inverno']];
+   const mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+   const f=d=>`${d.getDate()} ${mesi[d.getMonth()]}`;let t;const cur=stagioni.find(s=>r>=s[0]&&r<=s[1]);
+   if(cur){t=`Aperti per la stagione d'${cur[2]==='inverno'?'inverno':'estate'}, fino al ${f(cur[1])}.`}
+   else{const nx=stagioni.find(s=>s[0]>r);t=`Tra una stagione e l'altra siamo chiusi: riapriamo il ${f(nx[0])} per l'${nx[2]}.`}
+   document.getElementById('stato').textContent=t;
+   const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+   const nx=cur?new Date(Math.max(r,new Date(r))):stagioni.find(s=>s[0]>r)[0];const a=new Date(nx);a.setDate(a.getDate()+(cur?14:0));const b=new Date(a);b.setDate(a.getDate()+4);
+   document.getElementById('r1').value=iso(a);document.getElementById('r2').value=iso(b);
+   const fm=document.getElementById('ric'),es=document.getElementById('esito');
+   fm.addEventListener('submit',e=>{e.preventDefault();const n=Math.round((new Date(document.getElementById('r2').value)-new Date(document.getElementById('r1').value))/864e5),p=document.getElementById('r3').value;es.hidden=false;
+     if(!(n>0)){es.textContent='La partenza deve essere dopo l\'arrivo.';return}
+     es.textContent=(e.submitter&&e.submitter.value==='r')?`Richiesta per ${n} notti, ${p} persone: entro un giorno vi mandiamo un'offerta con le stanze libere e il prezzo finale. (Esempio: nessuna richiesta viene inviata.)`:`${n} notti, ${p} persone: libere una Stube e una Panorama. Si apriva qui il calendario di prenotazione. (Esempio: nessuna prenotazione viene registrata.)`})}
   const albero=(x,y,h,c)=>{let d='';for(let i=0;i<4;i++){const yy=y-h*(i*.22),w=h*(.36-i*.07);d+=`M${x-w} ${yy}L${x} ${yy-h*.42}L${x+w} ${yy}Z`}
     bo.appendChild(mk('path',{d,fill:c}));bo.appendChild(mk('rect',{x:x-1.5,y,width:3,height:h*.12,fill:'#2b2320'}))};
   const col=['#cf9638','#d9a744','#b9822f','#24332f','#c48a32'];
-  for(let r=0;r<3;r++)for(let i=0;i<70;i++){const x=rnd()*1480-20,y=690+r*36+rnd()*34,h=34+r*16+rnd()*24;if(x<660&&y-h*1.1<660)continue;if(x>410&&x<640&&y>712)continue;albero(x,y,h,col[Math.floor(rnd()*col.length)])}
+  for(let r=0;r<3;r++)for(let i=0;i<70;i++){const x=rnd()*1480-20,y=690+r*36+rnd()*34,h=34+r*16+rnd()*24;if(x<660&&y-h*1.1<660)continue;if(x>830&&x<1060&&y>712)continue;albero(x,y,h,col[Math.floor(rnd()*col.length)])}
 }
 </script>
 </body>

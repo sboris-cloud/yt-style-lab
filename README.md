@@ -4,7 +4,9 @@ Ricerca sui siti di attività e liberi professionisti italiani fatti meglio, e 2
 
 ## Cosa c'è
 
-- `ricerca/riferimenti.md`: i siti trovati (Awwwards, Webby, WebAward, Webflow), con fonti, e cosa li accomuna.
+- `ricerca/analisi-critica.md`: **l'analisi principale.** Cento siti reali di attività italiane, scelti e giudicati uno per uno, con numeri, migliori per nome, errori ricorrenti e cosa ho cambiato nelle proposte.
+- `ricerca/provini/`: i provini per categoria (desktop e telefono) usati per giudicare; `ricerca/siti-reali.csv`: le misure di ogni sito.
+- `ricerca/riferimenti.md`: la prima ricerca, basata su premi e classifiche (superata).
 - `ricerca/brief.md`: le 20 attività inventate, l'idea di ogni sito, perché alcune hanno una variante B, le foto da commissionare.
 - `siti/`: i 25 siti, ognuno un file HTML statico e autonomo. `siti/index.html` è il provino con tutte le anteprime.
 - `siti/anteprime/`: le anteprime in WebP usate dall'indice.
@@ -38,7 +40,7 @@ Tutto è inventato: nomi, persone, indirizzi, prezzi. I telefoni contengono `000
 
 ## Come vederli
 
-Aprite i file di `siti/` in un browser. Servono solo i caratteri di Google Fonts; niente librerie, niente build.
+Aprite i file di `siti/` in un browser. Non c'è niente da installare: i caratteri sono in `siti/fonts/` (licenza OFL), e nessuna pagina fa richieste a servizi esterni, quindi nessun banner dei cookie è necessario.
 `siti/index.html` è scritto come pagina Artifact (senza `<!doctype>`), quindi in locale si apre in modalità quirks: per sfogliarlo in locale funziona comunque.
 
 ## Regole seguite
@@ -48,3 +50,5 @@ Aprite i file di `siti/` in un browser. Servono solo i caratteri di Google Fonts
 - Niente contatori, caroselli di recensioni, chatbot, popup, icone generiche, recensioni o premi inventati.
 - Le poche parti interattive fanno un lavoro vero: prenotare un orario dal barbiere, scegliere la situazione nel sito legale, vedere la pianta di un progetto, il tramonto di oggi, l'infornata che sta per uscire, i gusti di stagione, la prossima scadenza fiscale.
 - Funzionano da 360 px in su senza scroll orizzontale (verificato con Playwright a 390 e 1440 px).
+- Pesano tra 48 e 235 KB, foto escluse, contro un peso mediano di 2,5 MB dei siti reali visti.
+- Dove si prenota a voce (lido, forno, gelateria, ristorante, pizzeria, fioreria, barbiere) c'è una barra fissa sul telefono. Nel prototipo i pulsanti portano alla sezione contatti; in produzione diventano link `tel:` e WhatsApp.

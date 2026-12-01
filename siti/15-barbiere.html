@@ -40,6 +40,10 @@ nav a{text-decoration:none}
 .testa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;align-items:end;padding-block:clamp(28px,4vw,56px) 28px}
 h1{font-size:clamp(60px,9vw,136px)}
 .testa p{font-size:19px;color:var(--mute);margin:0 0 6px}
+.aperto{display:inline-flex;align-items:center;gap:9px;font-weight:600;margin:14px 0 0}
+.aperto::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pallino,#3f8f4c)}
+.aperto.chiuso{--pallino:#b23b2e}
+.testa .aperto{color:var(--ink);font-size:17px}
 .poltrone{background:var(--ink);color:var(--bg)}
 .pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px 24px}
 .pol svg{display:block;width:100%;height:auto;max-height:240px}
@@ -75,6 +79,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
 .pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
 @media (max-width:980px){nav a:not(.btn){display:none}.testa,.pr{grid-template-columns:minmax(0,1fr)}.listino{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pol h3{font-size:26px}.pol p{display:none}.pol .lib{font-size:12.5px;padding:4px 6px}.voce span{font-size:42px}.voce b{font-size:25px}.box{padding:16px}}
+.azioni{display:none}
+@media (max-width:700px){.azioni{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 rgba(0,0,0,.15)}.azioni a{display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border-left:1px solid rgba(255,255,255,.2)}.azioni a:first-child{border-left:0}body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.pp{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -83,6 +89,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
   <div class="testa">
     <h1>Tre poltrone al Pratello</h1>
     <p>Barbieri a Bologna dal 2012. Si lavora su appuntamento; se passate senza, vi diciamo onestamente quanto c'è da aspettare.</p>
+    <p class="aperto" id="aperto">Martedì–sabato 9–20, giovedì fino alle 22</p>
   </div>
 </div>
 <div class="poltrone">
@@ -143,7 +150,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <div><h3>Da sapere</h3><p>Si paga anche con la carta. Cani benvenuti. Il caffè ve lo offriamo noi.</p></div>
   </div>
 </section>
-<footer><div class="w"><span>Barberia Ilario, via del Pratello 63, 40122 Bologna</span><span>P.IVA 00000000000</span><span>Sito di esempio: bottega e persone inventate.</span></div></footer>
+<footer><div class="w"><span>Barberia Ilario, via del Pratello 63, 40122 Bologna</span><span>P.IVA 00000000000</span><span>Sito di esempio: bottega e persone inventate. Nessun cookie, nessun servizio esterno.</span></div></footer>
+<div class="azioni" role="navigation" aria-label="Azioni rapide"><a href="#prenota">Prenota</a><a href="#prenota">Chiama</a><a href="#orari">Indicazioni</a></div>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Barbiere</a>
 <script>
 {
@@ -172,6 +180,12 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
   ['srv','gg','bb'].forEach((id,k)=>document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[['s','g','b'][k]]=+c.dataset.i;st.h=null;render()}));
   document.getElementById('hh').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;st.h=+c.dataset.h;render()});
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.hidden=false;ok.textContent=st.h===null?'Prima scegliete un orario libero.':`Fatto: ${document.getElementById('riep').textContent}. Vi arriverà un SMS di conferma. (Esempio: nessuna prenotazione viene registrata.)`});
+  {const g=now.getDay(),h=now.getHours()+now.getMinutes()/60,chi=g===4?22:20,el=document.getElementById('aperto');let t,c=true;
+   if(g>=2&&g<=6&&h>=9&&h<chi){t=`Aperto ora, fino alle ${chi}:00`;c=false}
+   else if(g>=2&&g<=6&&h<9){t='Apriamo oggi alle 9:00'}
+   else if(g===6||g===0||g===1){t='Chiuso. Riapriamo martedì alle 9:00'}
+   else{t='Chiuso. Riapriamo domani alle 9:00'}
+   el.textContent=t;el.classList.toggle('chiuso',c)}
   render();
 }
 </script>

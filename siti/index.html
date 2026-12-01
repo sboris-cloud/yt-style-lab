@@ -47,10 +47,14 @@ h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.02;letter-spac
 .card .perche{font-size:15px;border-left:3px solid var(--red);padding-left:10px;margin-top:8px}
 .ricerca{margin-top:clamp(48px,6vw,88px);background:var(--pane);padding-block:clamp(40px,5vw,72px)}
 .rg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
-.ricerca h2{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.ricerca h2{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
 .ricerca ol{margin:0;padding-left:20px}
 .ricerca li{margin-bottom:10px}
-.fonti{columns:2;column-gap:28px;font-size:14.5px;color:var(--mute);margin:0;padding:0;list-style:none}
+.fonti{columns:2;column-gap:28px;font-size:14.5px;color:var(--mute);margin:0 0 22px;padding:0;list-style:none}
+.ricerca h3{font-size:17px;font-weight:700;margin:22px 0 10px}
+.cifre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-bottom:8px}
+.cifre p{margin:0;font-size:15px;color:var(--mute);border-top:1px solid var(--ink);padding-top:10px}
+.cifre b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
 .fonti li{break-inside:avoid;margin-bottom:6px}
 .fonti a{color:var(--ink)}
 .piede{color:var(--mute);font-size:14px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -88,7 +92,7 @@ h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.02;letter-spac
       <div class="card">
         <div class="thumbs"><a class="th" href="05-hotel-montagna.html"><img src="anteprime/05-hotel-montagna.webp" alt="Anteprima del sito Ciasa Lersc" width="960" height="600" loading="lazy"></a></div>
         <h3>Ciasa Lersc</h3><p class="dove">Hotel in Val Badia, 1.640 m</p>
-        <p>L'enrosadira sul Sasso della Croce. Inverno ed estate alla pari, prezzi per periodo, come arrivare senza auto.</p>
+        <p>L'enrosadira sul Sasso della Croce. Richiesta e prenotazione con le date, la stagione aperta o chiusa, prezzi per periodo, come arrivare senza auto.</p>
         <p class="rif">Riferimenti: Forestis, Gran Ander, Quellenhof.</p>
       </div>
     </div>
@@ -199,7 +203,7 @@ h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.02;letter-spac
       <div class="card">
         <div class="thumbs"><a class="th" href="18-fisioterapia.html"><img src="anteprime/18-fisioterapia.webp" alt="Anteprima del sito Studio Adige Fisioterapia" width="960" height="600" loading="lazy"></a></div>
         <h3>Studio Adige</h3><p class="dove">Fisioterapia a Verona</p>
-        <p>Il kinesio tape sulla figura porta al problema; poi il percorso, le tariffe, e quali macchine non servono.</p>
+        <p>Il grafico del recupero di forza dopo il crociato, con la soglia del 90% per tornare in campo; poi il percorso, le tariffe, e quali macchine non servono.</p>
       </div>
       <div class="card due">
         <div class="thumbs"><a class="th" href="19-architetti-a.html"><img src="anteprime/19-architetti-a.webp" alt="Anteprima del sito Arnò Vesco Architetti, variante indice" width="960" height="600" loading="lazy"><span><i>A</i> Indice</span></a><a class="th" href="19-architetti-b.html"><img src="anteprime/19-architetti-b.webp" alt="Anteprima del sito Arnò Vesco Architetti, variante monografia" width="960" height="600" loading="lazy"><span><i>B</i> Monografia</span></a></div>
@@ -220,31 +224,36 @@ h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.02;letter-spac
 <div class="ricerca">
   <div class="w rg">
     <div>
-      <h2>Cosa dice la ricerca</h2>
-      <p style="color:var(--mute);margin:0">Siti italiani premiati o segnalati su Awwwards, Webby e WebAward, più i lavori degli studi che li firmano. Le note complete sono nella repository, in ricerca/riferimenti.md e ricerca/brief.md.</p>
+      <h2>Cosa ho visto in cento siti veri</h2>
+      <p style="color:var(--mute);margin:0 0 14px">Ho aperto cento siti di attività italiane scelti da me, non da classifiche: piccoli studi di provincia, botteghe, catene, nomi noti. Li ho fotografati come li vede un visitatore nuovo, senza accettare i cookie, e li ho giudicati uno per uno.</p>
+      <p style="color:var(--mute);margin:0">Analisi completa, con i giudizi per nome, provini e dati: ricerca/analisi-critica.md nella repository.</p>
     </div>
     <div>
-      <ol>
-        <li>I migliori hanno un'idea sola, presa dal luogo o dal mestiere: il vigneto, la pietra, il senso del luogo.</li>
-        <li>Le immagini sono commissionate, mai stock. Senza materiale proprio un sito curato resta generico.</li>
-        <li>Molti premiati nascondono orari, prezzi e menu sotto le animazioni: è lo spazio per fare meglio.</li>
-        <li>Cantine e hotel sono le categorie più premiate; lidi, pizzerie e studi professionali quasi non compaiono.</li>
-      </ol>
+      <div class="cifre">
+        <p><b>65%</b>apre con un banner dei cookie sulla prima schermata</p>
+        <p><b>2,5 MB</b>peso mediano di una home; queste proposte stanno tra 48 e 235 KB, senza foto</p>
+        <p><b>31%</b>dice gli orari; il 25% mostra almeno un prezzo</p>
+        <p><b>0</b>gelaterie con i gusti del giorno in home, 0 ristoranti con il menu</p>
+      </div>
+      <h3>I migliori, per me</h3>
       <ul class="fonti">
-        <li><a href="https://awwwards.com/sites/bertani">Cantine Bertani, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/feudi-di-san-gregorio">Feudi di San Gregorio, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/casa-mon">Casa Mon, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/studio-brusco-1">Studio Brusco, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/frantoio-cavalli">Frantoio Cavalli, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/the-olly">The Olly, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/caffe-milani">Caffè Milani, Awwwards</a></li>
-        <li><a href="https://www.awwwards.com/sites/da-pietro-1955">Da Pietro 1955, Awwwards</a></li>
-        <li><a href="https://winners.webbyawards.com/2020/websites-and-mobile-sites/general-websites-and-mobile-sites/architecture-art-design/112680/mutina-web-site">Mutina, Webby 2020</a></li>
-        <li><a href="https://webflow.com/made-in-webflow/website/isolotto">Isolotto Beach Club, Webflow</a></li>
-        <li><a href="https://www.belmond.com/lido-villeggiatura">Lido Villeggiatura, Belmond</a></li>
-        <li><a href="https://www.webaward.org/winner.asp?eid=32686">Le Sirenuse, WebAward 2016</a></li>
+        <li><a href="https://panificiobonci.it/">Panificio Bonci</a>: orari e indirizzo nella prima schermata, 255 KB</li>
+        <li><a href="https://www.ilredellasfumatura.it/">Il Re della Sfumatura</a>: prezzi e "aperto ora" in alto</li>
+        <li><a href="https://www.nikoromito.com/">Niko Romito</a>: solo testo, come l'indice di un libro</li>
+        <li><a href="https://www.agricolaocchipinti.it/">Arianna Occhipinti</a>: appunti a mano, si sente la persona</li>
+        <li><a href="https://www.pellicanohotels.com/en/hotels/hotel-il-pellicano/">Il Pellicano</a>: l'archivio fotografico come identità</li>
+        <li><a href="https://www.sartoriasolito.it/">Sartoria Solito</a>: le mani del sarto sul gesso</li>
+        <li><a href="https://www.badiani1932.com/">Badiani</a>: un'illustrazione riconoscibile</li>
+        <li><a href="https://granander.it/">Gran Ander</a>: la famiglia in foto, richiesta e prenotazione</li>
       </ul>
+      <h3>Cosa ho cambiato dopo</h3>
+      <ol>
+        <li>Nessun banner dei cookie: caratteri ospitati sul sito, nessun servizio esterno.</li>
+        <li>Barra fissa su telefono (chiama, WhatsApp, indicazioni) per le attività dove si prenota a voce.</li>
+        <li>I siti sanno che giorno è: stagione chiusa del lido, riapertura dell'hotel, cena di fine anno, "aperto ora".</li>
+        <li>Hotel con Richiesta e Prenota, come in Alto Adige; fisioterapia senza il cliché del kinesio tape.</li>
+      </ol>
     </div>
   </div>
 </div>
-<div class="w"><p class="piede">Ogni sito è un file HTML statico, senza librerie, con caratteri da Google Fonts. Funziona da 360 pixel in su.</p></div>
+<div class="w"><p class="piede">Ogni sito è un file HTML statico, senza librerie e senza richieste a servizi esterni: i caratteri sono ospitati sul sito. Funziona da 360 pixel in su.</p></div>

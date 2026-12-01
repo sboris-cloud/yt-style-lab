@@ -1,5 +1,7 @@
 # Ricerca: i siti di attività e professionisti italiani fatti meglio
 
+> **Prima ricerca, superata.** Si basa su premi e classifiche senza aver aperto i siti. L'analisi su cui si basano ora le proposte è `analisi-critica.md`: cento siti reali, scelti e giudicati uno per uno.
+
 Ricerca fatta il 30 novembre 2026 su Awwwards, Webby Awards, WebAward, Webflow Showcase e stampa di settore.
 
 **Limite da dichiarare.** Da questo ambiente non potevo aprire i siti. Le valutazioni vengono da schede di premi, descrizioni dei progetti e crediti delle agenzie, più la mia conoscenza di come sono fatti siti di questo tipo. Quando la provenienza italiana o il premio non sono confermati, lo scrivo.

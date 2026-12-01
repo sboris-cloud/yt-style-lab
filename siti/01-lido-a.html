@@ -43,6 +43,7 @@ nav a:hover{color:var(--red)}
 h1{font-weight:800;font-size:clamp(56px,8.6vw,124px);line-height:.9;letter-spacing:-.035em;color:var(--blue);margin:0}
 .dal{font-size:clamp(19px,1.6vw,22px);margin:22px 0 28px;max-width:30ch;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.note.chiuso{color:var(--ink);background:var(--sand);padding:12px 16px;border-radius:12px;font-size:16px;max-width:46ch}
 .note{margin-top:18px;font-size:15px;color:var(--mute)}
 .pianta{width:100%;height:auto;display:block;border-radius:18px}
 section{padding-block:clamp(48px,7vw,104px)}
@@ -98,6 +99,8 @@ footer b{color:#fff}
 .pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
 @media (max-width:900px){nav a:not(.btn){display:none}.hero,.giorno,.storia{grid-template-columns:minmax(0,1fr)}.servizi,.arrivo,.sotto{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){body{font-size:16px}.servizi,.arrivo,.sotto{grid-template-columns:minmax(0,1fr)}th,td{padding:10px 5px;font-size:14px}.cane{display:block;font-size:13px}thead th{font-size:13px}.ore time{font-size:24px}.ore li{grid-template-columns:4.4em minmax(0,1fr)}.tenda{height:40px}header{padding-top:28px}}
+.azioni{display:none}
+@media (max-width:700px){.azioni{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--blue);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 rgba(0,0,0,.15)}.azioni a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-left:1px solid rgba(255,255,255,.2)}.azioni a:first-child{border-left:0}body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.pp{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -112,7 +115,7 @@ footer b{color:#fff}
       <h1>Bagno Elvira</h1>
       <p class="dal">Sette file di ombrelloni a Marina di Pietrasanta. La stessa famiglia dal 1956.</p>
       <div class="cta"><a class="btn" href="#prenota">Prenota un ombrellone</a><a class="btn alt" href="#tariffe">Vedi le tariffe</a></div>
-      <p class="note">Aperti dal 25 aprile al 27 settembre, tutti i giorni dalle 7:30 alle 19:30.</p>
+      <p class="note" id="stato">Aperti dal 25 aprile al 27 settembre, tutti i giorni dalle 7:30 alle 19:30.</p>
     </div>
     <svg class="pianta" viewBox="0 0 640 560" role="img" aria-label="La spiaggia del Bagno Elvira vista dall'alto: il mare, la battigia, sette file di ombrelloni, la passerella e le cabine">
       <defs>
@@ -252,9 +255,10 @@ footer b{color:#fff}
   <div class="w">
     <span><b>Bagno Elvira</b>, Viale delle Tamerici 31, 55045 Marina di Pietrasanta (LU)</span>
     <span>Concessione demaniale n. 000/1956. P.IVA 00000000000</span>
-    <span>Sito di esempio: attività inventata.</span>
+    <span>Sito di esempio: attività inventata. Nessun cookie, nessun servizio esterno.</span>
   </div>
 </footer>
+<div class="azioni" role="navigation" aria-label="Azioni rapide"><a href="#prenota">Chiama</a><a href="#prenota">WhatsApp</a><a href="#arrivare">Come arrivare</a></div>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Lido, variante A</a>
 <script>
 {
@@ -271,6 +275,11 @@ footer b{color:#fff}
       file.appendChild(mk('use',{href:'#u',x,y}));
     }
   }
+  {const r=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));const y=r.getFullYear(),m=r.getMonth(),d=r.getDate();
+   const ap=new Date(y,3,25),ch=new Date(y,8,27,23),pren=new Date(y,0,15);const el=document.getElementById('stato');let t,c=false;
+   if(r>=ap&&r<=ch){t='Aperti oggi dalle 7:30 alle 19:30. La stagione finisce il 27 settembre.'}
+   else{c=true;const ny=r>ch?y+1:y;t=(r>ch||r<pren)?`La stagione è chiusa. Riapriamo il 25 aprile ${ny}; le prenotazioni per la stagione si aprono il 15 gennaio.`:`Riapriamo il 25 aprile: le prenotazioni per la stagione ${ny} sono aperte.`}
+   el.textContent=t;el.classList.toggle('chiuso',c)}
   for(let i=0;i<14;i++){
     const x=40+i*40+(i>=7?24:0);
     cab.appendChild(mk('rect',{x,y:520,width:30,height:34,fill:'#fff',stroke:'#0d1a3f','stroke-width':1.5}));

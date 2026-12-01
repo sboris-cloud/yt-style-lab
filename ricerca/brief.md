@@ -4,6 +4,8 @@ Tutte le attività, i nomi, gli indirizzi, i numeri di telefono e i prezzi sono 
 
 Ogni sito è un file HTML in `siti/`. Dove c'è una variante B è perché esiste una seconda strategia credibile per la stessa attività, non un secondo colore.
 
+**Fotografia, dopo aver visto cento siti veri** (`analisi-critica.md`): la differenza più forte tra i siti reali è la presenza di persone vere, cioè i titolari, chi lavora e le mani al lavoro (Gran Ander, 50 Kalò, Sartoria Solito, Occhipinti). In ogni servizio fotografico qui sotto il primo scatto da fare è il ritratto di chi manda avanti l'attività, nella stessa luce per tutti. Niente stock, niente immagini "di categoria" (il kinesio tape, la pizza dall'alto, il drone sul vigneto) se non c'è un motivo.
+
 ---
 
 ## 01. Bagno Elvira, Marina di Pietrasanta (LU)
@@ -40,7 +42,7 @@ Riferimenti: Casa Mon, Palazzo Seneca.
 Hotel di 22 stanze in un bosco di larici.
 Riferimenti: Forestis, Gran Ander, Quellenhof.
 
-- Idea: l'enrosadira, la luce rosa sulle Dolomiti al tramonto. Inverno ed estate trattati alla pari, prezzi di mezza pensione chiari, come arrivare anche senza auto.
+- Idea: l'enrosadira, la luce rosa sulle Dolomiti al tramonto. Inverno ed estate trattati alla pari, prezzi di mezza pensione chiari, come arrivare anche senza auto. Nella prima schermata Richiesta e Prenota con date e persone, come si usa in Alto Adige, e lo stato della stagione (aperti, o quando si riapre).
 - Foto: il bosco di larici a ottobre, la sauna con la finestra sulla valle, una stanza all'alba.
 
 ## 06. Frantoio Calìa, Bitonto (BA)
@@ -128,7 +130,7 @@ Commercialisti per partite IVA, professionisti e piccole imprese.
 ## 18. Studio Adige Fisioterapia, Verona
 Quattro fisioterapisti, riabilitazione ortopedica e sportiva.
 
-- Idea: i colori del kinesio tape. Si parte dal problema (schiena, ginocchio dopo il crociato, spalla), poi il percorso e le tariffe.
+- Idea: misurare invece di promettere. In apertura c'è il grafico del recupero di forza dopo il crociato, con la soglia del 90% per tornare allo sport. Poi i problemi trattati, il percorso e le tariffe. Il kinesio tape resta solo nella palette: dopo l'analisi dei siti reali è risultato il cliché della categoria.
 - Foto: la palestra di riabilitazione, mani sul ginocchio di un paziente.
 
 ## 19. Arnò Vesco Architetti, Milano

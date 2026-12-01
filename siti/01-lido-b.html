@@ -44,6 +44,8 @@ nav a{text-decoration:none}
 h1{font-size:clamp(64px,10vw,150px)}
 .titolo p{font-size:clamp(18px,1.5vw,21px);max-width:34ch;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.stag{margin:18px 0 0;font-size:15.5px;max-width:42ch}
+.stag.chiuso{background:rgba(255,255,255,.55);padding:10px 14px;border-radius:12px}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px;border:0;font-family:inherit;cursor:pointer}
 .btn:hover{background:var(--coral)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -116,6 +118,7 @@ footer b{color:#fff;font-weight:500}
       <h1>Elvira</h1>
       <p>Spiaggia a Marina di Pietrasanta dal 1956. Di giorno il mare, al tramonto l'aperitivo, il venerdì e il sabato la cena sulla sabbia.</p>
       <div class="cta"><a class="btn" href="#prenota">Prenota la cena</a><a class="btn ghost" href="#giorno">Ombrelloni</a></div>
+      <p class="stag" id="stato"></p>
     </div>
   </div>
   <p class="oggi"><b id="tram">21:05</b>tramonto di oggi a Marina di Pietrasanta</p>
@@ -189,12 +192,17 @@ footer b{color:#fff;font-weight:500}
   </div>
 </section>
 
-<footer><div class="w"><span><b>Elvira</b>, Viale delle Tamerici 31, 55045 Marina di Pietrasanta (LU)</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata.</span></div></footer>
+<footer><div class="w"><span><b>Elvira</b>, Viale delle Tamerici 31, 55045 Marina di Pietrasanta (LU)</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata. Nessun cookie, nessun servizio esterno.</span></div></footer>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Lido, variante B</a>
 <script>
 {
   const NS='http://www.w3.org/2000/svg';
   const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  {const r=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));const y=r.getFullYear(),m=r.getMonth(),d=r.getDate();
+   const ap=new Date(y,3,25),ch=new Date(y,8,27,23),pren=new Date(y,0,15);const el=document.getElementById('stato');let t,c=false;
+   if(r>=ap&&r<=ch){t=`Oggi spiaggia dalle 7:30, aperitivo un'ora e un quarto prima del tramonto.`}
+   else{c=true;const ny=r>ch?y+1:y;t=(r>ch||r<pren)?`La stagione è chiusa. Riapriamo il 25 aprile ${ny}; le prenotazioni per la stagione si aprono il 15 gennaio.`:`Riapriamo il 25 aprile: le prenotazioni per la stagione ${ny} sono aperte.`}
+   el.textContent=t;el.classList.toggle('chiuso',c)}
   const rif=document.getElementById('riflesso');
   for(let i=0;i<14;i++){const w=120-i*7;rif.appendChild(mk('rect',{x:1010-w/2+((i*37)%11-5),y:612+i*15,width:w,height:3,rx:1.5,opacity:(.8-i*.05).toFixed(2)}))}
 

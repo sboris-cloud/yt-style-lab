@@ -82,6 +82,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
 .pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
 @media (max-width:980px){nav a:not(.btn){display:none}.fila{grid-template-columns:minmax(0,1fr)}.lg,.ig,.sotto{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.pizza{position:relative;right:auto;top:auto;transform:none;width:130vw;margin:-10px 0 -35vw -15vw;display:block}.titolo{padding-bottom:20px}.hero{padding-bottom:0}}
+.azioni{display:none}
+@media (max-width:700px){.azioni{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 rgba(0,0,0,.15)}.azioni a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-left:1px solid rgba(255,255,255,.2)}.azioni a:first-child{border-left:0}body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}.pp{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -144,7 +146,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <div id="dove"><h3>Dove siamo</h3><p>Salita Materdei 14, Napoli. Metro linea 1, fermata Materdei, poi tre minuti a piedi in salita.</p><p>Si paga anche con la carta.</p></div>
   </div>
 </section>
-<footer><div class="w"><span>Pizzeria Ruoto, salita Materdei 14, 80136 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: pizzeria inventata.</span></div></footer>
+<footer><div class="w"><span>Pizzeria Ruoto, salita Materdei 14, 80136 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: pizzeria inventata. Nessun cookie, nessun servizio esterno.</span></div></footer>
+<div class="azioni" role="navigation" aria-label="Azioni rapide"><a href="#fila">Attesa</a><a href="#orari">Asporto</a><a href="#dove">Indicazioni</a></div>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Pizzeria</a>
 <script>
 {

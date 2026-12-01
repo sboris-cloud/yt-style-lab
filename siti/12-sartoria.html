@@ -73,7 +73,7 @@ h2{font-size:clamp(42px,4.8vw,70px);margin-bottom:16px}
 .tweed{background:radial-gradient(circle at 20% 30%,#a23b2a 0 1.5px,transparent 2px) 0 0/13px 11px,radial-gradient(circle at 60% 70%,#d7c26a 0 1.2px,transparent 1.8px) 0 0/17px 15px,repeating-linear-gradient(45deg,#5b5a4c 0 2px,#4c4b40 2px 4px)}
 .prezzi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
 .listino{list-style:none;margin:0;padding:0}
-.listino li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.listino li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .listino h3{font-size:30px}
 .listino small{display:block;color:var(--mute);font-size:15px;font-family:Mulish,sans-serif}
 .listino b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;white-space:nowrap}
@@ -83,7 +83,7 @@ h2{font-size:clamp(42px,4.8vw,70px);margin-bottom:16px}
 .citta .d{color:var(--azz);font-weight:700;font-size:15px;display:block;margin:4px 0 8px}
 .citta p{margin:0;color:var(--mute);font-size:15px}
 .app{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end;border-top:1px solid var(--rule);padding-top:48px}
-.app .rec{font-family:"Cormorant Garamond",serif;font-size:32px;margin:0 0 2px}
+.app .rec{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,7vw,32px);margin:0 0 2px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
 .pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#ece7dc;color:#2c2d31;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.92}
@@ -171,7 +171,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px
     <div><p class="rec">+39 081 000 1948</p><p class="rec">bottega@sartoriacennamo.it</p></div>
   </div>
 </section>
-<footer><div class="w"><span>Sartoria Cennamo, via dei Mille 41, 80121 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: sartoria inventata.</span></div></footer>
+<footer><div class="w"><span>Sartoria Cennamo, via dei Mille 41, 80121 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: sartoria inventata. Nessun cookie, nessun servizio esterno.</span></div></footer>
 <a class="pp" href="index.html">&larr; Tutte le proposte · Sartoria</a>
 <script>
 {
