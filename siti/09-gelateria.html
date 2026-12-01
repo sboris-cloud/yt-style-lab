@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gelateria Lunetta, Palermo</title>
+<meta name="description" content="Gelateria Lunetta alla Kalsa, Palermo: i gusti di oggi con la provenienza degli ingredienti, brioche col tuppo, granita la mattina d'estate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano felice, ma curato
+   IDEA la vetrina del gelato vista dall'alto, come la vede chi sta al banco
+   PICTURE dodici vaschette d'acciaio con il colore vero di ogni gusto e il segno della spatola; sono i gusti di oggi, non una decorazione
+   COLOUR bianco, cacao #2a1913, acciaio #d7dade, i colori dei gusti; accento pistacchio #8f9a3c
+   TYPE DM Serif Display per i titoli, Outfit per il testo
+   LAYOUT laptop: titolo in alto, vetrina su tutta la larghezza in due file da sei; telefono: titolo, vetrina tre per fila */
+:root{color-scheme:light;--bg:#fff;--ink:#2a1913;--mute:#6c5a52;--steel:#d7dade;--steel2:#eef0f2;--pist:#8f9a3c;--rule:#ece6e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"DM Serif Display",serif;font-size:25px;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px}
+.btn:hover{background:var(--pist)}
+.testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;padding-block:clamp(28px,4vw,52px) 24px}
+h1{font-size:clamp(48px,6.4vw,96px)}
+.data{font-size:19px;color:var(--mute);margin:10px 0 0}
+.aperto{display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px;background:var(--steel2);padding:10px 16px;border-radius:999px}
+.aperto i{width:10px;height:10px;border-radius:50%;background:var(--pist)}
+.vetrina{background:linear-gradient(var(--steel2),#e3e6e9);border-top:10px solid var(--steel);border-bottom:10px solid var(--steel)}
+.griglia{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px;padding-block:28px}
+.gusto{text-align:left}
+.gusto svg{display:block;width:100%;height:auto}
+.gusto h3{font-family:Outfit,sans-serif;font-weight:600;font-size:16.5px;line-height:1.25;margin:10px 0 2px}
+.gusto p{margin:0;font-size:14px;color:var(--mute);line-height:1.35}
+.gusto .v{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;color:var(--pist)}
+.nota{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--mute);font-size:15px;padding-block:18px 0}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(38px,4.4vw,60px);margin-bottom:16px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch;margin:0 0 36px}
+.brioche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.brioche svg{width:100%;height:auto;display:block}
+.prezzi{list-style:none;margin:0;padding:0}
+.prezzi li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.prezzi b{font-weight:600;white-space:nowrap}
+.prezzi small{display:block;color:var(--mute);font-size:14.5px}
+.origini{background:var(--ink);color:#f3e8e2}
+.origini h2{color:#fff}
+.origini .lead{color:#cdbbb2}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.og div{padding:16px 0;border-top:1px solid #4a3830}
+.og b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:#fff}
+.og span{color:#cdbbb2;font-size:15.5px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.info h3{font-size:28px;margin-bottom:10px}
+.info p{margin:0 0 6px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.griglia{grid-template-columns:repeat(4,minmax(0,1fr))}.brioche{grid-template-columns:minmax(0,1fr)}.og,.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.griglia{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.gusto h3{font-size:14.5px}.gusto p{font-size:13px}.testa{padding-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Gelateria Lunetta</a><nav><a href="#gusti">Gusti di oggi</a><a href="#brioche">Brioche</a><a href="#orari">Orari</a><a class="btn" href="#dove">Dove siamo</a></nav></header>
+  <div class="testa">
+    <div><h1>I gusti di oggi</h1><p class="data" id="data">Aggiornati ogni giorno quando apriamo la vetrina.</p></div>
+    <span class="aperto" id="aperto"><i></i>Aperti fino all'una di notte</span>
+  </div>
+</div>
+<div class="vetrina" id="gusti">
+  <div class="w">
+    <div class="griglia" id="griglia" aria-label="La vetrina di oggi"></div>
+  </div>
+</div>
+<div class="w"><p class="nota"><span><b style="color:var(--pist)">Senza latte</b> vuol dire sorbetto: solo frutta, acqua e zucchero.</span><span>Tutti i gusti sono senza glutine tranne cassata e brioche. Per le allergie chiedete al banco.</span></p></div>
+
+<section id="brioche">
+  <div class="w brioche">
+    <svg viewBox="0 0 420 300" role="img" aria-label="Brioche col tuppo aperta e riempita di gelato al pistacchio e alla mandorla">
+      <defs><radialGradient id="bri" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#f3c47a"/><stop offset=".75" stop-color="#d48a3c"/><stop offset="1" stop-color="#9d5a22"/></radialGradient></defs>
+      <ellipse cx="210" cy="276" rx="170" ry="12" fill="#2a1913" opacity=".12"/>
+      <path d="M50 250c0-40 70-62 160-62s160 22 160 62c0 14-70 22-160 22S50 264 50 250z" fill="url(#bri)"/>
+      <path d="M78 196c22-14 72-22 132-22s110 8 132 22c-8 14-60 20-132 20s-124-6-132-20z" fill="#a3a457"/>
+      <path d="M96 190c30-18 70-26 114-26 34 0 58 4 80 12-20 18-160 26-194 14z" fill="#ede3cc"/>
+      <path d="M120 186c20-6 44-8 70-8M220 182c26 0 50 4 70 10M150 200c30 2 70 2 110-2" stroke="#fff" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+      <path d="M58 168c0-34 66-54 152-54s152 20 152 54c0 10-66 14-152 14S58 178 58 168z" fill="url(#bri)"/>
+      <circle cx="210" cy="104" r="40" fill="url(#bri)"/>
+      <ellipse cx="196" cy="90" rx="14" ry="8" fill="#fff" opacity=".25"/>
+    </svg>
+    <div>
+      <h2>La brioche col tuppo</h2>
+      <p class="lead">Impastata ogni mattina alle cinque, con il tuppo sopra come vuole la tradizione palermitana. Si apre, si riempie di gelato, si mangia partendo dal tuppo.</p>
+      <ul class="prezzi">
+        <li><span>Brioche con gelato<small>Due gusti, anche con panna</small></span><b>4,00 €</b></li>
+        <li><span>Coppetta piccola<small>Due gusti</small></span><b>3,00 €</b></li>
+        <li><span>Coppetta media<small>Tre gusti</small></span><b>3,80 €</b></li>
+        <li><span>Granita con brioche<small>Mandorla, caffè o gelso; dalle 7, da giugno a settembre</small></span><b>4,50 €</b></li>
+        <li><span>Vaschetta da portare via<small>500 g, fino a quattro gusti</small></span><b>14,00 €</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="origini">
+  <div class="w">
+    <h2>Da dove arriva</h2>
+    <p class="lead">Compriamo dai produttori, quasi tutti siciliani, e cambiamo i gusti con le stagioni. Se un ingrediente non è buono, quel gusto quel giorno non c'è.</p>
+    <div class="og">
+      <div><b>Pistacchio</b><span>Bronte, sull'Etna. Raccolto ad anni alterni, lo compriamo verde e lo tostiamo noi.</span></div>
+      <div><b>Mandorle</b><span>Noto, varietà pizzuta d'Avola. Pelate e macinate in laboratorio.</span></div>
+      <div><b>Nocciole</b><span>Monti Nebrodi, da una cooperativa di Tortorici.</span></div>
+      <div><b>Cioccolato</b><span>Modica, lavorato a freddo: si sentono i cristalli di zucchero.</span></div>
+      <div><b>Limoni</b><span>Femminello di Siracusa, non trattati. La buccia va nel sorbetto.</span></div>
+      <div><b>Gelsi neri</b><span>Da un giardino di Terrasini, solo in luglio e agosto.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="w info">
+    <div><h3>Orari d'estate</h3><p>Da giugno a settembre<br>tutti i giorni 7:00–01:00</p><p>La mattina granita e brioche, il gelato dalle 11.</p></div>
+    <div><h3>Orari d'inverno</h3><p>Da ottobre a maggio<br>12:00–22:00, chiuso il martedì</p><p>In inverno arrivano mandarino, castagna e cannella.</p></div>
+    <div id="dove"><h3>Dove siamo</h3><p>Piazza della Kalsa 21, Palermo. Davanti alla chiesa della Gancia, a cinque minuti dal Foro Italico.</p><p>091 000 1978</p></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Gelateria Lunetta, piazza della Kalsa 21, 90133 Palermo</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Gelateria</a>
+<script>
+{
+  const G=[['Pistacchio di Bronte','Bronte, Etna','#a3a457'],['Mandorla di Noto','Noto','#ece2ca'],['Nocciola dei Nebrodi','Tortorici','#c39a68'],['Cioccolato di Modica','Modica','#4a2a1f'],['Cassata','Ricotta di pecora, canditi','#f4ece0',0,1],['Gelso nero','Terrasini','#5c1d3c',1],
+           ['Limone','Siracusa','#f0e78b',1],['Fico d\'India','San Cono','#e56a3d',1],['Gelsomino','Fiori del nostro cortile','#f6f0dc'],['Caffè','Tostato a Palermo','#7b4f36'],['Fragola','Maletto','#df6078',1],['Fior di latte','Latte di Ragusa','#fbf8f0']];
+  const mese=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})).getMonth();
+  if(!(mese>=5&&mese<=8)){G[5]=['Mandarino di Ciaculli','Ciaculli, Palermo','#f19a2f',1];G[7]=['Arancia rossa','Tarocco di Lentini','#d6452f',1];G[8]=['Cannella','Con un filo di miele di zagara','#c19163'];G[10]=['Castagna','Etna, versante est','#9a6b4b']}
+  const tono=(hex,f)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return`rgb(${m(r)},${m(g)},${m(b)})`};
+  const vas=(c,i,dots)=>{const sw=[`M18 40c22-14 48-14 70 0s48 14 70 0`,`M14 66c24-12 50-10 74 2s46 12 70-2`,`M22 94c20-10 44-10 66 0s44 10 64 0`][i%3];
+    return`<svg viewBox="0 0 180 130" aria-hidden="true"><rect x="3" y="3" width="174" height="124" rx="10" fill="#c9cdd2"/><rect x="9" y="9" width="162" height="112" rx="7" fill="${c}"/><path d="${sw}" stroke="${tono(c,1.12)}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="${sw}" transform="translate(0 14)" stroke="${tono(c,.9)}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>${dots?'<g fill="#c7432f"><circle cx="40" cy="30" r="4"/><circle cx="120" cy="52" r="4"/><circle cx="70" cy="88" r="4"/><circle cx="146" cy="100" r="4"/></g><g fill="#5f8a3a"><circle cx="96" cy="26" r="3.5"/><circle cx="34" cy="76" r="3.5"/><circle cx="132" cy="80" r="3.5"/></g>':''}</svg>`};
+  document.getElementById('griglia').innerHTML=G.map((g,i)=>`<div class="gusto">${vas(g[2],i,g[4])}<h3>${g[0]}</h3><p>${g[1]}</p>${g[3]?'<span class="v">Senza latte</span>':''}</div>`).join('');
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));
+  const giorni=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],mesi=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  document.getElementById('data').textContent=`${giorni[now.getDay()]} ${now.getDate()} ${mesi[now.getMonth()]}. Aggiornati ogni giorno quando apriamo la vetrina.`;
+  const m=now.getMonth(),est=m>=5&&m<=8,h=now.getHours();
+  const ap=est?(h>=7||h<1):(now.getDay()!==2&&h>=12&&h<22);
+  const d=now.getDay();let txt;
+  if(ap)txt=est?'Aperti fino all\'una di notte':'Aperti fino alle 22';
+  else if(est)txt='Riapriamo alle 7 con la granita';
+  else if(d===2)txt='Il martedì siamo chiusi. Riapriamo domani alle 12';
+  else if(h<12)txt='Apriamo alle 12';
+  else txt=d===1?'Chiusi, riapriamo mercoledì alle 12':'Chiusi, riapriamo domani alle 12';
+  document.getElementById('aperto').innerHTML=`<i style="background:${ap?'#8f9a3c':'#c9cdd2'}"></i>`+txt;
+}
+</script>
+</body>
+</html>
