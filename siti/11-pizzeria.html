@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizzeria Ruoto, Materdei</title>
+<meta name="description" content="Pizzeria Ruoto a Materdei, Napoli: niente prenotazioni, come funziona la fila, quando si aspetta meno, il listino con i prezzi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bitter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE manifesto: forte, onesto, napoletano
+   IDEA il listino dipinto sul muro della pizzeria e la fila davanti alla porta
+   PICTURE una margherita vista dall'alto, enorme, tagliata dal bordo destro del campo rosso: cornicione a macchie di leopardo, pomodoro, fior di latte, basilico
+   COLOUR rosso pomodoro #d32616, bianco, fior di latte #fff6e6, basilico #2e7a33, nero
+   TYPE Anton per i titoli e i prezzi, Bitter per il testo
+   LAYOUT laptop: campo rosso a tutto schermo, titolo enorme a sinistra, pizza che esce a destra; telefono: titolo, pizza tagliata sotto */
+:root{color-scheme:light;--red:#d32616;--ink:#141010;--cream:#fff6e6;--basil:#2e7a33;--mute:#5d5250;--rule:#efe1cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Bitter,Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.an{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:.005em;margin:0;text-transform:uppercase}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.pizza{position:absolute;right:-14vw;top:56%;width:min(58vw,840px);transform:translateY(-44%)}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px 0}
+.logo{font-family:Anton,sans-serif;font-size:30px;text-decoration:none;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center;font-weight:600}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:#fff;color:var(--red);text-decoration:none;font-weight:700;padding:13px 20px;border-radius:0}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.k{background:var(--ink);color:#fff}
+.btn.k:hover{background:#fff;color:var(--ink)}
+.titolo{position:relative;max-width:620px;padding-block:clamp(40px,8vh,96px) clamp(56px,10vh,120px)}
+h1{font-size:clamp(56px,6.8vw,100px)}
+.titolo p{font-size:20px;max-width:32ch;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(48px,6vw,88px);margin-bottom:18px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch;margin:0 0 36px}
+.fila{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.passi{list-style:none;margin:0;padding:0}
+.passi li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:16px;padding:16px 0;border-top:3px solid var(--ink)}
+.passi .an{font-size:34px;color:var(--red);line-height:1}
+.passi b{display:block;font-size:19px}
+.passi span{color:var(--mute)}
+.mappa h3{font-size:30px;margin-bottom:12px}
+.hw{overflow-x:auto}
+.heat{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:4px;min-width:300px;font-size:14.5px}
+.heat .h{font-weight:600;color:var(--mute);text-align:center;padding-bottom:4px}
+.heat .d{font-weight:600;padding-right:10px;align-self:center}
+.heat i{font-style:normal;display:flex;align-items:center;justify-content:center;height:42px;font-weight:700;font-variant-numeric:tabular-nums}
+.heat .chiuso{grid-column:2/-1;background:#f3ece3;color:var(--mute);font-weight:400;display:flex;align-items:center;justify-content:center;height:42px}
+.mappa p{font-size:15px;color:var(--mute);margin:12px 0 0}
+.listino{background:var(--cream)}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 64px}
+.voce{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:baseline;padding:12px 0;border-bottom:2px dotted #d9c7ad}
+.voce b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1.1}
+.voce span{font-family:Anton,sans-serif;font-size:28px;color:var(--red);white-space:nowrap}
+.voce i{grid-column:1/-1;font-style:normal;color:var(--mute);font-size:15.5px}
+.sotto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.sotto h3{font-size:28px;margin-bottom:8px}
+.sotto p{margin:0;color:var(--mute)}
+.fritti{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:6px}
+.fritti span{white-space:nowrap}
+.fritti b{color:var(--red);font-weight:700}
+.info{background:var(--ink);color:#f4ebe3}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ig h3{font-size:34px;color:#fff;margin-bottom:10px}
+.ig p{margin:0 0 6px;color:#cbbfb6}
+.ig .big{font-family:Anton,sans-serif;font-size:30px;color:#fff}
+footer{background:var(--ink);color:#9d918a;font-size:14.5px;padding-block:0 calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;border-top:1px solid #3a302c;padding-top:24px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.fila{grid-template-columns:minmax(0,1fr)}.lg,.ig,.sotto{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.pizza{position:relative;right:auto;top:auto;transform:none;width:130vw;margin:-10px 0 -35vw -15vw;display:block}.titolo{padding-bottom:20px}.hero{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="w">
+    <header><a class="logo" href="#">Ruoto</a><nav><a href="#fila">La fila</a><a href="#listino">Listino</a><a href="#orari">Orari</a><a class="btn" href="#dove">Dove siamo</a></nav></header>
+    <div class="titolo">
+      <h1>Pizza a Materdei. Niente prenotazioni.</h1>
+      <p>Si lascia il nome al banco e si aspetta in piazza. Di solito venti minuti, il sabato sera anche un'ora.</p>
+      <div class="cta"><a class="btn" href="#listino">Il listino</a><a class="btn k" href="#fila">Quando si aspetta meno</a></div>
+    </div>
+  </div>
+  <svg class="pizza" id="pizza" viewBox="0 0 800 800" role="img" aria-label="Una pizza margherita vista dall'alto"></svg>
+</div>
+
+<section id="fila">
+  <div class="w fila">
+    <div>
+      <h2>Come funziona la fila</h2>
+      <ol class="passi">
+        <li><span class="an">1</span><div><b>Lasciate il nome al banco</b><span>E quanti siete. Vi diciamo subito quanto c'è da aspettare, più o meno.</span></div></li>
+        <li><span class="an">2</span><div><b>Aspettate in piazza</b><span>Al bancone fuori ci sono birra e fritti. Il marciapiede è largo, i bambini giocano sulla scalinata.</span></div></li>
+        <li><span class="an">3</span><div><b>Vi chiamiamo per nome</b><span>Se non ci siete passiamo al successivo, e vi rimettiamo in lista una volta sola.</span></div></li>
+      </ol>
+    </div>
+    <div class="mappa">
+      <h3>Minuti di attesa, in media</h3>
+      <div class="hw"><div class="heat" id="heat" role="table" aria-label="Attesa media in minuti per giorno e fascia oraria"></div></div>
+      <p>Misurati da noi nel 2026, per un tavolo da quattro. In due si aspetta meno, in otto di più.</p>
+    </div>
+  </div>
+</section>
+
+<section class="listino" id="listino">
+  <div class="w">
+    <h2>Il listino</h2>
+    <p class="lead">Impasto di ventiquattro ore, farina di tipo 1, forno a legna a 450 gradi: la pizza cuoce in novanta secondi. Il cornicione è alto, il centro è morbido. Si mangia con le mani.</p>
+    <div class="lg">
+      <div class="voce"><b>Marinara</b><span>5,00</span><i>Pomodoro, aglio, origano, olio</i></div>
+      <div class="voce"><b>Margherita</b><span>6,00</span><i>Pomodoro, fior di latte di Agerola, basilico</i></div>
+      <div class="voce"><b>Cosacca</b><span>6,50</span><i>Pomodoro, pecorino romano, basilico</i></div>
+      <div class="voce"><b>Bufala</b><span>8,50</span><i>Pomodorini del piennolo, mozzarella di bufala aggiunta a fine cottura</i></div>
+      <div class="voce"><b>Diavola</b><span>7,50</span><i>Pomodoro, fior di latte, salame piccante di Napoli</i></div>
+      <div class="voce"><b>Salsiccia e friarielli</b><span>8,50</span><i>Fior di latte, salsiccia di maiale, friarielli ripassati</i></div>
+      <div class="voce"><b>Ripieno fritto</b><span>7,00</span><i>Ricotta, cicoli, provola, pepe: chiuso e fritto</i></div>
+      <div class="voce"><b>Montanara</b><span>5,00</span><i>Pizzetta fritta, pomodoro, parmigiano, basilico</i></div>
+    </div>
+    <div class="sotto">
+      <div><h3>Fritti</h3><div class="fritti"><span>Crocchè <b>1,50</b></span><span>Arancino <b>2,50</b></span><span>Frittatina di pasta <b>2,50</b></span><span>Zeppole <b>3,00</b></span></div></div>
+      <div><h3>Da bere</h3><div class="fritti"><span>Birra 0,33 <b>3,50</b></span><span>Birra alla spina 0,4 <b>4,50</b></span><span>Acqua <b>1,50</b></span><span>Gassosa <b>2,00</b></span></div></div>
+      <div><h3>Senza glutine</h3><p>No, e preferiamo dirlo: il forno è uno, la farina vola. Per chi è celiaco non è sicuro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="orari">
+  <div class="w ig">
+    <div><h3>Orari</h3><p>Da martedì a domenica<br>19:00–00:30</p><p>Sabato e domenica anche a pranzo, 12:30–15:30. Lunedì chiuso.</p></div>
+    <div><h3>Da portare via</h3><p>Telefonate e passate a ritirare: pronta in venti minuti, nel cartone compostabile. Niente consegne a domicilio.</p><p class="big">081 000 4430</p></div>
+    <div id="dove"><h3>Dove siamo</h3><p>Salita Materdei 14, Napoli. Metro linea 1, fermata Materdei, poi tre minuti a piedi in salita.</p><p>Si paga anche con la carta.</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Pizzeria Ruoto, salita Materdei 14, 80136 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: pizzeria inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Pizzeria</a>
+<script>
+{
+  let seed=21;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const C=400;const liscio=pts=>{let p='';const n=pts.length;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];p+=(i?'':`M${((pts[n-1][0]+a[0])/2).toFixed(1)} ${((pts[n-1][1]+a[1])/2).toFixed(1)}`)+`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return p+'Z'};
+  let o=`<defs><radialGradient id="cor" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#e8b86e"/><stop offset=".9" stop-color="#f3d39a"/><stop offset="1" stop-color="#c98d45"/></radialGradient><radialGradient id="pom" cx=".45" cy=".42" r=".55"><stop offset="0" stop-color="#e2412b"/><stop offset="1" stop-color="#b82314"/></radialGradient></defs>`;
+  o+=`<circle cx="${C}" cy="${C}" r="392" fill="#000" opacity=".18" transform="translate(10 14)"/><circle cx="${C}" cy="${C}" r="390" fill="url(#cor)"/>`;
+  const tp=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,r=314+Math.sin(i*1.7)*9+rnd()*8;tp.push([C+Math.cos(a)*r,C+Math.sin(a)*r])}o+=`<path d="${liscio(tp)}" fill="url(#pom)"/>`;
+  for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,r=338+rnd()*42,x=C+Math.cos(a)*r,y=C+Math.sin(a)*r,s=4+rnd()*9;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s}" ry="${(s*.7).toFixed(1)}" fill="#3a2214" opacity="${(.55+rnd()*.4).toFixed(2)}" transform="rotate(${(a*57).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2+rnd()*.4,r=i%3?190:70,x=C+Math.cos(a)*r,y=C+Math.sin(a)*r;const pts=[],n=9,rr=40+rnd()*26;for(let k=0;k<n;k++){const t=k/n*Math.PI*2,q=rr*(.72+rnd()*.45);pts.push([x+Math.cos(t)*q,y+Math.sin(t)*q])}o+=`<path d="${liscio(pts)}" fill="#fff6e6" stroke="#f3dcb8" stroke-width="5"/>`}
+  const foglia=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0Q30-26 70 0Q30 26 0 0Z" fill="#2e7a33"/><path d="M4 0H62" stroke="#5aa24c" stroke-width="2"/></g>`;
+  o+=foglia(330,300,-30,1.1)+foglia(470,420,140,1)+foglia(300,500,60,.9)+foglia(520,250,20,.8)+foglia(400,600,-110,1);
+  o+=`<path d="M200 380q120-60 240 10t180-20" stroke="#f4c430" stroke-width="3" fill="none" opacity=".45"/>`;
+  document.getElementById('pizza').innerHTML=o;
+
+  const giorni=['Mar','Mer','Gio','Ven','Sab','Dom','Lun'],fasce=['19–20','20–21','21–22','22–23'];
+  const att=[[5,15,20,10],[5,15,20,10],[10,20,25,15],[15,35,45,25],[25,55,65,40],[20,40,35,15],null];
+  const col=m=>m<=10?'#fff1dd':m<=20?'#f7c9a6':m<=35?'#ec8a66':m<=50?'#d94a2e':'#a81d10';
+  let h='<span></span>'+fasce.map(f=>`<span class="h">${f}</span>`).join('');
+  att.forEach((r,i)=>{h+=`<span class="d">${giorni[i]}</span>`+(r?r.map(m=>`<i style="background:${col(m)};color:${m>35?'#fff':'#141010'}">${m}′</i>`).join(''):'<span class="chiuso">chiuso</span>')});
+  document.getElementById('heat').innerHTML=h;
+}
+</script>
+</body>
+</html>
