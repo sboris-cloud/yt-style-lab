@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ambulatorio Veterinario Brenta, Bassano del Grappa</title>
+<meta name="description" content="Ambulatorio Veterinario Brenta a Bassano del Grappa: urgenze, cosa fare subito, visite e vaccini con i prezzi, calendario vaccinale di cuccioli e gattini.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano, salute: calmo, chiaro, rassicurante; l'urgenza prima di tutto
+   IDEA il foglio sul frigorifero con il numero del veterinario e il libretto delle vaccinazioni
+   PICTURE un cane e un gatto seduti uno di fronte all'altro, disegnati a forme semplici; sopra, sempre visibile, il numero delle urgenze
+   COLOUR bianco, ocra #f2b134, inchiostro blu notte #1b2733, corallo urgenze #d9472b, crema #fff6e3
+   TYPE Rubik per i titoli, Atkinson Hyperlegible per il testo, leggibile anche per chi vede poco
+   LAYOUT laptop: barra urgenze, poi campo ocra con titolo a sinistra e animali a destra; telefono: barra, titolo, animali */
+:root{color-scheme:light;--bg:#fff;--ink:#1b2733;--mute:#55606c;--ocra:#f2b134;--cor:#d9472b;--crema:#fff6e3;--rule:#e7e2d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.06;margin:0}
+.urg{background:var(--cor);color:#fff;position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.urg .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding-block:10px}
+.urg b{font-family:Rubik,sans-serif;font-size:20px;white-space:nowrap}
+.urg a{font-weight:700}
+.top{background:var(--ocra)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px 0}
+.logo{font-family:Rubik,sans-serif;font-weight:700;font-size:20px;text-decoration:none;line-height:1.15}
+.logo span{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:15px}
+nav{display:flex;gap:24px;align-items:center;font-weight:700;font-size:17px}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px}
+.btn:hover{background:var(--cor)}
+.btn.w2{background:#fff;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(24px,4vw,48px)}
+.hero>div{padding-bottom:clamp(40px,5vw,72px)}
+h1{font-size:clamp(40px,5vw,70px)}
+.hero p{font-size:20px;margin:18px 0 28px;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.animali{display:block;width:100%;height:auto}
+section{padding-block:clamp(56px,7vw,96px)}
+h2{font-size:clamp(32px,3.8vw,50px);margin-bottom:12px}
+.lead{font-size:19px;color:var(--mute);max-width:60ch;margin:0 0 32px}
+.subito{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cosa{background:var(--crema);border-radius:16px;padding:22px;border-top:6px solid var(--cor)}
+.cosa h3{font-size:21px;margin-bottom:8px}
+.cosa p{margin:0;font-size:17px}
+.servizi{background:var(--ink);color:#eef2f5}
+.servizi h2{color:#fff}
+.servizi .lead{color:#b9c4ce}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.sg div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:14px 0;border-bottom:1px solid #34424f}
+.sg b{font-weight:700;white-space:nowrap;color:var(--ocra)}
+.sg small{display:block;width:100%;color:#b9c4ce;font-size:15.5px}
+.vacc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.riga{margin-bottom:30px}
+.riga h3{font-size:22px;margin-bottom:12px}
+.linea{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:4px solid var(--ink);padding-top:16px}
+.linea div{position:relative;padding-right:10px}
+.linea div::before{content:"";position:absolute;top:-26px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.linea div.v::before{background:var(--ocra)}
+.linea b{display:block;font-family:Rubik,sans-serif;font-size:17px}
+.linea span{font-size:15.5px;color:var(--mute);line-height:1.35;display:block}
+.attesa{background:var(--crema)}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ag h3{font-size:22px;margin-bottom:6px}
+.ag p{margin:0;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.team h3{font-size:22px}
+.team .r{display:block;color:var(--cor);font-weight:700;font-size:16px;margin:2px 0 6px}
+.team p{margin:0;color:var(--mute);font-size:17px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:3px solid var(--ink);padding-top:32px}
+.info h3{font-size:22px;margin-bottom:8px}
+.info p{margin:0 0 4px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.vacc{grid-template-columns:minmax(0,1fr)}.subito{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{grid-template-columns:minmax(0,1fr)}.ag,.team,.info{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.animali{max-width:520px;margin:0 auto}}
+@media (max-width:600px){.subito{grid-template-columns:minmax(0,1fr)}.linea{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--ink);padding:0 0 0 22px}.linea div{padding:0 0 16px}.linea div::before{top:2px;left:-32px}.urg b{font-size:18px}.logo span{display:none}}
+</style>
+</head>
+<body>
+<div class="urg"><div class="w"><span>Urgenze, giorno e notte, anche nei festivi</span><b>0424 000 911</b><a href="#urgenze">Cosa fare subito</a></div></div>
+<div class="top">
+  <div class="w">
+    <header><a class="logo" href="#">Ambulatorio Veterinario Brenta<span>Bassano del Grappa</span></a><nav><a href="#servizi">Visite e prezzi</a><a href="#vaccini">Vaccini</a><a href="#orari">Orari</a><a class="btn" href="#orari">Prenota</a></nav></header>
+    <div class="hero">
+      <div>
+        <h1>Veterinari per cani, gatti e piccoli animali</h1>
+        <p>Tre veterinari a Bassano del Grappa, a due passi dal Ponte Vecchio. Visite su appuntamento, urgenze sempre, e il tempo per spiegarvi le cose.</p>
+        <div class="cta"><a class="btn" href="#orari">Prenota una visita</a><a class="btn w2" href="#urgenze">È un'urgenza</a></div>
+      </div>
+      <svg class="animali" viewBox="0 0 520 380" role="img" aria-label="Un cane e un gatto seduti uno di fronte all'altro">
+        <ellipse cx="260" cy="368" rx="230" ry="12" fill="#1b2733" opacity=".14"/>
+        <g>
+          <path d="M120 366c-30 0-46-20-44-60 2-48 22-96 60-110 38-14 74 6 84 56 8 40 6 92-10 114z" fill="#a8673a"/>
+          <path d="M84 340c-26 6-52-2-62-22" stroke="#a8673a" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path d="M150 366c-4-40 0-80 14-110h28c6 34 8 74 2 110z" fill="#8e532c"/>
+          <ellipse cx="172" cy="364" rx="26" ry="9" fill="#efd9bb"/>
+          <path d="M150 210c0-50 30-86 76-86s66 36 62 74c-2 22-14 40-34 48l-60 8c-26 2-44-18-44-44z" fill="#a8673a"/>
+          <path d="M248 196c22-4 50 0 62 16 10 14 2 32-18 36l-48 4z" fill="#efd9bb"/>
+          <ellipse cx="306" cy="208" rx="11" ry="9" fill="#1b2733"/>
+          <path d="M178 140c-26 4-40 30-36 66 4 22 16 34 28 32 10-30 14-64 8-98z" fill="#6e3e1f"/>
+          <circle cx="240" cy="176" r="7" fill="#1b2733"/><circle cx="242" cy="173" r="2" fill="#fff"/>
+          <path d="M262 236q14 10 30 2" stroke="#6e3e1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="166" y="244" width="70" height="14" rx="7" fill="#d9472b" transform="rotate(-8 200 251)"/>
+          <circle cx="210" cy="266" r="9" fill="#f2b134" stroke="#1b2733" stroke-width="2"/>
+        </g>
+        <g>
+          <path d="M432 366c26 0 40-24 38-70-2-40-18-78-48-84-30-6-54 16-60 56-6 42 0 82 14 98z" fill="#2c2f38"/>
+          <path d="M466 352c34-2 44-36 22-56-12-10-24-6-24 6" stroke="#2c2f38" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M390 300c-6 26-4 48 4 66h30c4-22 2-46-6-68z" fill="#f6f2ea"/>
+          <ellipse cx="404" cy="364" rx="20" ry="8" fill="#f6f2ea"/>
+          <path d="M350 196c0-36 24-62 58-62s56 26 56 58c0 30-24 52-58 52s-56-20-56-48z" fill="#2c2f38"/>
+          <path d="M358 160l-6-48 34 30zM446 156l10-46-36 28z" fill="#2c2f38"/>
+          <path d="M362 150l-3-26 16 15zM441 147l5-25-18 14z" fill="#e7a0a8"/>
+          <path d="M366 206c10 10 26 16 42 16-4 10-20 18-34 12-10-4-12-16-8-28z" fill="#f6f2ea"/>
+          <ellipse cx="384" cy="186" rx="7" ry="9" fill="#f2b134"/><ellipse cx="384" cy="186" rx="2.6" ry="7" fill="#1b2733"/>
+          <ellipse cx="428" cy="186" rx="7" ry="9" fill="#f2b134"/><ellipse cx="428" cy="186" rx="2.6" ry="7" fill="#1b2733"/>
+          <path d="M370 210l-34-6M370 216l-32 6M378 214" stroke="#9aa3ad" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M376 204l5 4 5-4z" fill="#e7a0a8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="urgenze">
+  <div class="w">
+    <h2>In caso di urgenza, prima di partire</h2>
+    <p class="lead">Chiamate lo 0424 000 911: risponde sempre un veterinario. Mentre venite da noi ci prepariamo, e a volte vi diciamo che si può aspettare il mattino.</p>
+    <div class="subito">
+      <div class="cosa"><h3>Ha mangiato qualcosa</h3><p>Portate la confezione o una foto. Non fatelo vomitare senza averci sentito.</p></div>
+      <div class="cosa"><h3>Niente farmaci da umani</h3><p>Paracetamolo e ibuprofene sono tossici per cani e gatti, anche a dosi piccole.</p></div>
+      <div class="cosa"><h3>Il gatto nel trasportino</h3><p>Sempre, anche se sta male. Coprite il trasportino con un asciugamano: si calma.</p></div>
+      <div class="cosa"><h3>Una ferita che sanguina</h3><p>Premete con una garza pulita e non togliete la prima se si inzuppa: aggiungetene altre sopra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="servizi" id="servizi">
+  <div class="w">
+    <h2>Visite e prezzi</h2>
+    <p class="lead">Prezzi IVA compresa. Per chirurgie e esami più complessi vi diamo un preventivo scritto dopo la visita.</p>
+    <div class="sg">
+      <div>Visita clinica<b>45 €</b><small>Con lo stesso veterinario ai controlli successivi</small></div>
+      <div>Visita in urgenza<b>70 €</b><small>Notturna e festiva 110 €</small></div>
+      <div>Vaccinazione annuale del cane<b>45 €</b><small>Visita compresa</small></div>
+      <div>Vaccinazione del gatto<b>40 €</b><small>Visita compresa</small></div>
+      <div>Microchip e iscrizione all'anagrafe<b>35 €</b><small>Obbligatorio per i cani</small></div>
+      <div>Sterilizzazione della gatta<b>160 €</b><small>Gatto maschio 90 €, ritorno a casa in giornata</small></div>
+      <div>Ecografia dell'addome<b>70 €</b><small>In ambulatorio, senza sedazione nella maggior parte dei casi</small></div>
+      <div>Pulizia dei denti<b>da 180 €</b><small>In anestesia generale, esami del sangue prima</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="vaccini">
+  <div class="w vacc">
+    <div><h2>Il primo anno di cuccioli e gattini</h2><p class="lead" style="margin:0">I vaccini dei primi mesi vanno fatti a distanza precisa. Vi mandiamo noi un messaggio qualche giorno prima di ogni richiamo.</p></div>
+    <div>
+      <div class="riga"><h3>Cane</h3><div class="linea">
+        <div class="v"><b>8 settimane</b><span>Prima vaccinazione, microchip</span></div>
+        <div class="v"><b>12 settimane</b><span>Secondo vaccino</span></div>
+        <div class="v"><b>16 settimane</b><span>Terzo vaccino, ora può uscire</span></div>
+        <div><b>6 mesi</b><span>Controllo, si parla di sterilizzazione</span></div>
+        <div class="v"><b>Ogni anno</b><span>Richiamo e visita completa</span></div></div></div>
+      <div class="riga"><h3>Gatto</h3><div class="linea">
+        <div class="v"><b>8–9 settimane</b><span>Prima vaccinazione</span></div>
+        <div class="v"><b>12 settimane</b><span>Secondo vaccino</span></div>
+        <div><b>5–6 mesi</b><span>Sterilizzazione</span></div>
+        <div class="v"><b>1 anno</b><span>Richiamo</span></div>
+        <div><b>Poi</b><span>Ogni 1–3 anni, secondo lo stile di vita</span></div></div></div>
+      <p style="color:var(--mute);font-size:16px;margin:0">Per andare all'estero servono passaporto europeo e vaccino antirabbico, da fare almeno 21 giorni prima della partenza.</p>
+    </div>
+  </div>
+</section>
+
+<section class="attesa">
+  <div class="w">
+    <h2>Pensato anche per loro</h2>
+    <div class="ag" style="margin-top:28px">
+      <div><h3>Due sale d'attesa</h3><p>Una per i cani e una per i gatti, con le pareti alte e i ripiani per i trasportini.</p></div>
+      <div><h3>Mattine per i gatti</h3><p>Il martedì mattina vediamo solo gatti: niente abbaiare, niente fretta.</p></div>
+      <div><h3>Conigli, furetti, uccelli</h3><p>La dottoressa Parolin segue i piccoli animali e gli esotici, su appuntamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>I veterinari</h2>
+    <div class="team" style="margin-top:28px">
+      <div><h3>Anna Bonato</h3><span class="r">Medicina interna, direttrice sanitaria</span><p>Si occupa di animali anziani, malattie croniche, ecografie.</p></div>
+      <div><h3>Marco Zonta</h3><span class="r">Chirurgia</span><p>Sterilizzazioni, ortopedia dei cani, chirurgia dei tessuti molli.</p></div>
+      <div><h3>Elisa Parolin</h3><span class="r">Piccoli animali ed esotici</span><p>Conigli, furetti, roditori e uccelli. Ha due conigli a casa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="orari" style="padding-top:0">
+  <div class="w info">
+    <div><h3>Orari</h3><p>Lunedì–venerdì 9:00–12:30 e 15:00–19:30<br>Sabato 9:00–12:30<br>Urgenze sempre: 0424 000 911</p></div>
+    <div><h3>Prenotazioni</h3><p>0424 000 512<br>WhatsApp 349 000 4401<br>ambulatorio@vetbrenta.it</p></div>
+    <div><h3>Dove</h3><p>Via Santa Croce 14, Bassano del Grappa (VI). Parcheggio riservato nel cortile, cinque posti.</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Ambulatorio Veterinario Brenta, via Santa Croce 14, 36061 Bassano del Grappa (VI). P.IVA 00000000000</span><span>Direttrice sanitaria Dott.ssa Anna Bonato, Ordine dei Medici Veterinari di Vicenza n. 0000</span><span>Sito di esempio: ambulatorio e persone inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Veterinario</a>
+</body>
+</html>
