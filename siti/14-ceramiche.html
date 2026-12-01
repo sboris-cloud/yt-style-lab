@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ceramiche Terrarossa, Grottaglie</title>
+<meta name="description" content="Ceramiche Terrarossa, bottega nel quartiere delle ceramiche di Grottaglie: maioliche dipinte a mano, pumi, piastrelle su commissione, corsi di tornio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano artigiano: caldo, luminoso, sapiente
+   IDEA il muro di maioliche della bottega, piastrelle dipinte a pennello una per una
+   PICTURE una parete di sedici piastrelle con quattro motivi pugliesi (rosone, foglie d'angolo, pumo, losanga) nei colori veri della maiolica
+   COLOUR smalto bianco #fbf7ee, blu cobalto #1d3f9a, giallo ferraccia #e2a23a, verde ramina #3c8a5a, bruno manganese #5b3a2a
+   TYPE Alegreya per i titoli, Alegreya Sans per il testo
+   LAYOUT laptop: titolo a sinistra, parete di piastrelle a destra; telefono: titolo, piastrelle, pulsanti */
+:root{color-scheme:light;--bg:#fbf7ee;--ink:#15204a;--mute:#56607e;--blue:#1d3f9a;--yel:#e2a23a;--grn:#3c8a5a;--brn:#5b3a2a;--rule:#e6dfcf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.04;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:Alegreya,serif;font-weight:700;font-size:23px;text-decoration:none;color:var(--blue)}
+nav{display:flex;gap:26px;align-items:center;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:4px}
+.btn:hover{background:var(--ink)}
+.btn.y{background:var(--yel);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px)}
+h1{font-size:clamp(42px,5vw,72px);color:var(--blue)}
+.hero p{font-size:19.5px;color:var(--mute);margin:20px 0 28px;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.muro{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 #d9cfb8)}
+.fascia{height:28px;background:repeating-linear-gradient(90deg,var(--blue) 0 28px,var(--yel) 28px 56px);opacity:.95}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:16px}
+.lead{font-size:19.5px;color:var(--mute);max-width:58ch;margin:0 0 40px}
+.passi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.passo{border-top:3px solid var(--blue);padding-top:16px}
+.passo .t{font-family:Alegreya,serif;font-weight:700;color:var(--yel);font-size:28px;display:block;line-height:1}
+.passo h3{font-size:24px;margin:8px 0 6px}
+.passo p{margin:0;color:var(--mute)}
+.pezzi{background:#fff}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.pz svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:6px}
+.pz h3{font-size:24px;margin:12px 0 2px}
+.pz .mis{color:var(--mute);font-size:15.5px}
+.pz .pr{display:block;font-weight:700;font-size:18px;margin-top:6px}
+.comm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.comm ul{list-style:none;margin:0;padding:0}
+.comm li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.comm li b{white-space:nowrap}
+.comm li small{display:block;width:100%;color:var(--mute);font-size:15.5px}
+.corsi{background:var(--blue);color:#eef1fb}
+.corsi h2{color:#fff}
+.corsi .lead{color:#c7d0ef}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.corso{background:rgba(255,255,255,.08);padding:26px;border-radius:6px}
+.corso h3{font-size:30px;color:#fff}
+.corso .m{color:var(--yel);font-weight:700;margin:6px 0 10px;display:block}
+.corso p{margin:0;color:#c7d0ef}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.info h3{font-size:26px;margin-bottom:8px;color:var(--blue)}
+.info p{margin:0 0 6px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:15px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.comm{grid-template-columns:minmax(0,1fr)}.passi{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.passi,.cg{grid-template-columns:minmax(0,1fr)}.pg{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.pz h3{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Ceramiche Terrarossa</a><nav><a href="#pezzi">I pezzi</a><a href="#commissione">Su commissione</a><a href="#corsi">Corsi</a><a class="btn" href="#bottega">La bottega</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Maioliche dipinte a mano nel quartiere delle ceramiche</h1>
+      <p>Una bottega di famiglia a Grottaglie dal 1971. Tornio, smalto bianco, pennelli e tre colori fatti con gli ossidi: blu di cobalto, giallo ferraccia, verde ramina.</p>
+      <div class="cta"><a class="btn" href="#pezzi">Vedi i pezzi</a><a class="btn y" href="#commissione">Piastrelle su misura</a></div>
+    </div>
+    <svg class="muro" id="muro" viewBox="0 0 400 400" role="img" aria-label="Parete di sedici piastrelle in maiolica dipinte con motivi pugliesi in blu, giallo e verde"></svg>
+  </div>
+</div>
+<div class="fascia" aria-hidden="true"></div>
+
+<section id="processo">
+  <div class="w">
+    <h2>Come nasce un pezzo</h2>
+    <p class="lead">Ogni pezzo passa due volte dal forno e almeno quattro volte dalle nostre mani. Per un piatto da portata servono circa dieci giorni.</p>
+    <div class="passi">
+      <div class="passo"><span class="t">Giorno 1</span><h3>Tornio</h3><p>Argilla rossa delle cave intorno a Grottaglie, tornita e lasciata asciugare all'ombra per una settimana.</p></div>
+      <div class="passo"><span class="t">980 °C</span><h3>Biscotto</h3><p>La prima cottura. Il pezzo diventa rosa e poroso, pronto a bere lo smalto.</p></div>
+      <div class="passo"><span class="t">Smalto</span><h3>Decorazione</h3><p>Immerso nello smalto bianco e dipinto a pennello. Nessuno stampo, nessuna decalcomania: due pezzi uguali non esistono.</p></div>
+      <div class="passo"><span class="t">940 °C</span><h3>Seconda cottura</h3><p>Lo smalto si fonde con i colori. Si apre il forno il giorno dopo, quando è freddo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pezzi" id="pezzi">
+  <div class="w">
+    <h2>I pezzi</h2>
+    <p class="lead">Si comprano in bottega o scrivendoci: vi mandiamo le foto dei pezzi disponibili e spediamo in tutta Europa, imballati a mano.</p>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<section id="commissione">
+  <div class="w comm">
+    <div>
+      <h2>Su commissione</h2>
+      <p class="lead" style="margin-bottom:24px">Piastrelle per la cucina, il bagno, le alzate delle scale, il numero di casa. Ci mandate le misure e una foto della parete, noi vi proponiamo disegni e colori.</p>
+      <a class="btn" href="#bottega">Chiedi un preventivo</a>
+    </div>
+    <ul>
+      <li>Piastrelle 20×20 dipinte<b>da 12 € l'una</b><small>Minimo 20 pezzi, cinque o sei settimane</small></li>
+      <li>Alzate per le scale<b>da 16 € l'una</b><small>15×20 cm, disegno anche diverso per ogni gradino</small></li>
+      <li>Numero civico<b>45 €</b><small>Con il bordo che preferite, pronto in due settimane</small></li>
+      <li>Insegne per negozi e ristoranti<b>su preventivo</b><small>Smalto da esterno, non teme sole e salsedine</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="corsi" id="corsi">
+  <div class="w">
+    <h2>Corsi in bottega</h2>
+    <p class="lead">Al massimo sei persone, al tavolo con noi. I pezzi che fate li cuociamo e ve li spediamo a casa dopo tre settimane.</p>
+    <div class="cg">
+      <div class="corso"><h3>Tornio per principianti</h3><span class="m">3 incontri da 2 ore, 120 €</span><p>Centrare l'argilla, alzare una ciotola, rifinirla. Argilla e cotture comprese.</p></div>
+      <div class="corso"><h3>Una mattina col pennello</h3><span class="m">3 ore, 50 €</span><p>Dipingete un piatto o due piastrelle con i nostri colori e i motivi tradizionali.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bottega">
+  <div class="w info">
+    <div><h3>La bottega</h3><p>Via Crispi 46, Grottaglie (TA), nel quartiere delle ceramiche sotto il castello Episcopio.</p></div>
+    <div><h3>Orari</h3><p>Lunedì–sabato 9:00–13:00 e 16:00–20:00<br>Domenica mattina, da aprile a ottobre</p></div>
+    <div><h3>Contatti</h3><p>099 000 1971<br>bottega@terrarossa-ceramiche.it</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Ceramiche Terrarossa, via Crispi 46, 74023 Grottaglie (TA)</span><span>P.IVA 00000000000</span><span>Sito di esempio: bottega inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Ceramiche</a>
+<script>
+{
+  const B='#1d3f9a',Y='#e2a23a',G='#3c8a5a',M='#5b3a2a',W='#fbf7ee';
+  const petali=(n,r,w,c,cx=50,cy=50,rot=0)=>Array.from({length:n},(_,i)=>`<ellipse cx="${cx}" cy="${cy-r}" rx="${w}" ry="${r}" fill="${c}" transform="rotate(${rot+i*360/n} ${cx} ${cy})"/>`).join('');
+  const pumo=(c1,c2)=>`<path d="M50 18c12 10 16 22 14 34H36c-2-12 2-24 14-34z" fill="${c1}"/><path d="M36 52c-8 0-12 6-10 12 6-2 12-4 16-10M64 52c8 0 12 6 10 12-6-2-12-4-16-10" fill="${c2}"/><rect x="38" y="56" width="24" height="8" fill="${c1}"/><path d="M34 64h32l-4 12H38z" fill="${c1}"/><path d="M42 30q8-2 16 0M41 40q9-2 18 0" stroke="${W}" stroke-width="2" fill="none"/>`;
+  const motivi=[
+    ()=>petali(8,20,7,B)+petali(8,12,4,'#3f63c4',50,50,22)+`<circle cx="50" cy="50" r="7" fill="${Y}"/>`,
+    ()=>[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="26" fill="${B}"/>`+petali(4,16,6,G,x,y,45)).join('')+`<path d="M50 30l20 20-20 20-20-20z" fill="${Y}"/><circle cx="50" cy="50" r="5" fill="${B}"/>`,
+    ()=>pumo(B,G)+`<path d="M18 86h64" stroke="${Y}" stroke-width="3"/>`,
+    ()=>`<path d="M50 10l40 40-40 40-40-40z" fill="none" stroke="${B}" stroke-width="5"/><path d="M50 26l24 24-24 24-24-24z" fill="${Y}"/>`+petali(4,8,4,G,50,50,0)+`<circle cx="50" cy="50" r="4" fill="${M}"/>`
+  ];
+  const piastra=(i,x,y,m,cid='tclip')=>{const tint=['#fbf7ee','#f8f3e7','#fcf9f2','#f7f1e3'][i%4];return`<g transform="translate(${x} ${y})"><rect width="100" height="100" fill="${tint}"/><g clip-path="url(#${cid})">${motivi[m]()}</g><rect x="1" y="1" width="98" height="98" fill="none" stroke="#d8cdb6" stroke-width="2"/></g>`};
+  const disp=[0,1,0,2, 1,3,1,0, 2,1,3,1, 0,1,0,2];
+  let o='';disp.forEach((m,i)=>o+=piastra(i,(i%4)*100,Math.floor(i/4)*100,m));
+  document.getElementById('muro').innerHTML=`<defs><clipPath id="cp"><rect width="400" height="400"/></clipPath><clipPath id="tclip"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#cp)">${o}</g>`;
+  const S=(inner)=>`<svg viewBox="0 0 200 160" aria-hidden="true">${inner}</svg>`;
+  const items=[
+    ['Pumo grande','altezza 30 cm, blu e verde','85 €',`<g transform="translate(40 4) scale(1.5)">${pumo(B,G)}</g>`],
+    ['Pumo piccolo','altezza 14 cm, sei colori','28 €',`<g transform="translate(64 34) scale(.9)">${pumo(Y,B)}</g><g transform="translate(104 46) scale(.7)">${pumo(G,Y)}</g>`],
+    ['Piatto da portata','diametro 32 cm','70 €',`<ellipse cx="100" cy="82" rx="78" ry="62" fill="#fff" stroke="#d8cdb6" stroke-width="2"/><ellipse cx="100" cy="82" rx="66" ry="52" fill="none" stroke="${B}" stroke-width="5" stroke-dasharray="10 6"/><g transform="translate(58 46) scale(.84 .72)">${motivi[0]()}</g>`],
+    ['Brocca','1,5 litri, decoro a foglie','48 €',`<path d="M80 30h40l-4 12c18 10 22 40 14 70-4 16-22 22-30 22s-26-6-30-22c-8-30-4-60 14-70z" fill="#fff" stroke="#d8cdb6" stroke-width="2"/><path d="M130 56c22 0 22 40 0 44" fill="none" stroke="#d8cdb6" stroke-width="7"/>`+petali(6,14,6,G,100,90)+`<circle cx="100" cy="90" r="5" fill="${Y}"/><path d="M78 50h44" stroke="${B}" stroke-width="5"/>`],
+    ['Ciotola','diametro 16 cm, smalto interno giallo','22 €',`<path d="M40 60h120c-4 44-30 66-60 66S44 104 40 60z" fill="#fff" stroke="#d8cdb6" stroke-width="2"/><ellipse cx="100" cy="60" rx="60" ry="14" fill="${Y}"/><path d="M52 84q48 16 96 0" stroke="${B}" stroke-width="5" fill="none"/>`],
+    ['Piastrella singola','20×20 cm, da appendere o da posare','18 €',`<defs><clipPath id="tclip2"><rect width="100" height="100"/></clipPath></defs><g transform="translate(46 26) scale(1.08)">${piastra(0,0,0,1,'tclip2')}</g>`]
+  ];
+  document.getElementById('pg').innerHTML=items.map(i=>`<div class="pz">${S(i[3])}<h3>${i[0]}</h3><span class="mis">${i[1]}</span><span class="pr">${i[2]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
