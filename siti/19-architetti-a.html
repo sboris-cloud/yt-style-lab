@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arnò Vesco Architetti, Milano: indice dei progetti</title>
+<meta name="description" content="Arnò Vesco Architetti, Milano: l'indice dei progetti residenziali e di recupero, con la pianta di ogni lavoro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE lavoro: preciso, silenzioso, da archivio
+   IDEA il registro dei progetti dello studio: una tabella, e la pianta appesa accanto
+   PICTURE la pianta del progetto selezionato, disegnata a linee come una tavola, che cambia passando sull'indice
+   COLOUR bianco, nero, rosso correzione #e0301e per la riga attiva
+   TYPE Red Hat Display per testo e titoli, Red Hat Mono per anni e superfici
+   LAYOUT laptop: indice a sinistra, tavola fissa a destra; telefono: tavola in alto, indice sotto */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--red:#e0301e;--rule:#e2e2e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1360px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.mono{font-family:"Red Hat Mono",monospace}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-weight:700;font-size:18px;text-decoration:none;line-height:1.2}
+.logo span{display:block;font-weight:400;color:var(--mute)}
+nav{display:flex;gap:24px;font-weight:500}
+nav a{text-decoration:none}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.dich{font-size:clamp(26px,2.8vw,40px);font-weight:500;line-height:1.15;letter-spacing:-.02em;max-width:24ch;margin:clamp(36px,6vw,80px) 0 clamp(28px,4vw,48px)}
+.archivio{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:start;padding-bottom:clamp(56px,7vw,96px)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{font-weight:500;color:var(--mute);font-size:13.5px;text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+tbody tr{cursor:pointer}
+tbody td{padding:15px 12px 15px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody td:first-child{font-family:"Red Hat Mono",monospace;color:var(--mute);width:4.5em}
+tbody td.n{font-weight:700;font-size:17px}
+tbody td.s{color:var(--mute)}
+tbody td.m{font-family:"Red Hat Mono",monospace;text-align:right;white-space:nowrap;padding-right:0}
+tbody tr:hover td,tbody tr:focus-visible td{background:#fafafa}
+tbody tr[aria-selected="true"] td{color:var(--ink)}
+tbody tr[aria-selected="true"] td:first-child{color:var(--red);box-shadow:inset 3px 0 0 var(--red);padding-left:10px}
+tbody tr:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.tavola{position:sticky;top:20px;border:1px solid var(--ink)}
+.tavola svg{display:block;width:100%;height:auto}
+.cart{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--ink);font-size:14px}
+.cart div{padding:10px 12px;border-right:1px solid var(--ink)}
+.cart div:last-child{border-right:0}
+.cart b{display:block;font-size:17px}
+.cart span{color:var(--mute)}
+.desc{padding:12px;border-top:1px solid var(--ink);margin:0;font-size:15.5px}
+section{padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--ink)}
+.studio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.studio h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.studio p{margin:0 0 10px;font-size:17px}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:900px){.archivio{grid-template-columns:minmax(0,1fr)}.tavola{position:sticky;top:0;z-index:2;background:#fff;order:-1}.studio{grid-template-columns:minmax(0,1fr)}.desc{display:none}}
+@media (max-width:600px){nav{gap:14px;font-size:15px}.tavola svg{max-height:34svh}thead{display:none}tbody td.s,tbody td.t{display:none}.cart b{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Arnò Vesco Architetti<span>Milano, via Vigevano 18</span></a><nav><a href="#" aria-current="page">Progetti</a><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav></header>
+  <p class="dich">Case, appartamenti e edifici da recuperare. Otto persone, un progetto alla volta per ciascuno.</p>
+  <div class="archivio">
+    <div class="tw"><table>
+      <thead><tr><th>Anno</th><th>Progetto</th><th>Luogo</th><th class="t">Tipo</th><th style="text-align:right">Superficie</th></tr></thead>
+      <tbody id="righe"></tbody>
+    </table></div>
+    <figure class="tavola" style="margin:0" aria-live="polite">
+      <svg id="pianta" viewBox="0 0 600 420" role="img" aria-label="Pianta del progetto selezionato"></svg>
+      <div class="cart"><div><b id="t-n"></b><span id="t-l"></span></div><div class="mono"><b id="t-s"></b><span>scala 1:200</span></div></div>
+      <p class="desc" id="t-d"></p>
+    </figure>
+  </div>
+</div>
+
+<section id="studio">
+  <div class="w studio">
+    <div><h2>Lo studio</h2><p>Fondato nel 2011 da Giorgia Arnò e Pietro Vesco. Lavoriamo soprattutto per famiglie: case nuove, appartamenti da ristrutturare, cascine e edifici rurali da recuperare.</p></div>
+    <div><h2>Come lavoriamo</h2><p>Un sopralluogo e una prima stima gratuiti. Poi un incarico scritto per fasi, con il compenso di ciascuna, dal progetto alla direzione lavori.</p></div>
+    <div id="contatti"><h2>Contatti</h2><p>Via Vigevano 18, 20144 Milano<br>02 000 7431<br>studio@arnovesco.it</p><p>Iscritti all'Ordine degli Architetti di Milano.</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Arnò Vesco Architetti Associati, via Vigevano 18, 20144 Milano. P.IVA 00000000000</span><span>Sito di esempio: studio e progetti inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Architetti, variante A</a>
+<script>
+{
+  // pianta: unità 0..100 × 0..70; muri [x1,y1,x2,y2], porte [x,y,raggio,angolo], finestre su muro esterno [x1,y1,x2,y2], scale [x,y,w,h,gradini], arredi [x,y,w,h]
+  const P=[
+    {a:2026,n:'Casa P.',l:'Orta San Giulio (NO)',t:'Nuova costruzione',s:210,d:'Una casa su un pendio verso il lago, con la zona giorno in un unico ambiente vetrato a sud. In cantiere.',
+     o:[0,0,100,62],m:[[42,0,42,62],[42,30,100,30],[70,30,70,62]],p:[[42,18,8,90],[70,40,7,180],[56,30,7,0]],f:[[8,62,36,62],[52,0,92,0],[100,8,100,24],[78,62,94,62]],sc:[[2,4,14,22,8]],ar:[[12,36,22,12],[78,6,16,10],[50,40,14,16]]},
+    {a:2025,n:'Appartamento in corso Magenta',l:'Milano',t:'Ristrutturazione',s:140,d:'Un appartamento del 1910: abbiamo aperto il corridoio, tenuto i pavimenti in graniglia e portato la cucina sulla finestra della corte.',
+     o:[0,6,100,58],m:[[30,6,30,58],[30,32,62,32],[62,6,62,58],[80,32,100,32]],p:[[30,20,7,0],[46,32,7,90],[62,44,7,180],[86,32,6,270]],f:[[6,6,24,6],[36,6,56,6],[68,6,94,6],[100,40,100,54]],sc:[],ar:[[6,40,18,12],[36,40,20,12],[68,14,20,10]]},
+    {a:2024,n:'Cascina Brera Nuova',l:'Lodi',t:'Recupero',s:620,d:'Il fienile di una cascina lombarda trasformato in quattro alloggi. Il portico resta aperto e diventa l\'ingresso comune.',
+     o:[0,10,100,50],m:[[25,10,25,60],[50,10,50,60],[75,10,75,60],[0,46,100,46]],p:[[12,46,6,0],[37,46,6,0],[62,46,6,0],[87,46,6,0]],f:[[5,10,20,10],[30,10,45,10],[55,10,70,10],[80,10,95,10]],sc:[[18,14,6,14,6],[68,14,6,14,6]],ar:[]},
+    {a:2023,n:'Biblioteca di quartiere',l:'Sesto San Giovanni (MI)',t:'Concorso, non realizzato',s:980,d:'Una sala di lettura a tutta altezza sotto un tetto a shed, come le fabbriche della città.',
+     o:[0,4,100,62],m:[[0,40,64,40],[64,4,64,66]],p:[[30,40,7,0],[64,52,7,180]],f:[[4,4,60,4],[68,4,96,4],[0,10,0,36],[100,10,100,60]],sc:[[70,46,14,16,9]],ar:[[8,12,10,22],[22,12,10,22],[36,12,10,22],[50,12,10,22]]},
+    {a:2022,n:'Casa a corte',l:'Varese',t:'Ristrutturazione',s:320,d:'Una casa a L intorno a un cortile con un acero. Tutte le stanze guardano la corte.',
+     o:[0,0,100,64],m:[[0,26,60,26],[60,0,60,64],[30,26,30,64]],p:[[44,26,7,90],[60,12,7,180],[30,44,7,0]],f:[[6,0,52,0],[66,0,94,0],[100,8,100,56],[6,64,24,64]],sc:[[64,40,14,18,8]],ar:[[8,32,16,10]]},
+    {a:2021,n:'Ottica Lanfranchi',l:'Bergamo',t:'Interni',s:60,d:'Un negozio stretto e lungo: una sola parete attrezzata in rovere, e il banco al centro.',
+     o:[10,14,80,40],m:[[70,14,70,54]],p:[[70,40,6,180]],f:[[10,22,10,46]],sc:[],ar:[[14,16,52,4],[30,30,18,8],[74,18,12,14]]}
+  ];
+  const k=5.4,ox=30,oy=21,X=v=>ox+v*k,Y=v=>oy+v*k;
+  const draw=p=>{let o='<rect width="600" height="420" fill="#fff"/>';
+    for(let x=0;x<=600;x+=30)o+=`<path d="M${x} 0V420" stroke="#f0f0f0"/>`;for(let y=0;y<=420;y+=30)o+=`<path d="M0 ${y}H600" stroke="#f0f0f0"/>`;
+    const [x,y,w,h]=p.o;o+=`<rect x="${X(x)}" y="${Y(y)}" width="${w*k}" height="${h*k}" fill="#fff" stroke="#111" stroke-width="7"/>`;
+    p.ar.forEach(a=>o+=`<rect x="${X(a[0])}" y="${Y(a[1])}" width="${a[2]*k}" height="${a[3]*k}" fill="none" stroke="#9a9a9a" stroke-width="1"/>`);
+    p.m.forEach(m=>o+=`<path d="M${X(m[0])} ${Y(m[1])}L${X(m[2])} ${Y(m[3])}" stroke="#111" stroke-width="4"/>`);
+    p.f.forEach(f=>{o+=`<path d="M${X(f[0])} ${Y(f[1])}L${X(f[2])} ${Y(f[3])}" stroke="#fff" stroke-width="8"/>`;const dx=f[1]===f[3]?0:3,dy=f[1]===f[3]?3:0;o+=`<path d="M${X(f[0])-dx} ${Y(f[1])-dy}L${X(f[2])-dx} ${Y(f[3])-dy}M${X(f[0])+dx} ${Y(f[1])+dy}L${X(f[2])+dx} ${Y(f[3])+dy}" stroke="#111" stroke-width="1.2"/>`});
+    p.p.forEach(d=>{const r=d[2]*k,a=d[3]*Math.PI/180,cx=X(d[0]),cy=Y(d[1]),ex=cx+Math.cos(a)*r,ey=cy+Math.sin(a)*r,a2=a+Math.PI/2,fx=cx+Math.cos(a2)*r,fy=cy+Math.sin(a2)*r;
+      o+=`<path d="M${cx} ${cy}L${ex} ${ey}" stroke="#fff" stroke-width="7"/><path d="M${cx} ${cy}L${fx} ${fy}" stroke="#111" stroke-width="1.6"/><path d="M${ex} ${ey}A${r} ${r} 0 0 1 ${fx} ${fy}" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 3"/>`});
+    p.sc.forEach(s=>{o+=`<rect x="${X(s[0])}" y="${Y(s[1])}" width="${s[2]*k}" height="${s[3]*k}" fill="none" stroke="#111" stroke-width="1.2"/>`;for(let i=1;i<s[4];i++){const yy=Y(s[1])+i*s[3]*k/s[4];o+=`<path d="M${X(s[0])} ${yy}h${s[2]*k}" stroke="#111" stroke-width="1"/>`}});
+    o+=`<g transform="translate(560 384)"><circle r="14" fill="none" stroke="#111"/><path d="M0-14 6 6 0 2-6 6Z" fill="#111"/></g><path d="M30 396h108" stroke="#111" stroke-width="3"/><path d="M30 396h54" stroke="#fff" stroke-width="1.5"/>`;
+    return o};
+  const tb=document.getElementById('righe');
+  tb.innerHTML=P.map((p,i)=>`<tr tabindex="0" data-i="${i}" aria-selected="${i===0}"><td>${p.a}</td><td class="n">${p.n}</td><td class="s">${p.l}</td><td class="s t">${p.t}</td><td class="m">${p.s} m²</td></tr>`).join('');
+  const sel=i=>{const p=P[i];document.getElementById('pianta').innerHTML=draw(p);document.getElementById('t-n').textContent=p.n;document.getElementById('t-l').textContent=`${p.l}, ${p.a}. ${p.t}`;document.getElementById('t-s').textContent=`${p.s} m²`;document.getElementById('t-d').textContent=p.d;
+    tb.querySelectorAll('tr').forEach(r=>r.setAttribute('aria-selected',r.dataset.i==i))};
+  tb.addEventListener('mouseover',e=>{const r=e.target.closest('tr');if(r)sel(+r.dataset.i)});
+  tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r)sel(+r.dataset.i)});
+  tb.addEventListener('focusin',e=>{const r=e.target.closest('tr');if(r)sel(+r.dataset.i)});
+  tb.addEventListener('keydown',e=>{const r=e.target.closest('tr');if(!r)return;if(e.key==='ArrowDown'&&r.nextElementSibling){e.preventDefault();r.nextElementSibling.focus()}if(e.key==='ArrowUp'&&r.previousElementSibling){e.preventDefault();r.previousElementSibling.focus()}});
+  sel(0);
+}
+</script>
+</body>
+</html>
