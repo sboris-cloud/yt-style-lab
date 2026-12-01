@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferri Lanza, studio legale a Roma</title>
+<meta name="description" content="Ferri Lanza, studio legale a Roma Prati: diritto societario, commerciale, del lavoro e contenzioso per imprese. Professionisti, aree di attività, approfondimenti.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE lavoro: autorevole, editoriale, misurato
+   IDEA la pagina di un periodico giuridico: colonne, filetti, titoli in tondo
+   PICTURE il prospetto del Palazzo di Giustizia di Prati inciso a linee sottili, a tutta larghezza sotto il titolo: lo studio è a due strade dalla Cassazione
+   COLOUR bianco, inchiostro #121417, bordeaux #6e1f2d usato poco, grigio filetto #d9d9d6
+   TYPE Spectral per i titoli, Source Sans 3 per il testo
+   LAYOUT laptop: titolo e sintesi in alto, incisione a tutta larghezza, poi colonne; telefono: titolo, incisione ritagliata, colonne impilate */
+:root{color-scheme:light;--bg:#fff;--ink:#121417;--mute:#55595f;--wine:#6e1f2d;--rule:#d9d9d6;--pane:#f6f5f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 20px;border-bottom:1px solid var(--ink)}
+.logo{font-family:Spectral,serif;font-size:24px;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--wine)}
+.lingua{color:var(--mute);font-size:14.5px}
+.testa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:end;padding-block:clamp(32px,4vw,56px) 28px}
+h1{font-size:clamp(40px,4.6vw,64px)}
+.testa p{margin:0;font-size:18px;color:var(--mute)}
+.testa p b{color:var(--ink);font-weight:600}
+.incisione{display:block;width:100%;height:clamp(180px,24vw,320px);border-top:1px solid var(--rule);border-bottom:1px solid var(--ink)}
+.didas{font-size:14px;color:var(--mute);padding-top:8px}
+section{padding-block:clamp(56px,7vw,96px)}
+h2{font-size:clamp(32px,3.4vw,46px);margin-bottom:12px}
+.lead{font-size:18.5px;color:var(--mute);max-width:62ch;margin:0 0 36px}
+.aree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.area{padding:22px 0;border-bottom:1px solid var(--rule)}
+.area h3{font-size:24px;margin-bottom:6px}
+.area p{margin:0 0 8px;color:var(--mute);font-size:16px}
+.area .ref{font-size:14.5px;color:var(--wine);font-weight:500}
+.team{background:var(--pane)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:16px}
+thead th{font-weight:500;color:var(--mute);font-size:14.5px;border-bottom:1px solid var(--ink)}
+tbody th{font-family:Spectral,serif;font-weight:400;font-size:21px;white-space:nowrap}
+td.r{color:var(--wine);font-weight:500;white-space:nowrap}
+td.y{white-space:nowrap;color:var(--mute)}
+.pub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.art{border-top:1px solid var(--ink);padding-top:16px}
+.art time{font-size:14.5px;color:var(--mute)}
+.art h3{font-size:24px;margin:6px 0 8px}
+.art p{margin:0 0 10px;color:var(--mute);font-size:16px}
+.art a{font-weight:600;color:var(--wine);text-decoration:none}
+.sedi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--ink);padding-top:40px}
+.sedi dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.sedi dt{color:var(--mute)}
+.sedi dd{margin:0}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.lingua){display:none}.testa,.sedi{grid-template-columns:minmax(0,1fr)}.aree,.pub{grid-template-columns:minmax(0,1fr)}footer .w{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.team table,.team tbody,.team tr,.team td,.team th{display:block}.team thead{display:none}.team tr{padding:14px 0;border-bottom:1px solid var(--rule)}.team td,.team th{border:0;padding:2px 0;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Ferri Lanza</a><nav><a href="#aree">Aree</a><a href="#professionisti">Professionisti</a><a href="#approfondimenti">Approfondimenti</a><a href="#contatti">Contatti</a><span class="lingua"><b>IT</b> &nbsp;EN</span></nav></header>
+  <div class="testa">
+    <h1>Studio legale per le imprese, a Roma dal 1987</h1>
+    <p><b>Sei avvocati, sei aree di lavoro.</b> Assistiamo società, gruppi familiari e imprenditori nei contratti, nelle operazioni straordinarie, nel lavoro e quando si arriva in tribunale.</p>
+  </div>
+</div>
+<svg class="incisione" id="inc" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Prospetto inciso del Palazzo di Giustizia di Roma, in Prati"></svg>
+<div class="w"><p class="didas">Il Palazzo di Giustizia, sede della Corte di Cassazione, a due strade dallo studio. Disegno di prospetto.</p></div>
+
+<section id="aree">
+  <div class="w">
+    <h2>Aree di attività</h2>
+    <p class="lead">Lavoriamo in squadre piccole: ogni pratica ha un socio responsabile, che seguirete dall'inizio alla fine.</p>
+    <div class="aree">
+      <div class="area"><h3>Societario e operazioni straordinarie</h3><p>Costituzioni, patti parasociali, aumenti di capitale, fusioni e cessioni di quote o d'azienda.</p><span class="ref">Avv. Paolo Ferri</span></div>
+      <div class="area"><h3>Contratti commerciali</h3><p>Fornitura, distribuzione, agenzia, licenze. Redazione, negoziazione, revisione dei modelli contrattuali.</p><span class="ref">Avv. Marta Lanza</span></div>
+      <div class="area"><h3>Diritto del lavoro</h3><p>Rapporti con i dirigenti, riorganizzazioni, procedimenti disciplinari, contenzioso con i dipendenti.</p><span class="ref">Avv. Giulio Rinaldi</span></div>
+      <div class="area"><h3>Contenzioso civile e commerciale</h3><p>Cause davanti ai tribunali e alle corti d'appello, arbitrati, recupero crediti, azioni cautelari.</p><span class="ref">Avv. Marta Lanza</span></div>
+      <div class="area"><h3>Passaggio generazionale</h3><p>Patti di famiglia, trust, riorganizzazione delle partecipazioni prima della successione.</p><span class="ref">Avv. Paolo Ferri</span></div>
+      <div class="area"><h3>Crisi d'impresa</h3><p>Composizione negoziata, accordi con i creditori, assistenza agli amministratori.</p><span class="ref">Avv. Chiara De Santis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="professionisti">
+  <div class="w">
+    <h2>Professionisti</h2>
+    <p class="lead">Tutti iscritti all'Ordine degli Avvocati di Roma. I soci sono abilitati al patrocinio davanti alle giurisdizioni superiori.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Nome</th><th>Ruolo</th><th>Si occupa di</th><th>Lingue</th><th>Avvocato dal</th></tr></thead>
+      <tbody>
+        <tr><th>Paolo Ferri</th><td class="r">Socio fondatore</td><td>Societario, passaggio generazionale</td><td>Italiano, inglese</td><td class="y">1987</td></tr>
+        <tr><th>Marta Lanza</th><td class="r">Socia</td><td>Contratti, contenzioso, arbitrato</td><td>Italiano, inglese, francese</td><td class="y">1996</td></tr>
+        <tr><th>Giulio Rinaldi</th><td class="r">Socio</td><td>Lavoro e relazioni sindacali</td><td>Italiano, inglese</td><td class="y">2003</td></tr>
+        <tr><th>Chiara De Santis</th><td class="r">Of counsel</td><td>Crisi d'impresa, insolvenza</td><td>Italiano, tedesco</td><td class="y">2006</td></tr>
+        <tr><th>Luca Moretti</th><td class="r">Associato</td><td>Contenzioso, recupero crediti</td><td>Italiano, inglese</td><td class="y">2015</td></tr>
+        <tr><th>Sara Colonna</th><td class="r">Associata</td><td>Lavoro, privacy dei dipendenti</td><td>Italiano, spagnolo</td><td class="y">2019</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="approfondimenti">
+  <div class="w">
+    <h2>Approfondimenti</h2>
+    <p class="lead">Note brevi per imprenditori e direttori del personale, scritte da chi segue la materia ogni giorno.</p>
+    <div class="pub">
+      <div class="art"><time>Novembre 2026</time><h3>Clausole di recesso nei contratti di fornitura: tre errori che vediamo spesso</h3><p>Preavvisi troppo brevi, penali sproporzionate, recesso senza forma scritta.</p><a href="#approfondimenti">Leggi la nota</a></div>
+      <div class="art"><time>Ottobre 2026</time><h3>Patto di famiglia o donazione? Come scegliere prima di passare l'azienda ai figli</h3><p>Cosa prevede il codice civile e quando conviene un'alternativa.</p><a href="#approfondimenti">Leggi la nota</a></div>
+      <div class="art"><time>Settembre 2026</time><h3>Licenziamento disciplinare: la procedura passo per passo</h3><p>Contestazione scritta, termini a difesa, provvedimento. Dove si sbaglia.</p><a href="#approfondimenti">Leggi la nota</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" style="padding-top:0">
+  <div class="w sedi">
+    <div><h2>Contatti</h2><p class="lead" style="margin:0">Per un primo incontro scriveteci due righe sulla questione: vi risponde un socio entro due giorni lavorativi.</p></div>
+    <dl><dt>Indirizzo</dt><dd>Via Cicerone 28, 00193 Roma. Metro A, fermata Lepanto.</dd><dt>Telefono</dt><dd>06 000 3187</dd><dt>Email</dt><dd>studio@ferrilanza.it</dd><dt>PEC</dt><dd>ferrilanza@pec.esempio.it</dd><dt>Orari</dt><dd>Dal lunedì al venerdì, 9:00–19:00</dd></dl>
+  </div>
+</section>
+<footer><div class="w"><span>Ferri Lanza Studio Legale Associato, via Cicerone 28, 00193 Roma. P.IVA 00000000000</span><span>Informazioni rese nel rispetto dell'art. 35 del Codice deontologico forense.</span><span>Sito di esempio: studio e persone inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Studio legale, variante A</a>
+<script>
+{
+  const s=document.getElementById('inc'),I='#121417';let o='<rect width="1440" height="320" fill="#fff"/>';
+  const L=(d,w=1.2)=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="${w}"/>`;
+  const x0=170,x1=1270,base=310;
+  o+=L(`M60 ${base}H1380`,1.6);
+  o+=L(`M${x0} ${base}V150H${x1}V${base}`,1.4);
+  for(let y=160;y<base;y+=7)o+=L(`M${x0} ${y}H${x1}`,.35);
+  o+=`<rect x="${x0}" y="150" width="${x1-x0}" height="${base-150}" fill="#fff" fill-opacity=".72"/>`;
+  o+=L(`M${x0-10} 150H${x1+10}M${x0-10} 142H${x1+10}V150M${x0-10} 142V150`,1.2);
+  o+=L(`M${x0} 232H${x1}M${x0} 226H${x1}`,.9);
+  for(let i=0;i<22;i++){const x=x0+30+i*49;if(x>580&&x<860)continue;o+=`<rect x="${x}" y="172" width="20" height="40" fill="${I}"/><rect x="${x}" y="250" width="20" height="44" fill="${I}"/>`+L(`M${x-4} 168h28M${x-4} 246h28`,1)}
+  o+=L('M580 310V110H860V310',1.4);o+=`<rect x="580" y="110" width="280" height="200" fill="#fff"/>`+L('M580 310V110H860V310',1.4);
+  o+=L('M570 110H870M570 102H870V110M570 102V110',1.2);
+  for(let i=0;i<8;i++){const x=598+i*35;o+=L(`M${x} 120V300M${x+12} 120V300`,1);o+=L(`M${x-3} 120h18M${x-3} 300h18`,1)}
+  o+=`<path d="M690 310V250a30 30 0 0 1 60 0v60z" fill="${I}"/>`;
+  o+=L('M560 102 720 54 880 102Z',1.3);for(let x=600;x<840;x+=10){const y=102-(48*(1-Math.abs(x-720)/160));o+=L(`M${x} 100V${y+4}`,.4)}
+  o+=`<rect x="680" y="40" width="80" height="14" fill="${I}"/><path d="M688 40v-18h10v18M716 40v-26h10v26M744 40v-18h10v18" fill="${I}"/><circle cx="693" cy="17" r="5" fill="${I}"/><circle cx="721" cy="9" r="5" fill="${I}"/><circle cx="749" cy="17" r="5" fill="${I}"/>`;
+  [[x0+40,140],[x1-40,140],[x0+300,140],[x1-300,140]].forEach(([x,y])=>o+=`<path d="M${x-6} ${y}v-18a6 6 0 0 1 12 0v18z" fill="${I}"/><circle cx="${x}" cy="${y-24}" r="5" fill="${I}"/>`);
+  o+=L(`M90 ${base}V250H${x0}M${x1} 250H1350V${base}`,1);for(let x=100;x<x0;x+=14)o+=L(`M${x} 256V${base}`,.4);for(let x=x1+8;x<1350;x+=14)o+=L(`M${x} 256V${base}`,.4);
+  s.innerHTML=o;
+}
+</script>
+</body>
+</html>
