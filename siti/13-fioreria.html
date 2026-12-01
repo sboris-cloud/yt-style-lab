@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fioreria Malva, Firenze</title>
+<meta name="description" content="Fioreria Malva in Oltrarno, Firenze: solo fiori di stagione da coltivatori toscani. Calendario dei fiori mese per mese, mazzi, abbonamenti, matrimoni.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano, lirico ma concreto
+   IDEA il calendario di un coltivatore toscano: cosa fiorisce, mese per mese
+   PICTURE dodici fiori disegnati, uno per mese, con il mese corrente in evidenza: è anche l'elenco di quello che trovate in bottega
+   COLOUR bianco, inchiostro verde notte #1e2a23, malva #9b5f88, i colori veri dei fiori
+   TYPE EB Garamond per i titoli, Karla per il testo
+   LAYOUT laptop: titolo e nota del mese sopra, calendario su tutta la larghezza in una fila; telefono: titolo, calendario tre per fila */
+:root{color-scheme:light;--bg:#fff;--ink:#1e2a23;--mute:#5c6660;--malva:#9b5f88;--malva2:#f4ebf1;--rule:#e6e8e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"EB Garamond",Garamond,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"EB Garamond",serif;font-size:26px;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--malva)}
+.btn{display:inline-block;background:var(--malva);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px}
+.btn:hover{background:var(--ink)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(28px,4vw,56px) clamp(24px,3vw,36px)}
+h1{font-size:clamp(46px,5.8vw,86px)}
+.intro p{font-size:19px;color:var(--mute);margin:18px 0 0;max-width:46ch}
+.mese{background:var(--malva2);padding:22px 24px;border-radius:14px}
+.mese b{display:block;font-family:"EB Garamond",serif;font-weight:400;font-size:30px;line-height:1.1;margin-bottom:6px}
+.mese p{margin:0;font-size:16px;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.m{padding:14px 6px 16px;text-align:center;border-right:1px solid var(--rule);display:flex;flex-direction:column;align-items:center}
+.m:last-child{border-right:0}
+.m svg{width:100%;max-width:96px;height:auto;display:block}
+.m .n{font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.m h3{font-size:19px;line-height:1.15;margin-top:8px}
+.m p{margin:2px 0 0;font-size:13.5px;color:var(--mute);line-height:1.3}
+.m.ora{background:var(--malva2)}
+.m.ora .n{color:var(--malva)}
+.capt{font-size:15px;color:var(--mute);padding-top:12px}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(38px,4.4vw,62px);margin-bottom:16px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin:0 0 40px}
+.mazzi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.taglie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.taglia{border:1px solid var(--rule);border-radius:14px;padding:18px;text-align:center;overflow:hidden}
+.taglia .fasci{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:12px}
+.taglia .fasci i{display:block;width:5px;background:#5f7f5a;border-radius:3px 3px 0 0;position:relative}
+.taglia .fasci i::before{content:"";position:absolute;left:50%;top:-10px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:var(--c,#9b5f88)}
+.taglia h3{font-size:26px}
+.taglia b{display:block;font-size:22px;margin-top:4px}
+.taglia span{font-size:14px;color:var(--mute)}
+.consegna{list-style:none;margin:28px 0 0;padding:0}
+.consegna li{padding:12px 0;border-top:1px solid var(--rule)}
+.abbo{background:var(--ink);color:#e9ede8}
+.abbo h2{color:#fff}
+.abbo .lead{color:#b9c3bc}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ag div{border-top:1px solid #3c4a41;padding-top:18px}
+.ag h3{font-size:30px;color:#fff}
+.ag .pr{display:block;color:#e3c3d8;font-weight:700;margin:6px 0 8px}
+.ag p{margin:0;color:#b9c3bc}
+.nozze{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.nozze p{font-size:18px;margin:0 0 14px}
+.nozze ul{list-style:none;margin:0;padding:0}
+.nozze li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.nozze li b{white-space:nowrap;font-weight:700}
+.bottega{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--ink);padding-top:32px}
+.bottega h3{font-size:28px;margin-bottom:8px}
+.bottega p{margin:0 0 6px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:1100px){.cal{grid-template-columns:repeat(6,minmax(0,1fr))}.m:nth-child(6){border-right:0}.m:nth-child(-n+6){border-bottom:1px solid var(--rule)}}
+@media (max-width:980px){nav a:not(.btn){display:none}.intro,.mazzi,.nozze{grid-template-columns:minmax(0,1fr)}.ag,.bottega{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}.m{border-bottom:1px solid var(--rule)}.m:nth-child(3n){border-right:0}.m:nth-child(6){border-right:1px solid var(--rule)}.m:nth-last-child(-n+3){border-bottom:0}.taglie{gap:8px}.taglia{padding:12px 8px}.taglia h3{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Fioreria Malva</a><nav><a href="#calendario">Di stagione</a><a href="#mazzi">Mazzi</a><a href="#abbonamenti">Abbonamenti</a><a href="#matrimoni">Matrimoni</a><a class="btn" href="#bottega">La bottega</a></nav></header>
+  <div class="intro">
+    <div>
+      <h1>Fiori di stagione, da coltivatori toscani</h1>
+      <p>In bottega, in Oltrarno, trovate solo quello che fiorisce adesso a meno di cento chilometri da Firenze. Niente rose dall'Ecuador a dicembre.</p>
+    </div>
+    <div class="mese" id="nota"><b>Questo mese</b><p>Guardate il calendario qui sotto: il mese evidenziato è quello che trovate oggi sul bancone.</p></div>
+  </div>
+</div>
+<div class="w" id="calendario">
+  <div class="cal" id="cal" aria-label="Calendario dei fiori di stagione in Toscana"></div>
+  <p class="capt">Il fiore principale di ogni mese. Insieme arrivano rami, erbe e foglie: in bottega ne trovate sempre una quindicina di varietà.</p>
+</div>
+
+<section id="mazzi">
+  <div class="w mazzi">
+    <div>
+      <h2>Mazzi</h2>
+      <p class="lead" style="margin-bottom:0">Ditecelo a parole: per chi è, che cosa le piace, quanto volete spendere. Il mazzo lo componiamo con quello che è arrivato la mattina, legato a mano e incartato in carta riciclata.</p>
+      <ul class="consegna">
+        <li>Ordini entro le 11, consegna in giornata a Firenze</li>
+        <li>Consegna in bici cargo dentro i viali, 8 €; fuori, 14 €</li>
+        <li>Biglietto scritto a mano, se ci dettate il testo</li>
+      </ul>
+    </div>
+    <div class="taglie">
+      <div class="taglia"><div class="fasci"><i style="height:52px;--c:#c24b6a"></i><i style="height:62px;--c:#e8a0b4"></i><i style="height:50px;--c:#f2e3c9"></i></div><h3>Piccolo</h3><b>25 €</b><span>tre o quattro varietà</span></div>
+      <div class="taglia"><div class="fasci"><i style="height:62px;--c:#9b5f88"></i><i style="height:74px;--c:#c24b6a"></i><i style="height:80px;--c:#f2e3c9"></i><i style="height:70px;--c:#e8a0b4"></i><i style="height:58px;--c:#d97e48"></i></div><h3>Medio</h3><b>40 €</b><span>il più scelto</span></div>
+      <div class="taglia"><div class="fasci"><i style="height:70px;--c:#d97e48"></i><i style="height:86px;--c:#9b5f88"></i><i style="height:96px;--c:#c24b6a"></i><i style="height:100px;--c:#f2e3c9"></i><i style="height:92px;--c:#e8a0b4"></i><i style="height:80px;--c:#9b5f88"></i><i style="height:66px;--c:#d97e48"></i></div><h3>Grande</h3><b>60 €</b><span>con rami e fogliame</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="abbo" id="abbonamenti">
+  <div class="w">
+    <h2>Abbonamenti</h2>
+    <p class="lead">Fiori freschi a casa, in ufficio o in sala, ogni settimana o ogni due. Il vaso ve lo lasciamo noi alla prima consegna; si sospende quando volete.</p>
+    <div class="ag">
+      <div><h3>Per casa</h3><span class="pr">da 25 € a consegna</span><p>Un mazzo medio, ogni martedì o ogni due settimane.</p></div>
+      <div><h3>Per uffici e studi</h3><span class="pr">da 45 € a settimana</span><p>La composizione all'ingresso, cambiata il lunedì mattina prima che arriviate.</p></div>
+      <div><h3>Per ristoranti e hotel</h3><span class="pr">su preventivo</span><p>I fiori dei tavoli e della reception, coordinati con il menu e la stagione.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="matrimoni">
+  <div class="w nozze">
+    <div>
+      <h2>Matrimoni ed eventi</h2>
+      <p>Anche per un matrimonio usiamo i fiori del mese: a giugno peonie e piselli odorosi, a settembre dalie. Costano meno, durano di più, e il giorno delle nozze sono al loro meglio.</p>
+      <p>Non usiamo la spugna verde per le composizioni, che è plastica e finisce in discarica: lavoriamo con rete metallica, muschio e vasi che poi si riusano.</p>
+      <a class="btn" href="#bottega">Fissa un incontro</a>
+    </div>
+    <ul>
+      <li>Primo incontro in bottega<b>gratuito</b></li>
+      <li>Bouquet della sposa<b>da 180 €</b></li>
+      <li>Centrotavola<b>da 45 €</b></li>
+      <li>Allestimento della chiesa o della villa<b>su sopralluogo</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="bottega" style="padding-top:0">
+  <div class="w bottega">
+    <div><h3>La bottega</h3><p>Borgo Tegolaio 9, Firenze. A due minuti da piazza Santo Spirito.</p></div>
+    <div><h3>Orari</h3><p>Martedì–sabato 8:30–19:30<br>Domenica 9:00–13:00<br>Lunedì chiuso: andiamo dai coltivatori</p></div>
+    <div><h3>Contatti</h3><p>055 000 2219<br>WhatsApp 347 000 8812<br>fiori@fioreriamalva.it</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Fioreria Malva, borgo Tegolaio 9, 50125 Firenze</span><span>P.IVA 00000000000</span><span>Sito di esempio: attività inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Fioreria</a>
+<script>
+{
+  const stelo=`<path d="M50 140V78" stroke="#5f7f5a" stroke-width="3"/><path d="M50 116q-18-4-24-18q18 0 24 14" fill="#6f9466"/>`;
+  const raggi=(n,len,wid,col,cy=58,rot=0)=>{let o='';for(let i=0;i<n;i++){const a=rot+i*360/n;o+=`<ellipse cx="50" cy="${cy-len/2}" rx="${wid}" ry="${len/2}" fill="${col}" transform="rotate(${a} 50 ${cy})"/>`}return o};
+  const strati=(cols,r0)=>cols.map((c,i)=>raggi(9-i,r0-i*6,(r0-i*6)*.36,c,58,i*17)).join('');
+  const F={
+    elleboro:()=>raggi(5,34,15,'#e9eedb')+`<circle cx="50" cy="58" r="8" fill="#c9d77a"/><g fill="#e2b93b">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${50+Math.cos(i*.8)*6}" cy="${58+Math.sin(i*.8)*6}" r="1.8"/>`).join('')}</g>`,
+    anemone:()=>raggi(6,36,14,'#b8243f')+`<circle cx="50" cy="58" r="10" fill="#1d1a2e"/><circle cx="50" cy="58" r="14" fill="none" stroke="#1d1a2e" stroke-width="2" stroke-dasharray="1.5 2.5"/>`,
+    mimosa:()=>`<path d="M50 140V60M50 96q14-10 26-30M50 80q-14-8-24-26" stroke="#7d8a4e" stroke-width="2.5" fill="none"/>`+[[50,52],[44,46],[56,44],[50,38],[76,62],[72,54],[80,56],[26,50],[30,42],[22,44],[62,50],[38,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#f2c80f"/>`).join(''),
+    ranuncolo:()=>strati(['#f2b48f','#f5c3a3','#f8d4bd','#fbe6d8'],40)+`<circle cx="50" cy="58" r="5" fill="#9fb06a"/>`,
+    peonia:()=>strati(['#e790a8','#eda2b6','#f2b6c6','#f7cad6','#fbdde5'],46),
+    pisello:()=>`<path d="M50 140V64" stroke="#5f7f5a" stroke-width="2.5"/><circle cx="40" cy="54" r="17" fill="#c4a6e0"/><circle cx="60" cy="54" r="17" fill="#b190d6"/><path d="M42 66q8 12 16 0q-8-4-16 0z" fill="#8b6bb8"/><circle cx="62" cy="88" r="9" fill="#d9c6ee"/>`,
+    girasole:()=>raggi(16,30,7,'#f0b512')+raggi(16,24,6,'#e5a20c',58,11)+`<circle cx="50" cy="58" r="14" fill="#5b3a1d"/>`,
+    zinnia:()=>raggi(12,32,8,'#df4e79')+raggi(10,20,7,'#ea6f94',58,15)+`<circle cx="50" cy="58" r="6" fill="#f0c33c"/>`,
+    dalia:()=>raggi(14,40,7,'#8f1d2c')+raggi(12,30,6.5,'#a5283a',58,13)+raggi(10,18,5.5,'#bb3346',58,6)+`<circle cx="50" cy="58" r="4" fill="#6e1522"/>`,
+    aster:()=>raggi(22,32,3.4,'#8d6fc7')+`<circle cx="50" cy="58" r="7" fill="#f0c33c"/>`,
+    crisantemo:()=>raggi(24,40,3.6,'#c98a2e')+raggi(20,28,3.4,'#d99c3d',58,8)+raggi(14,16,3,'#e8b456',58,4),
+    corbezzolo:()=>`<path d="M50 140V70M50 100q16-8 24-26M50 84q-12-10-18-28" stroke="#6b4a32" stroke-width="2.5" fill="none"/><g fill="#4f7448"><ellipse cx="70" cy="66" rx="5" ry="12" transform="rotate(30 70 66)"/><ellipse cx="30" cy="52" rx="5" ry="12" transform="rotate(-30 30 52)"/><ellipse cx="56" cy="58" rx="5" ry="12" transform="rotate(10 56 58)"/></g><g fill="#d9361f"><circle cx="76" cy="76" r="6"/><circle cx="66" cy="82" r="5.5"/><circle cx="36" cy="64" r="6"/><circle cx="44" cy="70" r="5"/></g><g fill="#fff6e8" stroke="#e5d9c4"><circle cx="50" cy="66" r="3"/><circle cx="46" cy="60" r="3"/></g>`
+  };
+  const M=[['Gennaio','Elleboro','la rosa di Natale','elleboro'],['Febbraio','Anemone','dalle serre di Pescia','anemone'],['Marzo','Mimosa','dalla Versilia','mimosa'],['Aprile','Ranuncolo','con i primi tulipani','ranuncolo'],['Maggio','Peonia','dura tre settimane','peonia'],['Giugno','Pisello odoroso','profuma la bottega','pisello'],['Luglio','Girasole','della Val d\'Orcia','girasole'],['Agosto','Zinnia','per chi resta in città','zinnia'],['Settembre','Dalia','la regina dei matrimoni','dalia'],['Ottobre','Aster','con l\'erica','aster'],['Novembre','Crisantemo','non solo per i Santi','crisantemo'],['Dicembre','Corbezzolo','rami con le bacche rosse','corbezzolo']];
+  const ora=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'})).getMonth();
+  document.getElementById('cal').innerHTML=M.map((m,i)=>`<div class="m${i===ora?' ora':''}"><span class="n">${m[0]}</span><svg viewBox="0 0 100 140" aria-hidden="true">${['mimosa','pisello','corbezzolo'].includes(m[3])?'':stelo}${F[m[3]]()}</svg><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
+  const extra=['elleboro bianco, rami di eucalipto e i primi anemoni','anemoni, ranuncoli in serra, rami di pesco','mimosa, giunchiglie, rami di ciliegio','ranuncoli, tulipani, rami di melo in fiore','peonie, rose di giardino, lavanda appena nata','piselli odorosi, fiordalisi, camomilla','girasoli, ortensie, spighe di grano','zinnie, gladioli, finocchio selvatico','dalie, cosmos, rosa canina','aster, erica, bacche di rosa','crisantemi, foglie di vite rossa, melograni','corbezzolo, elleboro, bacche e rami di pino'];
+  document.getElementById('nota').innerHTML=`<b>A ${M[ora][0].toLowerCase()}</b><p>Sul bancone: ${extra[ora]}.</p>`;
+}
+</script>
+</body>
+</html>
