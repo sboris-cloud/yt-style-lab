@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arnò Vesco Architetti, Milano: monografia</title>
+<meta name="description" content="Arnò Vesco Architetti, Milano: tre progetti raccontati uno alla volta, con disegni, dati e testo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: sicura, immersiva, da libro
+   IDEA la monografia stampata: un progetto per doppia pagina, disegno grande e testo a margine
+   PICTURE per ogni progetto un disegno vero d'architettura a tutta altezza: assonometria, prospetto, sezione
+   COLOUR grafite #1e1e1d, linea #eeede8, cotto #c8643b, grigi caldi
+   TYPE Newsreader leggero per i titoli, Red Hat Text per testo e dati
+   LAYOUT laptop: un progetto per schermata, testo a sinistra e disegno a destra, si scorre di lato; telefono: testo sopra, disegno sotto, si scorre di lato */
+:root{color-scheme:dark;--bg:#1e1e1d;--ink:#eeede8;--mute:#a19f98;--cotto:#c8643b;--rule:#3a3a38}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1360px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.015em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 16px;border-bottom:1px solid var(--rule)}
+.logo{font-weight:500;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.ctrl{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl button:disabled{opacity:.3;cursor:default}
+.scorri{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.scorri::-webkit-scrollbar{display:none}
+.tav{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);min-height:min(calc(100svh - 80px),860px)}
+.testo{padding:clamp(28px,4vw,56px) clamp(20px,3vw,40px) clamp(28px,4vw,48px) max(4vw,16px);display:flex;flex-direction:column;border-right:1px solid var(--rule)}
+.n{color:var(--cotto);font-size:15px;font-weight:500}
+.testo h2{font-size:clamp(44px,4.8vw,76px);margin:12px 0 18px}
+.testo p{margin:0 0 14px;color:#cfcdc6;font-size:17px;max-width:42ch}
+.dati{margin:auto 0 0;padding-top:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.dati dt{color:var(--mute)}
+.dati dd{margin:0}
+.dis{position:relative;display:flex;flex-direction:column}
+.dis svg{flex:1;width:100%;height:100%;min-height:420px;display:block}
+.dis figcaption{padding:10px max(4vw,16px) 14px 20px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.indice{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px}
+.indice button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:6px 0;min-height:44px}
+.indice button[aria-current="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--cotto)}
+section{padding-block:clamp(56px,7vw,104px)}
+.studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.studio h2{font-size:clamp(38px,4.2vw,60px)}
+.studio p{font-size:18px;color:#cfcdc6;margin:0 0 14px}
+.soci{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.soci h3{font-size:28px}
+.soci span{color:var(--mute);font-size:15px}
+.cont{border-top:1px solid var(--rule);padding-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cont b{display:block;font-weight:500;margin-bottom:4px}
+.cont p{margin:0;color:#cfcdc6}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#eeede8;color:#1e1e1d;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.92}
+@media (max-width:900px){nav a{display:none}.tav{grid-template-columns:minmax(0,1fr);min-height:0}.testo{border-right:0;border-bottom:1px solid var(--rule);padding-left:max(4vw,16px)}.dis svg{min-height:300px;height:52svh}.studio,.cont{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.testo h2{font-size:40px}.testo p{font-size:16px}.soci{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Arnò Vesco Architetti</a><nav><a href="#studio">Studio</a><a href="#contatti">Contatti</a></nav><div class="ctrl"><button type="button" id="prev" aria-label="Progetto precedente">&larr;</button><span id="cnt">1 / 3</span><button type="button" id="next" aria-label="Progetto successivo">&rarr;</button></div></header>
+</div>
+<main class="scorri" id="scorri" tabindex="0" aria-label="Progetti, uno alla volta">
+  <article class="tav" id="p1">
+    <div class="testo"><span class="n">Orta San Giulio, 2026</span><h2>Casa sul lago</h2><p>Una casa per una famiglia di quattro su un terreno in pendenza verso il lago d'Orta. Il volume si appoggia alla collina: sotto la zona notte, sopra un'unica stanza lunga con una finestra di quattordici metri.</p><p>Struttura in legno su basamento in pietra locale, tetto in lose di serizzo. In cantiere, consegna prevista a primavera 2027.</p>
+      <dl class="dati"><dt>Superficie</dt><dd>210 m²</dd><dt>Committente</dt><dd>Privato</dd><dt>Stato</dt><dd>In cantiere</dd><dt>Strutture</dt><dd>Studio di ingegneria esterno</dd></dl></div>
+    <figure class="dis" style="margin:0"><svg id="d1" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Assonometria della casa sul pendio, con la lunga finestra verso il lago"></svg><figcaption>Assonometria da sud-ovest.</figcaption></figure>
+  </article>
+  <article class="tav" id="p2">
+    <div class="testo"><span class="n">Lodi, 2024</span><h2>Cascina Brera Nuova</h2><p>Il fienile di una cascina della Bassa, con il portico a cinque arcate in mattoni. Dentro abbiamo ricavato quattro alloggi su due piani; il portico resta aperto ed è l'ingresso di tutti.</p><p>I mattoni mancanti sono stati recuperati dalla demolizione di una stalla vicina. Le nuove finestre seguono il ritmo delle vecchie aperture per il fieno.</p>
+      <dl class="dati"><dt>Superficie</dt><dd>620 m²</dd><dt>Committente</dt><dd>Cooperativa di abitanti</dd><dt>Stato</dt><dd>Completato</dd><dt>Fotografie</dt><dd>Da commissionare</dd></dl></div>
+    <figure class="dis" style="margin:0"><svg id="d2" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Prospetto della cascina con il portico a cinque arcate"></svg><figcaption>Prospetto sul cortile.</figcaption></figure>
+  </article>
+  <article class="tav" id="p3">
+    <div class="testo"><span class="n">Milano, 2025</span><h2>Corso Magenta</h2><p>Un appartamento al terzo piano di una casa del 1910. Abbiamo tolto il corridoio, tenuto la graniglia originale e portato la cucina sulla finestra della corte, dove entra il sole del pomeriggio.</p><p>Gli impianti passano in un controsoffitto solo nei bagni: nelle stanze i soffitti restano a 3,60 metri.</p>
+      <dl class="dati"><dt>Superficie</dt><dd>140 m²</dd><dt>Committente</dt><dd>Privato</dd><dt>Stato</dt><dd>Completato</dd><dt>Durata lavori</dt><dd>Sette mesi</dd></dl></div>
+    <figure class="dis" style="margin:0"><svg id="d3" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sezione dell'edificio del 1910 con l'appartamento al terzo piano evidenziato"></svg><figcaption>Sezione trasversale: l'appartamento è al terzo piano, verso la corte.</figcaption></figure>
+  </article>
+</main>
+<div class="w"><div class="indice" id="indice"><button type="button" data-i="0" aria-current="true">Casa sul lago</button><button type="button" data-i="1">Cascina Brera Nuova</button><button type="button" data-i="2">Corso Magenta</button></div></div>
+
+<section id="studio">
+  <div class="w studio">
+    <div><h2>Lo studio</h2></div>
+    <div>
+      <p>Otto persone in via Vigevano, a Milano. Lavoriamo soprattutto per famiglie e piccole comunità: case nuove, appartamenti, edifici rurali da recuperare.</p>
+      <p>Ogni progetto lo segue dall'inizio alla fine uno dei due soci, con un architetto dello studio. Il primo sopralluogo e una stima dei costi sono gratuiti.</p>
+      <div class="soci"><div><h3>Giorgia Arnò</h3><span>Architetta, socia fondatrice</span></div><div><h3>Pietro Vesco</h3><span>Architetto, socio fondatore</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="contatti" style="padding-top:0">
+  <div class="w cont">
+    <div><b>Studio</b><p>Via Vigevano 18, 20144 Milano<br>Metro Porta Genova</p></div>
+    <div><b>Scriveteci</b><p>studio@arnovesco.it<br>02 000 7431</p></div>
+    <div><b>Ordine</b><p>Iscritti all'Ordine degli Architetti, Pianificatori, Paesaggisti e Conservatori della Provincia di Milano.</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Arnò Vesco Architetti Associati, via Vigevano 18, 20144 Milano. P.IVA 00000000000</span><span>Sito di esempio: studio e progetti inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Architetti, variante B</a>
+<script>
+{
+  const L='#eeede8',C='#c8643b',G1='#2a2a28',G2='#343432',G3='#3f3f3c';
+  // assonometria
+  const s=12,cx=400,cy=330,iso=(x,y,z)=>[cx+(x-y)*s*.866,cy+(x+y)*s*.5-z*s];
+  const P=(...pts)=>pts.map(p=>iso(...p).map(v=>v.toFixed(1)).join(' ')).join(' L');
+  let o='';
+  for(let k=-2;k<9;k++)o+=`<path d="M${P([-20,k*4,-k*1.2],[30,k*4,-k*1.2])}" stroke="#4a4a47" stroke-width="1" fill="none"/>`;
+  o+=`<path d="M${P([0,0,0],[24,0,0],[24,10,0],[0,10,0])}Z" fill="${G1}" stroke="${L}" stroke-width="1"/>`;
+  o+=`<path d="M${P([0,10,0],[24,10,0],[24,10,-4],[0,10,-4])}Z" fill="#5a5048" stroke="${L}" stroke-width="1"/>`;
+  o+=`<path d="M${P([24,0,0],[24,10,0],[24,10,-4],[24,0,-4])}Z" fill="#4a423b" stroke="${L}" stroke-width="1"/>`;o+=`<path d="M${P([24,0,0],[24,10,0],[24,10,7],[24,0,7])}Z" fill="${G2}" stroke="${L}" stroke-width="1.2"/>`;o+=`<path d="M${P([24,3,1.5],[24,7,1.5],[24,7,5],[24,3,5])}Z" fill="#11110f" stroke="${L}" stroke-width="1"/>`;
+  o+=`<path d="M${P([0,10,0],[24,10,0],[24,10,7],[0,10,7])}Z" fill="${G3}" stroke="${L}" stroke-width="1.2"/>`;
+  o+=`<path d="M${P([1,10,2.4],[23,10,2.4],[23,10,5.6],[1,10,5.6])}Z" fill="#11110f" stroke="${C}" stroke-width="1.6"/>`;
+  for(let x=3;x<23;x+=2.75)o+=`<path d="M${P([x,10,2.4],[x,10,5.6])}" stroke="#55534e" stroke-width="1"/>`;
+  o+=`<path d="M${P([24,0,7],[24,5,10],[24,10,7])}Z" fill="${G2}" stroke="${L}" stroke-width="1.2"/>`;
+  o+=`<path d="M${P([0,5,10],[24,5,10],[24,10,7],[0,10,7])}Z" fill="#4b4a46" stroke="${L}" stroke-width="1.2"/>`;
+  for(let x=2;x<24;x+=2)o+=`<path d="M${P([x,5,10],[x,10,7])}" stroke="#5e5c57" stroke-width="1"/>`;
+  o+=`<path d="M${P([0,10,7],[0,5,10],[0,0,7],[0,0,0])}" fill="none" stroke="${L}" stroke-width="1" stroke-dasharray="4 4" opacity=".6"/>`;
+  o+=`<path d="M${P([-6,16,-6],[34,16,-6])}" stroke="${C}" stroke-width="1.4" stroke-dasharray="10 6"/>`;
+  const lt=iso(30,16,-6);o+=`<text x="${lt[0]-6}" y="${lt[1]+22}" fill="${C}" font-family="Red Hat Text,sans-serif" font-size="15" text-anchor="end">riva del lago, 290 m</text>`;
+  document.getElementById('d1').innerHTML=o;
+  // prospetto cascina
+  let q='',b=520;q+=`<path d="M40 ${b}H760" stroke="${L}" stroke-width="2"/>`;
+  q+=`<path d="M90 ${b}V250H710V${b}" fill="${G2}" stroke="${L}" stroke-width="1.6"/>`;
+  q+=`<path d="M70 252L400 150L730 252Z" fill="${G1}" stroke="${L}" stroke-width="1.6"/>`;
+  for(let y=170;y<250;y+=9){const t=(y-150)/102,w=330*t;q+=`<path d="M${400-w} ${y}H${400+w}" stroke="#4a4a47" stroke-width="1"/>`}
+  for(let i=0;i<5;i++){const x=120+i*120;q+=`<path d="M${x} ${b}V400A50 50 0 0 1 ${x+100} 400V${b}" fill="#141413" stroke="${C}" stroke-width="2"/>`;q+=`<rect x="${x+30}" y="290" width="40" height="56" fill="#141413" stroke="${L}" stroke-width="1.2"/><path d="M${x+50} 290v56" stroke="#55534e"/>`}
+  for(let y=262;y<b;y+=14)q+=`<path d="M92 ${y}H708" stroke="#3d3d3a" stroke-width="1"/>`;
+  q+=`<text x="90" y="${b+30}" fill="#a19f98" font-family="Red Hat Text,sans-serif" font-size="15">0</text><path d="M90 ${b+40}h200" stroke="${L}" stroke-width="3"/><text x="290" y="${b+30}" fill="#a19f98" font-family="Red Hat Text,sans-serif" font-size="15" text-anchor="end">10 m</text>`;
+  document.getElementById('d2').innerHTML=q;
+  // sezione
+  let r='';const x0=170,x1=470,fl=[540,450,370,290,210,140];
+  r+=`<path d="M60 560H760" stroke="${L}" stroke-width="2"/><path d="M60 560H760V600H60Z" fill="url(#terra)"/>`;
+  r=`<defs><pattern id="terra" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#4a4a47"/></pattern></defs>`+r;
+  r+=`<path d="M${x0} 560V130L${x0+150} 70L${x1} 130V560" fill="${G2}" stroke="${L}" stroke-width="1.6"/>`;
+  r+=`<path d="M${x0} 130L${x0+150} 70L${x1} 130" fill="none" stroke="${L}" stroke-width="3"/>`;
+  fl.forEach(y=>r+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="8" fill="${L}"/>`);
+  r+=`<rect x="${x0}" y="298" width="${x1-x0}" height="64" fill="${C}" opacity=".85"/>`;
+  r+=`<path d="M${x0+110} 298V362M${x0+220} 298V340" stroke="#1e1e1d" stroke-width="3"/>`;
+  r+=`<path d="M${x1} 560V140h12V560" fill="${G1}" stroke="${L}" stroke-width="1"/>`;
+  for(let y=160;y<540;y+=80)r+=`<rect x="${x1-4}" y="${y}" width="20" height="40" fill="#141413" stroke="${L}" stroke-width="1"/>`;
+  r+=`<path d="M${x1+12} 560H700" stroke="${L}" stroke-width="1"/><circle cx="600" cy="500" r="40" fill="#2f3a2c" stroke="#6b7a64"/><path d="M600 540v20" stroke="#6b7a64" stroke-width="4"/>`;
+  r+=`<text x="${x1+40}" y="530" fill="#a19f98" font-family="Red Hat Text,sans-serif" font-size="15">corte</text><text x="${x0-14}" y="336" fill="${C}" font-family="Red Hat Text,sans-serif" font-size="15" text-anchor="end">terzo piano</text><text x="${x0-14}" y="354" fill="#a19f98" font-family="Red Hat Text,sans-serif" font-size="14" text-anchor="end">h 3,60 m</text><text x="${x0-14}" y="548" fill="#a19f98" font-family="Red Hat Text,sans-serif" font-size="15" text-anchor="end">corso Magenta</text>`;
+  document.getElementById('d3').innerHTML=r;
+
+  const sc=document.getElementById('scorri'),tav=[...sc.querySelectorAll('.tav')],cnt=document.getElementById('cnt'),pr=document.getElementById('prev'),nx=document.getElementById('next'),ind=[...document.querySelectorAll('#indice button')];
+  let cur=0;const vai=i=>{i=Math.max(0,Math.min(tav.length-1,i));tav[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+  const agg=()=>{cur=Math.round(sc.scrollLeft/sc.clientWidth);cnt.textContent=`${cur+1} / ${tav.length}`;pr.disabled=cur===0;nx.disabled=cur===tav.length-1;ind.forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+  sc.addEventListener('scroll',()=>{clearTimeout(sc._t);sc._t=setTimeout(agg,60)});
+  pr.addEventListener('click',()=>vai(cur-1));nx.addEventListener('click',()=>vai(cur+1));
+  ind.forEach(b=>b.addEventListener('click',()=>vai(+b.dataset.i)));
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){vai(cur+1)}if(e.key==='ArrowLeft'){vai(cur-1)}});
+  agg();
+}
+</script>
+</body>
+</html>
