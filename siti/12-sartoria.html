@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sartoria Cennamo, Napoli</title>
+<meta name="description" content="Sartoria Cennamo a Chiaia, Napoli: giacche e abiti su misura cuciti a mano. Prove, tempi, tessuti, prezzi e date dei trunk show.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: formale, artigiana, sicura di sé
+   IDEA il tavolo di taglio: il tessuto steso con il cartamodello tracciato a gesso
+   PICTURE una flanella gessata con il davanti della giacca disegnato a gesso, le note del sarto e il metro da sarta
+   COLOUR flanella antracite #2c2d31, gesso #ece7dc, azzurro fodera #86aee0, metro giallo #e8c547
+   TYPE Cormorant Garamond per i titoli, Mulish per il testo
+   LAYOUT laptop: titolo a sinistra sulla flanella, tessuto disegnato a destra; telefono: titolo, tessuto, pulsante */
+:root{color-scheme:dark;--bg:#2c2d31;--bg2:#232427;--ink:#ece7dc;--mute:#aaa59c;--azz:#86aee0;--rule:#45464b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(24px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:27px;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--azz)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;padding:13px 22px}
+.btn:hover{background:var(--azz)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,100px)}
+h1{font-size:clamp(50px,6vw,90px)}
+.hero p{font-size:19px;color:#cdc8be;max-width:38ch;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.panno{display:block;width:100%;height:auto;box-shadow:0 1px 0 #45464b}
+section{padding-block:clamp(64px,8vw,120px)}
+h2{font-size:clamp(42px,4.8vw,70px);margin-bottom:16px}
+.lead{font-size:19px;color:#cdc8be;max-width:58ch;margin:0 0 44px}
+.alt{background:var(--bg2)}
+.tempo{position:relative;margin-top:16px}
+.asse{height:2px;background:var(--rule);position:relative;margin:0 0 0}
+.tappe{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));position:relative}
+.tappa{position:relative;padding-top:26px}
+.tappa::before{content:"";position:absolute;top:-7px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:2px solid var(--azz)}
+.tappa h3{font-size:26px}
+.tappa .sett{color:var(--azz);font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.tappa p{margin:4px 0 0;color:var(--mute);font-size:15px;padding-right:16px}
+.ore{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:48px;border-top:1px solid var(--rule);padding-top:24px}
+.ore b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-height:1}
+.ore span{color:var(--mute);font-size:15px}
+.stoffe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.stoffa .c{aspect-ratio:3/2;border-radius:2px}
+.stoffa h3{font-size:26px;margin:12px 0 2px}
+.stoffa p{margin:0;color:var(--mute);font-size:15px}
+.gessato{background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(236,231,220,.55) 17px 18px),repeating-linear-gradient(45deg,#34353a 0 2px,#2e2f33 2px 4px)}
+.galles{background:repeating-linear-gradient(90deg,rgba(134,174,224,.5) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,rgba(134,174,224,.5) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 6px,rgba(255,255,255,.22) 6px 8px,transparent 8px 22px),repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 2px,transparent 2px 6px,rgba(255,255,255,.22) 6px 8px,transparent 8px 22px),#6d6c68}
+.spina{background:#766a5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='16'%3E%3Cpath d='M11 -1 -1 9M1 -1 -1 1M11 7 9 9M-1 7 11 17M-1 15 1 17' stroke='%23948672' stroke-width='2.6'/%3E%3C/svg%3E") 0 0/10px 16px}
+.fresco{background:repeating-linear-gradient(45deg,#24324f 0 1px,#1d2a44 1px 3px)}
+.lino{background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px),#d9cfbd}
+.tweed{background:radial-gradient(circle at 20% 30%,#a23b2a 0 1.5px,transparent 2px) 0 0/13px 11px,radial-gradient(circle at 60% 70%,#d7c26a 0 1.2px,transparent 1.8px) 0 0/17px 15px,repeating-linear-gradient(45deg,#5b5a4c 0 2px,#4c4b40 2px 4px)}
+.prezzi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.listino{list-style:none;margin:0;padding:0}
+.listino li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.listino h3{font-size:30px}
+.listino small{display:block;color:var(--mute);font-size:15px;font-family:Mulish,sans-serif}
+.listino b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;white-space:nowrap}
+.trunk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.citta{border-top:1px solid var(--ink);padding-top:16px}
+.citta h3{font-size:36px}
+.citta .d{color:var(--azz);font-weight:700;font-size:15px;display:block;margin:4px 0 8px}
+.citta p{margin:0;color:var(--mute);font-size:15px}
+.app{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:end;border-top:1px solid var(--rule);padding-top:48px}
+.app .rec{font-family:"Cormorant Garamond",serif;font-size:32px;margin:0 0 2px}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#ece7dc;color:#2c2d31;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.92}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.prezzi,.app{grid-template-columns:minmax(0,1fr)}.trunk{grid-template-columns:repeat(2,minmax(0,1fr))}.stoffe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tappe{grid-template-columns:minmax(0,1fr)!important}.tappa{grid-column:auto!important;padding:0 0 22px 30px}.tappa::before{top:6px}.asse{display:none}.tappe{border-left:2px solid var(--rule);margin-left:6px}.tappa::before{left:-8px}}
+@media (max-width:600px){.trunk{grid-template-columns:minmax(0,1fr)}.stoffe{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.stoffa h3{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Sartoria Cennamo</a><nav><a href="#prove">Le prove</a><a href="#tessuti">Tessuti</a><a href="#prezzi">Prezzi</a><a href="#trunk">Trunk show</a><a class="btn" href="#appuntamento">Appuntamento</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Giacche cucite a mano a Chiaia, una alla volta</h1>
+      <p>Tre generazioni di sarti napoletani in via dei Mille. Spalla a camicia, tasca a pignata, taschino a barchetta. Il resto lo decidiamo insieme, alla prima prova.</p>
+      <div class="cta"><a class="btn" href="#appuntamento">Prendi un appuntamento</a><a class="btn o" href="#prove">Come lavoriamo</a></div>
+    </div>
+    <svg class="panno" id="panno" viewBox="0 0 640 560" role="img" aria-label="Flanella gessata stesa sul tavolo di taglio, con il davanti di una giacca tracciato a gesso e il metro da sarta"></svg>
+  </div>
+</div>
+
+<section class="alt" id="prove">
+  <div class="w">
+    <h2>Nove settimane, tre prove</h2>
+    <p class="lead">Una giacca richiede circa cinquanta ore di lavoro a mano. Le prove servono a farla vostra: alla prima è ancora imbastita, con il filo bianco, e si può cambiare quasi tutto.</p>
+    <div class="tempo">
+      <div class="asse"></div>
+      <div class="tappe">
+        <div class="tappa" style="grid-column:1/span 3"><span class="sett">Settimana 1</span><h3>Misure e tessuto</h3><p>Ventotto misure, la postura, come portate le spalle. Scegliamo insieme tessuto, fodera e bottoni.</p></div>
+        <div class="tappa" style="grid-column:4/span 3"><span class="sett">Settimana 4</span><h3>Prima prova</h3><p>La giacca imbastita, senza maniche cucite. Si correggono le spalle e la linea.</p></div>
+        <div class="tappa" style="grid-column:7/span 2"><span class="sett">Settimana 7</span><h3>Seconda prova</h3><p>Quasi finita: lunghezze, collo, maniche.</p></div>
+        <div class="tappa" style="grid-column:9/span 2"><span class="sett">Settimana 9</span><h3>Consegna</h3><p>Ultima prova e ritocchi il giorno stesso.</p></div>
+      </div>
+    </div>
+    <div class="ore"><p><b>50 ore</b><span>di lavoro a mano per una giacca</span></p><p><b>70 ore</b><span>per un abito con il pantalone</span></p><p><b>1 sarto</b><span>segue il capo dall'inizio alla fine</span></p></div>
+  </div>
+</section>
+
+<section id="tessuti">
+  <div class="w">
+    <h2>I tessuti</h2>
+    <p class="lead">In bottega ci sono più di duemila campioni dei migliori lanifici italiani e inglesi. Questi sono i sei che ci chiedono più spesso.</p>
+    <div class="stoffe">
+      <div class="stoffa"><div class="c gessato"></div><h3>Flanella gessata</h3><p>Lana cardata 320 g. Inverno, ufficio, il doppiopetto.</p></div>
+      <div class="stoffa"><div class="c galles"></div><h3>Principe di Galles</h3><p>Lana pettinata 280 g, con il quadro azzurro. Tutto l'anno.</p></div>
+      <div class="stoffa"><div class="c spina"></div><h3>Spina di pesce</h3><p>Lana e cashmere 360 g. La giacca spezzata d'autunno.</p></div>
+      <div class="stoffa"><div class="c fresco"></div><h3>Fresco lana blu</h3><p>Ritorto 240 g, non si stropiccia. L'abito d'estate e da viaggio.</p></div>
+      <div class="stoffa"><div class="c lino"></div><h3>Lino écru</h3><p>Lino irlandese 300 g. Napoli a luglio, con la spalla morbida.</p></div>
+      <div class="stoffa"><div class="c tweed"></div><h3>Tweed Donegal</h3><p>Lana 440 g con i bottoncini colorati. Campagna e cappotti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="prezzi">
+  <div class="w prezzi">
+    <div>
+      <h2>Prezzi</h2>
+      <p class="lead">Il prezzo dipende soprattutto dal tessuto. Comprende tutte le prove, la fodera in cupro e le asole fatte a mano.</p>
+    </div>
+    <ul class="listino">
+      <li><div><h3>Giacca</h3><small>Sfoderata o mezza fodera, a scelta</small></div><b>da 2.400 €</b></li>
+      <li><div><h3>Abito due pezzi</h3><small>Giacca e pantalone</small></div><b>da 3.200 €</b></li>
+      <li><div><h3>Pantalone</h3><small>Con le pinces, il risvolto, la vita alta</small></div><b>da 650 €</b></li>
+      <li><div><h3>Cappotto</h3><small>Anche in cammello o cashmere</small></div><b>da 3.800 €</b></li>
+    </ul>
+  </div>
+</section>
+
+<section id="trunk">
+  <div class="w">
+    <h2>Trunk show 2027</h2>
+    <p class="lead">Due volte l'anno partiamo con le stoffe e il metro. In ogni città facciamo misure e prove; la prima volta, però, vi chiediamo di venire a Napoli.</p>
+    <div class="trunk">
+      <div class="citta"><h3>Milano</h3><span class="d">18–20 febbraio</span><p>In un appartamento a Brera. Su appuntamento.</p></div>
+      <div class="citta"><h3>Londra</h3><span class="d">11–13 marzo</span><p>Mayfair, con un camiciaio amico.</p></div>
+      <div class="citta"><h3>Tokyo</h3><span class="d">22–25 aprile</span><p>Aoyama. Prove anche in inglese.</p></div>
+      <div class="citta"><h3>Roma</h3><span class="d">14–15 maggio</span><p>Vicino a piazza di Spagna.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="appuntamento" style="padding-top:0">
+  <div class="w app">
+    <div><h2>Solo su appuntamento</h2><p class="lead" style="margin:0">Via dei Mille 41, primo piano, Napoli. Dal lunedì al venerdì, dalle 9:30 alle 18:30; il sabato mattina per chi viene da fuori.</p></div>
+    <div><p class="rec">+39 081 000 1948</p><p class="rec">bottega@sartoriacennamo.it</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Sartoria Cennamo, via dei Mille 41, 80121 Napoli</span><span>P.IVA 00000000000</span><span>Sito di esempio: sartoria inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Sartoria</a>
+<script>
+{
+  let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const g='#ece7dc';let o=`<defs><pattern id="tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#323338"/><rect width="3" height="6" fill="#2b2c30"/></pattern></defs><rect width="640" height="560" fill="url(#tw)"/>`;
+  for(let x=10;x<640;x+=22)o+=`<path d="M${x} 0V560" stroke="${g}" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="1 2.4"/>`;
+  const w=(d)=>`<path d="${d}" fill="none" stroke="${g}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>`;
+  // davanti della giacca: spalla, giro manica, fianco, fondo, petto e rever
+  o+=w('M150 70 L300 40 Q330 60 336 96 Q340 150 360 190 Q330 300 352 470 L180 486 Q160 420 150 360 Q120 300 140 220 Q148 150 150 70Z');
+  o+=w('M300 40 Q240 120 232 230 L200 330');
+  o+=`<path d="M232 230 Q214 260 210 300" fill="none" stroke="${g}" stroke-width="2" stroke-dasharray="6 6" opacity=".8"/>`;
+  o+=w('M262 300 L268 420');
+  o+=w('M196 384 Q240 372 300 386 Q306 420 296 440 Q246 446 202 432 Q192 410 196 384Z');
+  o+=w('M286 170 L332 162 L334 174 L288 182Z');
+  [[214,342],[218,402]].forEach(([x,y])=>o+=`<path d="M${x-7} ${y-7}l14 14M${x+7} ${y-7}l-14 14" stroke="${g}" stroke-width="2.4" stroke-linecap="round"/>`);
+  const t=(x,y,s,a=0)=>`<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" font-family="Cormorant Garamond,serif" font-style="italic" font-size="21" fill="${g}" opacity=".9">${s}</text>`;
+  o+=t(368,92,'spalla a camicia',-8)+t(372,214,'giro manica')+t(318,470,'tasca a pignata',-4)+t(352,160,'barchetta',-6)+t(60,250,'rever',-80)+t(46,520,'sig. R., 1ª prova',0);
+  o+=`<g transform="translate(450 330) rotate(-62)"><rect x="0" y="0" width="420" height="34" fill="#e8c547"/>`;
+  for(let i=0;i<=42;i++){const x=i*10,l=i%5?8:14;o+=`<path d="M${x} 0v${l}" stroke="#2c2d31" stroke-width="1.3"/>`;if(i%5===0&&i>0)o+=`<text x="${x}" y="28" text-anchor="middle" font-family="Mulish,sans-serif" font-size="11" font-weight="700" fill="#2c2d31">${i+100}</text>`}
+  o+=`</g><path d="M520 470l54-30 26 46z" fill="#86aee0" opacity=".95"/><path d="M528 472l46-26" stroke="#fff" stroke-opacity=".5"/>`;
+  document.getElementById('panno').innerHTML=o;
+}
+</script>
+</body>
+</html>
