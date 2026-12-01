@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Adige Fisioterapia, Verona</title>
+<meta name="description" content="Studio Adige Fisioterapia a Verona: mal di schiena, ginocchio dopo il crociato, spalla, caviglia. Come funziona il percorso, tariffe, prenotazione.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano, salute: chiaro, incoraggiante, pratico
+   IDEA il kinesio tape: le strisce colorate sulle articolazioni, e il punto da cui parte ogni visita, "dove fa male?"
+   PICTURE una figura umana a linee semplici con le strisce di tape su schiena, spalla, ginocchio e caviglia; ogni striscia porta al problema che trattiamo
+   COLOUR bianco, inchiostro #13202b, ciano tape #0f9fd4, rosa tape #ee4f7b, nero tape #1d1d1d, beige tape #e6caa9
+   TYPE Lexend, disegnato per la leggibilità, in tre pesi
+   LAYOUT laptop: titolo e pulsanti a sinistra, figura a destra; telefono: titolo, figura, pulsanti */
+:root{color-scheme:light;--bg:#fff;--ink:#13202b;--mute:#566572;--cyan:#0f9fd4;--pink:#ee4f7b;--blk:#1d1d1d;--beige:#e6caa9;--rule:#e3e8ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(20px + env(safe-area-inset-top,0px)) 0}
+.logo{font-weight:700;font-size:19px;text-decoration:none}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:24px;align-items:center;font-weight:500;font-size:15.5px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--cyan)}
+.btn{display:inline-block;background:var(--cyan);color:#fff;text-decoration:none;font-weight:500;padding:13px 20px;border-radius:999px}
+.btn:hover{background:var(--ink)}
+.btn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.l:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,3vw,44px) clamp(40px,5vw,72px)}
+h1{font-size:clamp(38px,4.6vw,62px)}
+.hero p{font-size:18.5px;color:var(--mute);margin:18px 0 26px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fatti{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15.5px;color:var(--mute)}
+.fatti b{color:var(--ink);font-weight:500}
+.figura{display:block;width:100%;height:auto;max-height:640px}
+.figura a text{font:500 15px Lexend,sans-serif;fill:var(--ink)}
+.figura a:hover text{fill:var(--cyan)}
+section{padding-block:clamp(56px,7vw,96px)}
+h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
+.lead{font-size:18.5px;color:var(--mute);max-width:60ch;margin:0 0 36px}
+.prob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.p{border:1px solid var(--rule);border-radius:16px;padding:0 20px 22px;overflow:hidden;scroll-margin-top:20px}
+.p .tape{height:12px;margin:0 -20px 18px;border-radius:0 0 6px 6px}
+.p h3{font-size:21px;margin-bottom:6px}
+.p p{margin:0 0 12px;color:var(--mute);font-size:15.5px}
+.p .dur{font-size:14.5px;font-weight:500;color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;display:block}
+.perc{background:var(--ink);color:#e9eef2}
+.perc h2{color:#fff}
+.perc .lead{color:#aebac4}
+.passi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:n}
+.passo{border-top:3px solid var(--cyan);padding-top:14px}
+.passo:nth-child(2){border-color:var(--pink)}.passo:nth-child(3){border-color:var(--beige)}.passo:nth-child(4){border-color:#fff}
+.passo h3{font-size:20px;color:#fff}
+.passo .q{display:block;font-size:14.5px;color:#aebac4;margin:4px 0 8px}
+.passo p{margin:0;color:#c9d3db;font-size:15.5px}
+.onesti{margin-top:40px;padding:22px 24px;border-radius:14px;background:#1d2d3a;max-width:820px}
+.onesti b{color:#fff}
+.tg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.tar{list-style:none;margin:0;padding:0}
+.tar li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.tar b{font-weight:700;white-space:nowrap}
+.tar small{display:block;width:100%;color:var(--mute);font-size:14.5px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.team h3{font-size:19px}
+.team .r{display:block;color:var(--cyan);font-weight:500;font-size:14.5px;margin:2px 0 6px}
+.team p{margin:0;color:var(--mute);font-size:15px}
+.cont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:2px solid var(--ink);padding-top:32px}
+.cont h3{font-size:21px;margin-bottom:8px}
+.cont p{margin:0 0 4px;color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.tg{grid-template-columns:minmax(0,1fr)}.prob,.passi,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.cont{grid-template-columns:minmax(0,1fr)}.figura{max-height:520px}}
+@media (max-width:600px){.prob,.passi,.team{grid-template-columns:minmax(0,1fr)}.hero{display:flex;flex-direction:column}.hero>svg{order:2}.hero>div:first-child{order:1}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Studio <span>Adige</span> Fisioterapia</a><nav><a href="#problemi">Cosa trattiamo</a><a href="#percorso">Come funziona</a><a href="#tariffe">Tariffe</a><a class="btn" href="#prenota">Prenota</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Fisioterapia a Verona. Partiamo da dove fa male.</h1>
+      <p>Quattro fisioterapisti e una palestra di riabilitazione a Veronetta. Sedute di cinquanta minuti, sempre con lo stesso terapista, e tanti esercizi da portarvi a casa.</p>
+      <div class="cta"><a class="btn" href="#prenota">Prenota la prima valutazione</a><a class="btn l" href="#problemi">Cosa trattiamo</a></div>
+      <p class="fatti"><span><b>Non serve</b> la prescrizione del medico</span><span><b>Entro 3 giorni</b> il primo appuntamento</span></p>
+    </div>
+    <svg class="figura" viewBox="0 0 440 620" role="img" aria-label="Figura umana con strisce di kinesio tape su spalla, schiena, ginocchio e caviglia, ognuna collegata a un problema trattato">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M154 132Q128 152 122 204L110 330M246 132Q272 152 278 204L290 330" stroke="#13202b" stroke-width="30"/>
+        <path d="M154 132Q128 152 122 204L110 330M246 132Q272 152 278 204L290 330" stroke="#fff" stroke-width="24"/>
+        <path d="M174 270L168 440L164 572M226 270L232 440L236 572" stroke="#13202b" stroke-width="42"/>
+        <path d="M174 270L168 440L164 572M226 270L232 440L236 572" stroke="#fff" stroke-width="36"/>
+        <path d="M150 586h30M222 586h30" stroke="#13202b" stroke-width="10"/>
+        <path d="M150 122q50-14 100 0l8 158q-58 16-116 0z" fill="#fff" stroke="#13202b" stroke-width="3"/>
+        <path d="M200 286v-20" stroke="#13202b" stroke-width="3"/>
+        <path d="M190 96v20h20V96" fill="#fff" stroke="#13202b" stroke-width="3"/>
+        <circle cx="200" cy="62" r="34" fill="#fff" stroke="#13202b" stroke-width="3"/>
+      </g>
+      <g opacity=".95">
+        <rect x="232" y="118" width="64" height="14" rx="7" fill="#ee4f7b" transform="rotate(28 264 125)"/>
+        <rect x="238" y="140" width="56" height="14" rx="7" fill="#ee4f7b" transform="rotate(64 266 147)"/>
+        <rect x="176" y="208" width="14" height="74" rx="7" fill="#0f9fd4"/>
+        <rect x="210" y="208" width="14" height="74" rx="7" fill="#0f9fd4"/>
+        <rect x="146" y="424" width="44" height="13" rx="6.5" fill="#1d1d1d" transform="rotate(-18 168 430)"/>
+        <rect x="146" y="446" width="44" height="13" rx="6.5" fill="#1d1d1d" transform="rotate(18 168 452)"/>
+        <rect x="220" y="540" width="34" height="12" rx="6" fill="#e6caa9" transform="rotate(-35 237 546)"/>
+        <rect x="218" y="556" width="38" height="12" rx="6" fill="#e6caa9"/>
+      </g>
+      <g stroke="#13202b" stroke-width="1.2" fill="none"><path d="M300 128h44M226 246h118M146 441H96M258 562h86"/></g>
+      <a href="#spalla"><text x="350" y="133">Spalla</text></a>
+      <a href="#schiena"><text x="350" y="251">Schiena</text></a>
+      <a href="#ginocchio"><text x="90" y="446" text-anchor="end">Ginocchio</text></a>
+      <a href="#caviglia"><text x="350" y="567">Caviglia</text></a>
+    </svg>
+  </div>
+</div>
+
+<section id="problemi" style="padding-top:0">
+  <div class="w">
+    <h2>Cosa trattiamo più spesso</h2>
+    <p class="lead">Ogni percorso parte da una valutazione e cambia in base a come rispondete. I tempi sono medie, non promesse.</p>
+    <div class="prob">
+      <div class="p" id="schiena"><div class="tape" style="background:#0f9fd4"></div><h3>Mal di schiena</h3><p>Lombalgia e cervicalgia, anche croniche. Esercizio terapeutico, terapia manuale, e capire cosa evitare e cosa no.</p><span class="dur">In media 6–8 sedute</span></div>
+      <div class="p" id="ginocchio"><div class="tape" style="background:#1d1d1d"></div><h3>Ginocchio dopo il crociato</h3><p>Dal giorno dopo l'intervento al ritorno in campo, con test di forza e salto prima di dare il via libera.</p><span class="dur">Ritorno allo sport tra 6 e 9 mesi</span></div>
+      <div class="p" id="spalla"><div class="tape" style="background:#ee4f7b"></div><h3>Spalla dolorosa</h3><p>Tendinopatie della cuffia dei rotatori, spalla congelata, recupero dopo una lussazione.</p><span class="dur">In media 8–10 sedute</span></div>
+      <div class="p" id="caviglia"><div class="tape" style="background:#e6caa9"></div><h3>Distorsione di caviglia</h3><p>Ridurre il gonfiore, poi equilibrio e forza, per non distorcerla di nuovo alla prima buca.</p><span class="dur">In media 4–6 sedute</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="perc" id="percorso">
+  <div class="w">
+    <h2>Come funziona</h2>
+    <p class="lead">Niente cicli da dieci sedute decisi in partenza. Si fissa un obiettivo, si misura, si decide insieme se continuare.</p>
+    <div class="passi">
+      <div class="passo"><h3>Valutazione</h3><span class="q">60 minuti</span><p>Storia, esami se li avete, test di movimento e di forza. Vi spieghiamo cosa succede e perché.</p></div>
+      <div class="passo"><h3>Piano scritto</h3><span class="q">Lo stesso giorno</span><p>Obiettivi misurabili, numero di sedute previsto, costo totale stimato.</p></div>
+      <div class="passo"><h3>Sedute</h3><span class="q">50 minuti, una o due a settimana</span><p>Terapia manuale quando serve, soprattutto esercizio, con lo stesso fisioterapista.</p></div>
+      <div class="passo"><h3>Esercizi a casa</h3><span class="q">Dieci minuti al giorno</span><p>Una scheda con i video dei vostri esercizi, aggiornata a ogni seduta.</p></div>
+    </div>
+    <p class="onesti"><b>Poche macchine, per scelta.</b> Tecar, laser e simili hanno prove di efficacia deboli per la maggior parte dei problemi. Le usiamo solo quando servono davvero, e non le facciamo pagare a parte.</p>
+  </div>
+</section>
+
+<section id="tariffe">
+  <div class="w tg">
+    <div><h2>Tariffe</h2><p class="lead" style="margin:0">Le sedute si detraggono al 19% nella dichiarazione dei redditi: in fattura indichiamo la nostra iscrizione all'Albo. Lavoriamo anche con alcuni fondi sanitari integrativi.</p></div>
+    <ul class="tar">
+      <li>Prima valutazione<b>70 €</b><small>60 minuti, con il piano scritto</small></li>
+      <li>Seduta di fisioterapia<b>55 €</b><small>50 minuti</small></li>
+      <li>Cinque sedute<b>250 €</b><small>Da usare entro tre mesi</small></li>
+      <li>Riabilitazione post-operatoria<b>preventivo</b><small>Dopo la valutazione, per tutto il percorso</small></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w">
+    <h2>I fisioterapisti</h2>
+    <p class="lead">Tutti iscritti all'Albo dei Fisioterapisti. Ognuno ha una materia in cui si è formato di più.</p>
+    <div class="team">
+      <div><h3>Andrea Zanetti</h3><span class="r">Sport e ginocchio</span><p>Segue le squadre giovanili di calcio e pallavolo del quartiere.</p></div>
+      <div><h3>Giulia Benedetti</h3><span class="r">Schiena e cervicale</span><p>Terapia manuale ed esercizio per il dolore cronico.</p></div>
+      <div><h3>Matteo Ferrari</h3><span class="r">Spalla e gomito</span><p>Riabilitazione dopo gli interventi alla spalla.</p></div>
+      <div><h3>Laura Pozzani</h3><span class="r">Pavimento pelvico</span><p>Dopo il parto e dopo gli interventi alla prostata.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prenota" style="padding-top:0">
+  <div class="w cont">
+    <div><h3>Prenota</h3><p>045 000 3310<br>WhatsApp 340 000 7712</p><p>segreteria@studioadige.it</p></div>
+    <div><h3>Dove</h3><p>Via XX Settembre 61, Verona, a Veronetta. Piano terra, accessibile. Bus 11, 12 e 13.</p></div>
+    <div><h3>Orari</h3><p>Lunedì–venerdì 7:30–20:30<br>Sabato 8:00–13:00</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Studio Adige Fisioterapia, via XX Settembre 61, 37129 Verona. P.IVA 00000000000</span><span>Le informazioni non sostituiscono una valutazione clinica.</span><span>Sito di esempio: studio e persone inventati.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Fisioterapia</a>
+</body>
+</html>
