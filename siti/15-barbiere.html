@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barberia Ilario, Bologna</title>
+<meta name="description" content="Barberia Ilario al Pratello, Bologna: tre poltrone, listino con prezzi e durate, prenotazione dell'orario con il barbiere che preferite.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano: sicuro, asciutto, un po' sfrontato
+   IDEA il listino dipinto sul muro della bottega: il listino è il sito
+   PICTURE le tre poltrone viste di lato, una per barbiere, con il prossimo orario libero; poi il listino a caratteri grandi e la prenotazione
+   COLOUR osso #f1ece3, nero #161413, cuoio sangue di bue #6a2222, ottone #b8893b
+   TYPE Big Shoulders Display per insegna e prezzi, Work Sans per il testo
+   LAYOUT laptop: titolo sopra, le tre poltrone su tutta la larghezza, listino a due colonne, prenotazione; telefono: tutto in colonna */
+:root{color-scheme:light;--bg:#f1ece3;--ink:#161413;--mute:#625a52;--cuoio:#6a2222;--ott:#b8893b;--rule:#d9d0c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.bs{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.92;letter-spacing:.005em;margin:0;text-transform:uppercase}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;text-decoration:none;text-transform:uppercase}
+nav{display:flex;gap:26px;align-items:center;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:13px 20px;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:hover{background:var(--cuoio)}
+.testa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;align-items:end;padding-block:clamp(28px,4vw,56px) 28px}
+h1{font-size:clamp(60px,9vw,136px)}
+.testa p{font-size:19px;color:var(--mute);margin:0 0 6px}
+.poltrone{background:var(--ink);color:var(--bg)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px 24px}
+.pol svg{display:block;width:100%;height:auto;max-height:240px}
+.pol h3{font-size:40px;margin-top:10px}
+.pol p{margin:2px 0 0;color:#b9b0a5;font-size:15.5px}
+.pol .lib{display:inline-block;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--ott);padding:5px 10px}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(52px,6vw,88px);margin-bottom:24px}
+.listino{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.voce{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 16px;padding:16px 0;border-bottom:2px solid var(--ink)}
+.voce b{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1}
+.voce small{grid-column:1;color:var(--mute);font-size:15px}
+.voce span{grid-row:1/3;grid-column:2;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:54px;line-height:.9;white-space:nowrap}
+.prenota{background:#fff}
+.pr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pr .lead{font-size:18px;color:var(--mute);margin:0 0 20px}
+.box{border:2px solid var(--ink);padding:22px}
+.step{margin-bottom:18px}
+.step>span{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px "Work Sans",sans-serif;padding:10px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip:disabled{border-color:var(--rule);color:#b3aa9e;text-decoration:line-through;cursor:not-allowed;background:#faf8f4}
+.chip:not(:disabled):hover{border-color:var(--cuoio)}
+.riep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding-top:16px;margin-top:6px}
+.riep p{margin:0;font-weight:500}
+.ok{background:var(--bg);padding:12px 14px;margin:14px 0 0;font-size:15.5px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.info h3{font-size:36px;margin-bottom:8px}
+.info p{margin:0 0 4px;color:var(--mute)}
+footer{border-top:2px solid var(--ink);color:var(--mute);font-size:14.5px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.testa,.pr{grid-template-columns:minmax(0,1fr)}.listino{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.pg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pol h3{font-size:26px}.pol p{display:none}.pol .lib{font-size:12.5px;padding:4px 6px}.voce span{font-size:42px}.voce b{font-size:25px}.box{padding:16px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Barberia Ilario</a><nav><a href="#listino">Listino</a><a href="#orari">Orari</a><a class="btn" href="#prenota">Prenota</a></nav></header>
+  <div class="testa">
+    <h1>Tre poltrone al Pratello</h1>
+    <p>Barbieri a Bologna dal 2012. Si lavora su appuntamento; se passate senza, vi diciamo onestamente quanto c'è da aspettare.</p>
+  </div>
+</div>
+<div class="poltrone">
+  <div class="w">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <g id="pol">
+        <ellipse cx="120" cy="226" rx="70" ry="9" fill="#2a2522"/>
+        <rect x="70" y="212" width="100" height="12" rx="6" fill="#8d8a86"/>
+        <rect x="112" y="150" width="16" height="64" fill="#c9c6c1"/><rect x="112" y="150" width="5" height="64" fill="#fff" opacity=".5"/>
+        <path d="M60 128h120q10 0 10 10v14H50v-14q0-10 10-10z" fill="#6a2222"/>
+        <path d="M58 140h124" stroke="#8e3a33" stroke-width="3"/>
+        <path d="M150 128 168 30q2-10 12-10h6q10 0 9 10l-16 104z" fill="#6a2222"/>
+        <rect x="176" y="2" width="30" height="20" rx="8" fill="#6a2222" transform="rotate(10 191 12)"/>
+        <path d="M60 104h86" stroke="#c9c6c1" stroke-width="7" stroke-linecap="round"/><path d="M70 104v24M136 104v24" stroke="#c9c6c1" stroke-width="5"/>
+        <path d="M54 152 26 196h40" stroke="#c9c6c1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 196h52" stroke="#b8893b" stroke-width="7" stroke-linecap="round"/>
+      </g></defs></svg>
+    <div class="pg" id="pg"></div>
+  </div>
+</div>
+
+<section id="listino">
+  <div class="w">
+    <h2>Listino</h2>
+    <div class="listino">
+      <div class="voce"><b>Taglio</b><small>Lavaggio e styling, 40 minuti</small><span>28 €</span></div>
+      <div class="voce"><b>Taglio e barba</b><small>Con panno caldo, 1 ora</small><span>44 €</span></div>
+      <div class="voce"><b>Sfumatura</b><small>Fade a macchinetta e forbice, 45 minuti</small><span>30 €</span></div>
+      <div class="voce"><b>Barba</b><small>Rifinitura, panno caldo, olio, 25 minuti</small><span>20 €</span></div>
+      <div class="voce"><b>Rasatura a rasoio</b><small>A mano libera, schiuma a pennello, 40 minuti</small><span>30 €</span></div>
+      <div class="voce"><b>Bambini</b><small>Fino a 12 anni, 30 minuti</small><span>18 €</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prenota" id="prenota">
+  <div class="w pr">
+    <div>
+      <h2>Prenota</h2>
+      <p class="lead">Scegliete cosa, quando e con chi. Vi arriva un SMS di conferma e uno di promemoria la sera prima. Per disdire basta rispondere al messaggio.</p>
+      <p class="lead">Preferite il telefono? <b style="color:var(--ink)">051 000 2012</b></p>
+    </div>
+    <form class="box" id="f">
+      <div class="step"><span>Servizio</span><div class="chips" id="srv"></div></div>
+      <div class="step"><span>Giorno</span><div class="chips" id="gg"></div></div>
+      <div class="step"><span>Barbiere</span><div class="chips" id="bb"></div></div>
+      <div class="step"><span>Orario libero</span><div class="chips" id="hh"></div></div>
+      <div class="riep"><p id="riep">Scegliete un orario.</p><button class="btn" type="submit">Conferma</button></div>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="w info">
+    <div><h3>Orari</h3><p>Martedì–sabato 9:00–20:00<br>Giovedì fino alle 22:00<br>Domenica e lunedì chiuso</p></div>
+    <div><h3>Dove</h3><p>Via del Pratello 63, Bologna. Dieci minuti a piedi da piazza Maggiore; bus 13 e 19, fermata Pratello.</p></div>
+    <div><h3>Da sapere</h3><p>Si paga anche con la carta. Cani benvenuti. Il caffè ve lo offriamo noi.</p></div>
+  </div>
+</section>
+<footer><div class="w"><span>Barberia Ilario, via del Pratello 63, 40122 Bologna</span><span>P.IVA 00000000000</span><span>Sito di esempio: bottega e persone inventate.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Barbiere</a>
+<script>
+{
+  const barbieri=[['Ilario','Tagli classici e rasatura a rasoio'],['Samir','Sfumature e barbe scolpite'],['Giada','Tagli lunghi, ricci, bambini']];
+  const servizi=[['Taglio',40],['Taglio e barba',60],['Sfumatura',45],['Barba',25],['Rasatura',40],['Bambini',30]];
+  let seed=17;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Rome'}));
+  const giorni=[];for(let d=new Date(now);giorni.length<6;d.setDate(d.getDate()+1)){const g=d.getDay();if(g===0||g===1)continue;giorni.push(new Date(d))}
+  const nomi=['dom','lun','mar','mer','gio','ven','sab'];
+  const occupato={};giorni.forEach((d,i)=>barbieri.forEach((b,j)=>{const ch=d.getDay()===4?22:20;for(let h=9;h<ch;h+=.5){occupato[`${i}-${j}-${h}`]=rnd()<(i===0?.7:.45)}}));
+  const st={s:0,g:0,b:0,h:null};
+  const lbl=h=>`${Math.floor(h)}:${h%1?'30':'00'}`;
+  const primoLibero=j=>{for(let i=0;i<giorni.length;i++){const ch=giorni[i].getDay()===4?22:20;for(let h=9;h<ch;h+=.5){const passato=i===0&&giorni[0].toDateString()===now.toDateString()&&h<=now.getHours()+now.getMinutes()/60;if(!passato&&!occupato[`${i}-${j}-${h}`])return(i===0&&giorni[0].toDateString()===now.toDateString()?'oggi':nomi[giorni[i].getDay()])+' '+lbl(h)}}return'—'};
+  document.getElementById('pg').innerHTML=barbieri.map((b,j)=>`<div class="pol"><svg viewBox="0 0 220 236" aria-hidden="true"><use href="#pol"/></svg><h3>${b[0]}</h3><p>${b[1]}</p><span class="lib">Primo libero: ${primoLibero(j)}</span></div>`).join('');
+  const chips=(id,arr,key,fn)=>{document.getElementById(id).innerHTML=arr.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${st[key]===i}">${fn(a,i)}</button>`).join('')};
+  const render=()=>{
+    chips('srv',servizi,'s',a=>`${a[0]}`);
+    chips('gg',giorni,'g',(d,i)=>`${i===0&&d.toDateString()===now.toDateString()?'Oggi':nomi[d.getDay()][0].toUpperCase()+nomi[d.getDay()].slice(1)} ${d.getDate()}`);
+    chips('bb',barbieri,'b',a=>a[0]);
+    const d=giorni[st.g],ch=d.getDay()===4?22:20,oggi=d.toDateString()===now.toDateString(),dur=servizi[st.s][1]/60;let html='';
+    for(let h=9;h+dur<=ch;h+=.5){let lib=true;for(let k=h;k<h+dur;k+=.5)if(occupato[`${st.g}-${st.b}-${k}`])lib=false;if(oggi&&h<=now.getHours()+now.getMinutes()/60)lib=false;
+      html+=`<button type="button" class="chip" data-h="${h}" ${lib?'':'disabled'} aria-pressed="${st.h===h}">${lbl(h)}</button>`}
+    document.getElementById('hh').innerHTML=html;
+    document.getElementById('riep').textContent=st.h===null?'Scegliete un orario.':`${servizi[st.s][0]} con ${barbieri[st.b][0]}, ${nomi[d.getDay()]} ${d.getDate()} alle ${lbl(st.h)}`;
+  };
+  ['srv','gg','bb'].forEach((id,k)=>document.getElementById(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;st[['s','g','b'][k]]=+c.dataset.i;st.h=null;render()}));
+  document.getElementById('hh').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;st.h=+c.dataset.h;render()});
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.hidden=false;ok.textContent=st.h===null?'Prima scegliete un orario libero.':`Fatto: ${document.getElementById('riep').textContent}. Vi arriverà un SMS di conferma. (Esempio: nessuna prenotazione viene registrata.)`});
+  render();
+}
+</script>
+</body>
+</html>
