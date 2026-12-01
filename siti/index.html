@@ -1,0 +1,242 @@
+<title>Venti siti italiani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE lavoro: un provino da sfogliare e giudicare
+   IDEA il foglio di provini di un fotografo: tutte le proposte in miniatura, raggruppate per tipo di attività
+   PICTURE le anteprime vere dei venticinque siti, una o due per attività
+   COLOUR bianco o notte, inchiostro, un solo rosso #c8371e per le varianti
+   TYPE Instrument Sans in quattro pesi
+   LAYOUT laptop: titolo e nota in alto, griglia a tre colonne, le attività con due varianti occupano due colonne; telefono: una colonna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131312);--ink:light-dark(#141413,#efede8);--mute:light-dark(#62605b,#a6a39c);--rule:light-dark(#e4e2dd,#2c2b29);--red:light-dark(#c8371e,#ff7a5c);--pane:light-dark(#f5f4f0,#1c1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.w{max-width:1320px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.testa{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);align-items:end;padding-block:clamp(28px,4vw,56px) clamp(20px,3vw,36px);border-bottom:1px solid var(--ink)}
+h1{font-size:clamp(36px,4.6vw,62px);font-weight:700;line-height:1.02;letter-spacing:-.03em;margin:0}
+.testa p{margin:0 0 10px;color:var(--mute);font-size:16.5px}
+.testa p b{color:var(--ink);font-weight:600}
+.gruppo{padding-block:clamp(32px,4vw,56px) 0}
+.gruppo>h2{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.gruppo>p{color:var(--mute);margin:0 0 22px}
+.griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:36px 24px}
+.griglia.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card.due{grid-column:span 2}
+.thumbs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card.due .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.th{display:block;text-decoration:none}
+.th img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--rule);background:var(--pane);transition:transform .2s ease}
+.th:hover img{transform:translateY(-3px)}
+.th span{display:block;font-size:14.5px;font-weight:600;margin-top:8px}
+.th span i{font-style:normal;color:var(--red)}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:14px 0 0}
+.card .dove{color:var(--mute);font-size:15px;margin:0 0 8px}
+.card p{margin:0 0 6px;font-size:15.5px}
+.card .rif{color:var(--mute);font-size:14px}
+.card .perche{font-size:15px;border-left:3px solid var(--red);padding-left:10px;margin-top:8px}
+.ricerca{margin-top:clamp(48px,6vw,88px);background:var(--pane);padding-block:clamp(40px,5vw,72px)}
+.rg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.ricerca h2{font-size:clamp(26px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.ricerca ol{margin:0;padding-left:20px}
+.ricerca li{margin-bottom:10px}
+.fonti{columns:2;column-gap:28px;font-size:14.5px;color:var(--mute);margin:0;padding:0;list-style:none}
+.fonti li{break-inside:avoid;margin-bottom:6px}
+.fonti a{color:var(--ink)}
+.piede{color:var(--mute);font-size:14px;padding-block:24px calc(24px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1000px){.griglia,.griglia.q4{grid-template-columns:repeat(2,minmax(0,1fr))}.card.due{grid-column:span 2}.testa,.rg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.griglia,.griglia.q4{grid-template-columns:minmax(0,1fr)}.card.due{grid-column:auto}.card.due .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fonti{columns:1}}
+@media (prefers-reduced-motion:reduce){.th img{transition:none}}
+</style>
+
+<div class="w">
+  <div class="testa">
+    <h1>Venti attività italiane, venticinque proposte di sito</h1>
+    <div>
+      <p><b>Tutte inventate.</b> Nomi, indirizzi, prezzi e persone sono esempi: i telefoni contengono 000 e le partite IVA sono zeri.</p>
+      <p>Ogni sito ha un'idea presa dal suo mestiere, disegnata apposta al posto della fotografia, che in un progetto vero va commissionata. Cinque attività hanno una seconda variante con una strategia diversa.</p>
+    </div>
+  </div>
+
+  <div class="gruppo">
+    <h2>Ospitalità</h2>
+    <p>Dove si dorme e si passa la giornata.</p>
+    <div class="griglia q4">
+      <div class="card due">
+        <div class="thumbs"><a class="th" href="01-lido-a.html"><img src="anteprime/01-lido-a.webp" alt="Anteprima del sito Bagno Elvira, variante Riviera" width="960" height="600" loading="lazy"><span><i>A</i> Riviera</span></a><a class="th" href="01-lido-b.html"><img src="anteprime/01-lido-b.webp" alt="Anteprima del sito Elvira, variante Orizzonte" width="960" height="600" loading="lazy"><span><i>B</i> Orizzonte</span></a></div>
+        <h3>Bagno Elvira</h3><p class="dove">Lido a Marina di Pietrasanta, dal 1956</p>
+        <p>A: l'insegna dipinta di un bagno versiliese, con la pianta della spiaggia che è anche il listino per fila. B: lo stesso lido come beach club, con l'aperitivo che segue l'ora vera del tramonto, calcolata giorno per giorno.</p>
+        <p class="perche">B serve se la famiglia vuole alzare il prezzo medio e puntare sulla sera.</p>
+        <p class="rif">Riferimenti: Lido Villeggiatura (Belmond), Isolotto Beach Club (Stormfors).</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="04-relais.html"><img src="anteprime/04-relais.webp" alt="Anteprima del sito Palazzo Vetrani" width="960" height="600" loading="lazy"></a></div>
+        <h3>Palazzo Vetrani</h3><p class="dove">Relais a Bevagna, Umbria</p>
+        <p>La facciata disegnata come un rilievo su pietra rosa: ogni finestra è una camera, con metri, vista e prezzo.</p>
+        <p class="rif">Riferimenti: Casa Mon, Palazzo Seneca.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="05-hotel-montagna.html"><img src="anteprime/05-hotel-montagna.webp" alt="Anteprima del sito Ciasa Lersc" width="960" height="600" loading="lazy"></a></div>
+        <h3>Ciasa Lersc</h3><p class="dove">Hotel in Val Badia, 1.640 m</p>
+        <p>L'enrosadira sul Sasso della Croce. Inverno ed estate alla pari, prezzi per periodo, come arrivare senza auto.</p>
+        <p class="rif">Riferimenti: Forestis, Gran Ander, Quellenhof.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gruppo">
+    <h2>Cibo e vino</h2>
+    <p>Chi produce, chi cucina, chi vende al banco.</p>
+    <div class="griglia q4">
+      <div class="card">
+        <div class="thumbs"><a class="th" href="03-cantina.html"><img src="anteprime/03-cantina.webp" alt="Anteprima del sito Tenuta Sciarelle" width="960" height="600" loading="lazy"></a></div>
+        <h3>Tenuta Sciarelle</h3><p class="dove">Cantina sull'Etna nord</p>
+        <p>Il vulcano a curve di livello con le vigne alla loro quota, e le schede tecniche dei quattro vini.</p>
+        <p class="rif">Riferimenti: Cantine Bertani, Feudi di San Gregorio.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="06-frantoio.html"><img src="anteprime/06-frantoio.webp" alt="Anteprima del sito Frantoio Calìa" width="960" height="600" loading="lazy"></a></div>
+        <h3>Frantoio Calìa</h3><p class="dove">Frantoio a Bitonto</p>
+        <p>Le analisi dell'olio in chiaro e una sezione per chi porta le proprie olive, con la bolla di molitura.</p>
+        <p class="rif">Riferimento: Frantoio Cavalli.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="07-forno.html"><img src="anteprime/07-forno.webp" alt="Anteprima del sito Forno Ventura" width="960" height="600" loading="lazy"></a></div>
+        <h3>Forno Ventura</h3><p class="dove">Forno a Torino</p>
+        <p>Lo scaffale del pane e le infornate di oggi, con quella che sta per uscire calcolata sull'ora di Torino.</p>
+        <p class="rif">Riferimenti: The Olly, Forno Brisa.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="08-torrefazione.html"><img src="anteprime/08-torrefazione.webp" alt="Anteprima del sito Torrefazione Ancora" width="960" height="600" loading="lazy"></a></div>
+        <h3>Torrefazione Ancora</h3><p class="dove">Torrefazione e bar a Trieste</p>
+        <p>Le curve di tostatura delle tre miscele come grafico vero, e come si ordina un caffè a Trieste.</p>
+        <p class="rif">Riferimento: Caffè Milani.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="09-gelateria.html"><img src="anteprime/09-gelateria.webp" alt="Anteprima del sito Gelateria Lunetta" width="960" height="600" loading="lazy"></a></div>
+        <h3>Gelateria Lunetta</h3><p class="dove">Gelateria a Palermo</p>
+        <p>La vetrina vista dall'alto: i gusti di oggi, che cambiano con la stagione, e l'orario che dice se siete in tempo.</p>
+        <p class="rif">Riferimento: Burrocacao.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="11-pizzeria.html"><img src="anteprime/11-pizzeria.webp" alt="Anteprima del sito Pizzeria Ruoto" width="960" height="600" loading="lazy"></a></div>
+        <h3>Ruoto</h3><p class="dove">Pizzeria a Materdei, Napoli</p>
+        <p>Il manifesto: niente prenotazioni, come funziona la fila e quanto si aspetta per giorno e ora.</p>
+        <p class="rif">Senza un riferimento premiato: la categoria è scoperta.</p>
+      </div>
+      <div class="card due">
+        <div class="thumbs"><a class="th" href="10-ristorante-a.html"><img src="anteprime/10-ristorante-a.webp" alt="Anteprima del sito Nassa, variante menu" width="960" height="600" loading="lazy"><span><i>A</i> Il menu è la home</span></a><a class="th" href="10-ristorante-b.html"><img src="anteprime/10-ristorante-b.webp" alt="Anteprima del sito Nassa, variante sera" width="960" height="600" loading="lazy"><span><i>B</i> Sera</span></a></div>
+        <h3>Nassa</h3><p class="dove">Ristorante di pesce a Camogli</p>
+        <p>A: si apre sul menu di oggi con i prezzi, la prenotazione accanto, le facciate di Camogli in alto. B: la lampara di notte, il calendario del pescato mese per mese, chi cucina; il menu arriva dopo.</p>
+        <p class="perche">A per chi cerca dal telefono dove mangiare stasera, B per chi prenota settimane prima.</p>
+        <p class="rif">Riferimento: Da Pietro 1955.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gruppo">
+    <h2>Botteghe</h2>
+    <p>Mestieri fatti a mano.</p>
+    <div class="griglia q4">
+      <div class="card">
+        <div class="thumbs"><a class="th" href="12-sartoria.html"><img src="anteprime/12-sartoria.webp" alt="Anteprima del sito Sartoria Cennamo" width="960" height="600" loading="lazy"></a></div>
+        <h3>Sartoria Cennamo</h3><p class="dove">Sartoria su misura a Napoli</p>
+        <p>La flanella con il cartamodello tracciato a gesso; prove, ore di lavoro, tessuti, prezzi, trunk show.</p>
+        <p class="rif">Riferimenti: Garonzi, Ivan Toma.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="13-fioreria.html"><img src="anteprime/13-fioreria.webp" alt="Anteprima del sito Fioreria Malva" width="960" height="600" loading="lazy"></a></div>
+        <h3>Fioreria Malva</h3><p class="dove">Fioreria a Firenze</p>
+        <p>Il calendario dei fiori toscani, uno per mese, con il mese corrente in evidenza e cosa c'è oggi sul bancone.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="14-ceramiche.html"><img src="anteprime/14-ceramiche.webp" alt="Anteprima del sito Ceramiche Terrarossa" width="960" height="600" loading="lazy"></a></div>
+        <h3>Ceramiche Terrarossa</h3><p class="dove">Bottega di ceramica a Grottaglie</p>
+        <p>La parete di maioliche come sistema grafico; pezzi con misure e prezzi, piastrelle su commissione, corsi.</p>
+        <p class="rif">Riferimento: Mutina.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="15-barbiere.html"><img src="anteprime/15-barbiere.webp" alt="Anteprima del sito Barberia Ilario" width="960" height="600" loading="lazy"></a></div>
+        <h3>Barberia Ilario</h3><p class="dove">Barbiere a Bologna</p>
+        <p>Il listino è il sito. Le tre poltrone con il primo orario libero, e la prenotazione per barbiere.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gruppo">
+    <h2>Studi professionali</h2>
+    <p>La categoria con più spazio: nella ricerca nessun sito italiano di questo tipo risulta premiato, a parte un dentista.</p>
+    <div class="griglia">
+      <div class="card due">
+        <div class="thumbs"><a class="th" href="02-dentista-a.html"><img src="anteprime/02-dentista-a.webp" alt="Anteprima del sito Studio Dentistico Morandi, variante Metodo" width="960" height="600" loading="lazy"><span><i>A</i> Metodo</span></a><a class="th" href="02-dentista-b.html"><img src="anteprime/02-dentista-b.webp" alt="Anteprima del sito Studio Dentistico Morandi, variante Di famiglia" width="960" height="600" loading="lazy"><span><i>B</i> Di famiglia</span></a></div>
+        <h3>Studio Dentistico Morandi</h3><p class="dove">Dentista a Bergamo</p>
+        <p>A: l'odontogramma di un piano di cura con i prezzi, il percorso, il listino pubblicato. B: il cartoncino dell'appuntamento scritto a mano e una scala che va da "mi agito un po'" a "è da anni che non ci vado".</p>
+        <p class="perche">Stesse informazioni, ordine e voce diversi: A per chi sceglie come si sceglie un medico, B per chi ha paura.</p>
+        <p class="rif">Riferimento: Studio Brusco, Site of the Day 2023.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="17-commercialista.html"><img src="anteprime/17-commercialista.webp" alt="Anteprima del sito Studio Bassi Conti" width="960" height="600" loading="lazy"></a></div>
+        <h3>Studio Bassi Conti</h3><p class="dove">Commercialisti a Padova</p>
+        <p>Lo scadenzario fiscale con la prossima scadenza e i giorni che mancano; canoni mensili in tabella.</p>
+      </div>
+      <div class="card due">
+        <div class="thumbs"><a class="th" href="16-legale-a.html"><img src="anteprime/16-legale-a.webp" alt="Anteprima del sito Ferri Lanza, variante istituzionale" width="960" height="600" loading="lazy"><span><i>A</i> Istituzionale</span></a><a class="th" href="16-legale-b.html"><img src="anteprime/16-legale-b.webp" alt="Anteprima del sito Ferri Lanza, variante chiara" width="960" height="600" loading="lazy"><span><i>B</i> Chiaro</span></a></div>
+        <h3>Ferri Lanza</h3><p class="dove">Studio legale a Roma Prati</p>
+        <p>A: la pagina di un periodico giuridico, con il Palazzo di Giustizia inciso. B: si sceglie la situazione, "mi hanno licenziato", e compaiono passi, termini da non perdere e costi.</p>
+        <p class="perche">A per le imprese, B per i privati, sul modello del legal design.</p>
+        <p class="rif">Riferimento: il rebrand di BonelliErede.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="18-fisioterapia.html"><img src="anteprime/18-fisioterapia.webp" alt="Anteprima del sito Studio Adige Fisioterapia" width="960" height="600" loading="lazy"></a></div>
+        <h3>Studio Adige</h3><p class="dove">Fisioterapia a Verona</p>
+        <p>Il kinesio tape sulla figura porta al problema; poi il percorso, le tariffe, e quali macchine non servono.</p>
+      </div>
+      <div class="card due">
+        <div class="thumbs"><a class="th" href="19-architetti-a.html"><img src="anteprime/19-architetti-a.webp" alt="Anteprima del sito Arnò Vesco Architetti, variante indice" width="960" height="600" loading="lazy"><span><i>A</i> Indice</span></a><a class="th" href="19-architetti-b.html"><img src="anteprime/19-architetti-b.webp" alt="Anteprima del sito Arnò Vesco Architetti, variante monografia" width="960" height="600" loading="lazy"><span><i>B</i> Monografia</span></a></div>
+        <h3>Arnò Vesco Architetti</h3><p class="dove">Studio di architettura a Milano</p>
+        <p>A: il registro dei progetti, e la pianta che cambia passando sulle righe. B: un progetto per schermata, con assonometria, prospetto e sezione, da scorrere di lato.</p>
+        <p class="perche">A per chi conosce già lo studio e cerca un lavoro, B per chi deve essere convinto.</p>
+        <p class="rif">Riferimento: Giopato &amp; Coombes.</p>
+      </div>
+      <div class="card">
+        <div class="thumbs"><a class="th" href="20-veterinario.html"><img src="anteprime/20-veterinario.webp" alt="Anteprima del sito Ambulatorio Veterinario Brenta" width="960" height="600" loading="lazy"></a></div>
+        <h3>Ambulatorio Brenta</h3><p class="dove">Veterinario a Bassano del Grappa</p>
+        <p>Il numero delle urgenze sempre in alto, cosa fare subito, prezzi e calendario vaccinale del primo anno.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ricerca">
+  <div class="w rg">
+    <div>
+      <h2>Cosa dice la ricerca</h2>
+      <p style="color:var(--mute);margin:0">Siti italiani premiati o segnalati su Awwwards, Webby e WebAward, più i lavori degli studi che li firmano. Le note complete sono nella repository, in ricerca/riferimenti.md e ricerca/brief.md.</p>
+    </div>
+    <div>
+      <ol>
+        <li>I migliori hanno un'idea sola, presa dal luogo o dal mestiere: il vigneto, la pietra, il senso del luogo.</li>
+        <li>Le immagini sono commissionate, mai stock. Senza materiale proprio un sito curato resta generico.</li>
+        <li>Molti premiati nascondono orari, prezzi e menu sotto le animazioni: è lo spazio per fare meglio.</li>
+        <li>Cantine e hotel sono le categorie più premiate; lidi, pizzerie e studi professionali quasi non compaiono.</li>
+      </ol>
+      <ul class="fonti">
+        <li><a href="https://awwwards.com/sites/bertani">Cantine Bertani, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/feudi-di-san-gregorio">Feudi di San Gregorio, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/casa-mon">Casa Mon, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/studio-brusco-1">Studio Brusco, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/frantoio-cavalli">Frantoio Cavalli, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/the-olly">The Olly, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/caffe-milani">Caffè Milani, Awwwards</a></li>
+        <li><a href="https://www.awwwards.com/sites/da-pietro-1955">Da Pietro 1955, Awwwards</a></li>
+        <li><a href="https://winners.webbyawards.com/2020/websites-and-mobile-sites/general-websites-and-mobile-sites/architecture-art-design/112680/mutina-web-site">Mutina, Webby 2020</a></li>
+        <li><a href="https://webflow.com/made-in-webflow/website/isolotto">Isolotto Beach Club, Webflow</a></li>
+        <li><a href="https://www.belmond.com/lido-villeggiatura">Lido Villeggiatura, Belmond</a></li>
+        <li><a href="https://www.webaward.org/winner.asp?eid=32686">Le Sirenuse, WebAward 2016</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="w"><p class="piede">Ogni sito è un file HTML statico, senza librerie, con caratteri da Google Fonts. Funziona da 360 pixel in su.</p></div>
