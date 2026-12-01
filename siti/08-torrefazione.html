@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torrefazione Ancora, Trieste</title>
+<meta name="description" content="Torrefazione Ancora, Trieste dal 1931: tre miscele con le loro curve di tostatura, il bar a Cavana, come si ordina un caffè a Trieste.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quotidiano tecnico: da torrefattore, ma accogliente
+   IDEA il registro di tostatura: la curva della temperatura del chicco, minuto per minuto
+   PICTURE il grafico vero delle tre curve di tostatura, con il primo crack e la temperatura di scarico
+   COLOUR bianco, espresso #1d1410, rosso ciliegia di caffè #a3242c, blu Adriatico #23476b, crema #efe6da
+   TYPE IBM Plex Sans Condensed per i titoli, Plex Sans per il testo, Plex Mono solo nei dati del grafico
+   LAYOUT laptop: titolo a sinistra, grafico grande a destra a tutta altezza; telefono: titolo, grafico, pulsanti */
+:root{color-scheme:light;--bg:#fff;--ink:#1d1410;--mute:#62564f;--red:#a3242c;--blue:#23476b;--crema:#efe6da;--rule:#e6ded4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
+.logo{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;font-size:21px;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+nav{display:flex;gap:26px;align-items:center;font-weight:500;font-size:16px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:13px 20px;border-radius:3px}
+.btn:hover{background:var(--ink)}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.l:hover{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:stretch;padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px)}
+.hero>div:first-child{display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(42px,5vw,72px)}
+.hero p{font-size:19px;color:var(--mute);margin:20px 0 28px;max-width:38ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.fig{position:relative;min-height:470px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13px "IBM Plex Mono",monospace;fill:var(--mute)}
+.fig .nm{font:700 15px "IBM Plex Sans Condensed",sans-serif;fill:var(--ink)}
+.cap{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font:500 14px "IBM Plex Mono",monospace}
+.leg[hidden]{display:none}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(36px,4vw,56px);margin-bottom:14px}
+.lead{font-size:19px;color:var(--mute);max-width:58ch;margin:0 0 40px}
+.miscele{background:var(--crema)}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mx{background:#fff;padding:26px;display:flex;flex-direction:column}
+.mx h3{font-size:32px;display:flex;align-items:center;gap:10px}
+.mx h3 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mx .uso{color:var(--mute);margin:4px 0 16px;font-size:15.5px}
+.orig{list-style:none;margin:0 0 16px;padding:0;font-size:15.5px}
+.orig li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.orig b{font-weight:600;white-space:nowrap}
+.mx .note{margin:0 0 18px}
+.mx .pr{margin-top:auto;display:flex;gap:18px;font-weight:600}
+.mx .pr span{white-space:nowrap}
+.mx .pr small{font-weight:400;color:var(--mute)}
+.macin{margin-top:22px;color:var(--mute);font-size:15.5px}
+.lessico{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.voci{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px}
+.voci dt{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;font-size:28px;padding:14px 0;border-top:2px solid var(--ink);display:flex;align-items:center;gap:12px;white-space:nowrap}
+.voci dd{margin:0;padding:18px 0 14px;border-top:2px solid var(--ink);color:var(--mute)}
+.voci dd b{color:var(--ink);font-weight:600}
+.voci svg{width:30px;height:30px;flex:none}
+.bar{background:var(--ink);color:#eadfd2}
+.bar h2{color:#fff}
+.bar .lead{color:#c6b9ab}
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.bg div{border-top:1px solid #4c3f38;padding-top:16px}
+.bg h3{font-size:24px;color:#fff;margin-bottom:8px}
+.bg p{margin:0;color:#c6b9ab}
+.listino{list-style:none;margin:0;padding:0}
+.listino li{display:flex;justify-content:space-between;padding:5px 0;color:#c6b9ab;border-bottom:1px dotted #5a4c44}
+.listino b{color:#fff;font-weight:500}
+.abbo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.abbo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.abbo td,.abbo th{padding:14px 0;border-bottom:1px solid var(--rule);text-align:left}
+.abbo th{font-weight:500;color:var(--mute);font-size:15px}
+.abbo td:last-child,.abbo th:last-child{text-align:right;white-space:nowrap}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}
+.pp{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:#111;color:#fff;font:500 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;opacity:.88}
+@media (max-width:980px){nav a:not(.btn){display:none}.hero,.lessico,.abbo{grid-template-columns:minmax(0,1fr)}.mg,.bg{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}}
+@media (max-width:600px){.fig{min-height:320px}.voci dt{font-size:22px}.voci{gap:0 16px}.logo small{display:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="logo" href="#">Torrefazione Ancora<small>Trieste, dal 1931</small></a><nav><a href="#miscele">Miscele</a><a href="#ordinare">Come si ordina</a><a href="#bar">Il bar</a><a class="btn" href="#abbonamento">Abbonamento</a></nav></header>
+  <div class="hero">
+    <div>
+      <h1>Tostiamo a Trieste dal 1931, venti chili alla volta</h1>
+      <p>Una torrefazione e un bar a Cavana, a due passi dal mare. Tamburo a fuoco diretto, tostature lente, tre miscele e un monorigine del mese.</p>
+      <div class="cta"><a class="btn" href="#miscele">Le miscele</a><a class="btn l" href="#bar">Vieni al bar</a></div>
+    </div>
+    <div>
+      <div class="fig" id="fig" role="img" aria-label="Curve di tostatura delle tre miscele: temperatura del chicco nel tempo, con il primo crack a 196 gradi e la temperatura di scarico"><svg id="sv"></svg></div>
+      <p class="leg" id="leg" hidden><span style="color:#a3242c">● Cavana 214° a 12:20</span><span style="color:#8b7d73">● Bora 208° a 11:05</span><span style="color:#23476b">● Molo 203° a 9:45</span></p>
+      <p class="cap">Le curve vere delle tostature di questa settimana: temperatura del chicco, in gradi, minuto per minuto.</p>
+    </div>
+  </div>
+</div>
+
+<section class="miscele" id="miscele">
+  <div class="w">
+    <h2>Tre miscele</h2>
+    <p class="lead">Più a lungo resta nel tamburo dopo il primo crack, più il caffè è corposo e meno acido. Ogni miscela ha la sua curva, quella del grafico.</p>
+    <div class="mg">
+      <div class="mx"><h3><i style="background:#a3242c"></i>Cavana</h3><span class="uso">Espresso, al bar e a casa</span>
+        <ul class="orig"><li>Brasile, Cerrado Mineiro<b>50 %</b></li><li>India, Kaapi Royale robusta<b>30 %</b></li><li>Etiopia, Sidamo<b>20 %</b></li></ul>
+        <p class="note">Cacao amaro, nocciola tostata, crema spessa. È il caffè del nostro bar.</p>
+        <div class="pr"><span>250 g <small>8,50 €</small></span><span>1 kg <small>30 €</small></span></div></div>
+      <div class="mx"><h3><i style="background:#23476b"></i>Molo</h3><span class="uso">Moka e filtro</span>
+        <ul class="orig"><li>Etiopia, Yirgacheffe lavato<b>60 %</b></li><li>Colombia, Huila<b>40 %</b></li></ul>
+        <p class="note">Tostatura chiara. Agrumi, tè nero, un po' di gelsomino: provatelo prima senza zucchero.</p>
+        <div class="pr"><span>250 g <small>10 €</small></span><span>1 kg <small>36 €</small></span></div></div>
+      <div class="mx"><h3><i style="background:#8b7d73"></i>Bora</h3><span class="uso">Decaffeinato, per ogni metodo</span>
+        <ul class="orig"><li>Colombia, decaffeinato ad acqua<b>100 %</b></li></ul>
+        <p class="note">Decaffeinato senza solventi. Caramello, mandorla, nessun retrogusto amaro. Anche la sera.</p>
+        <div class="pr"><span>250 g <small>9 €</small></span><span>1 kg <small>33 €</small></span></div></div>
+    </div>
+    <p class="macin">In grani o macinato per espresso, moka, filtro o french press. Sul pacchetto c'è sempre la data di tostatura: dà il meglio tra il settimo e il trentesimo giorno.</p>
+  </div>
+</section>
+
+<section id="ordinare">
+  <div class="w lessico">
+    <div>
+      <h2>Come si ordina un caffè a Trieste</h2>
+      <p class="lead">Se chiedete "un caffè" vi capiamo. Ma qui il caffè ha un suo dialetto, e al banco si parla così.</p>
+    </div>
+    <dl class="voci">
+      <dt><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 10h15v6a7 7 0 0 1-15 0z" fill="#1d1410"/><path d="M21 12h2a3 3 0 0 1 0 6h-2.4" fill="none" stroke="#1d1410" stroke-width="1.6"/><path d="M3 25h21" stroke="#1d1410" stroke-width="1.6"/></svg>Nero</dt><dd><b>L'espresso.</b> In tazzina, senza niente.</dd>
+      <dt><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 10h15v6a7 7 0 0 1-15 0z" fill="#1d1410"/><path d="M6 10h15v3H6z" fill="#efe6da"/><path d="M21 12h2a3 3 0 0 1 0 6h-2.4" fill="none" stroke="#1d1410" stroke-width="1.6"/><path d="M3 25h21" stroke="#1d1410" stroke-width="1.6"/></svg>Capo</dt><dd><b>Il macchiato.</b> Espresso con latte montato, in tazzina. Altrove lo chiamereste cappuccino piccolo.</dd>
+      <dt><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 6h12l-2 19h-8z" fill="#efe6da" stroke="#1d1410" stroke-width="1.6"/><path d="M10.2 14h9.6l-1 11h-7.6z" fill="#1d1410"/></svg>Capo in b</dt><dd><b>Il macchiato nel bicchierino di vetro.</b> La "b" sta per bicchiere. È il più ordinato in città.</dd>
+      <dt><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 10h15v6a7 7 0 0 1-15 0z" fill="#1d1410"/><circle cx="13.5" cy="11.5" r="2.4" fill="#efe6da"/><path d="M21 12h2a3 3 0 0 1 0 6h-2.4" fill="none" stroke="#1d1410" stroke-width="1.6"/><path d="M3 25h21" stroke="#1d1410" stroke-width="1.6"/></svg>Gocciato</dt><dd><b>Espresso con una goccia di schiuma</b> al centro, niente di più.</dd>
+      <dt><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 5h16l-2 20H9z" fill="#efe6da" stroke="#1d1410" stroke-width="1.6"/><path d="M8.4 18h13.2l-.7 7H9.1z" fill="#1d1410"/></svg>Caffelatte</dt><dd><b>Tanto latte e poco caffè</b>, nel bicchiere alto. Per il decaffeinato basta aggiungere "deca": capo deca, nero deca.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="bar" id="bar">
+  <div class="w">
+    <h2>Il bar, a Cavana</h2>
+    <p class="lead">Sei metri di bancone in legno, nessun tavolino dentro, due fuori quando non soffia la bora.</p>
+    <div class="bg">
+      <div><h3>Orari</h3><p>Dal lunedì al venerdì 7:00–20:00<br>Sabato 8:00–14:00<br>Domenica chiuso</p></div>
+      <div><h3>Al banco</h3><ul class="listino"><li>Nero<b>1,30 €</b></li><li>Capo, capo in b<b>1,40 €</b></li><li>Caffelatte<b>1,80 €</b></li><li>Monorigine del mese, filtro<b>3,50 €</b></li></ul></div>
+      <div><h3>Tostatura aperta</h3><p>Il giovedì alle 17 tostiamo una partita davanti a chi vuole vederla. Ingresso libero, dieci posti, basta scriverci.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="abbonamento">
+  <div class="w abbo">
+    <div>
+      <h2>Abbonamento</h2>
+      <p class="lead" style="margin-bottom:24px">Il caffè arriva a casa entro tre giorni dalla tostatura. Si sospende o si cambia miscela con un'email, senza vincoli.</p>
+      <a class="btn" href="#abbonamento">Attiva l'abbonamento</a>
+    </div>
+    <div style="overflow-x:auto"><table>
+      <tr><th>Quantità</th><th>Ogni</th><th>Al mese</th></tr>
+      <tr><td>500 g</td><td>4 settimane</td><td>16 €</td></tr>
+      <tr><td>1 kg</td><td>4 settimane</td><td>28 €</td></tr>
+      <tr><td>1 kg</td><td>2 settimane</td><td>54 €</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<footer><div class="w"><span>Torrefazione Ancora, piazzetta della Torretta 3, 34121 Trieste</span><span>+39 040 000 1931, caffe@torrefazioneancora.it</span><span>P.IVA 00000000000. Sito di esempio: attività inventata.</span></div></footer>
+<a class="pp" href="index.html">&larr; Tutte le proposte · Torrefazione</a>
+<script>
+{
+  const box=document.getElementById('fig'),s=document.getElementById('sv');
+  const curve=[{n:'Cavana',c:'#a3242c',ch:190,tp:95,tpT:88,k:.0026,drop:740,dt:214,w:3.4},{n:'Bora',c:'#8b7d73',ch:200,tp:85,tpT:94,k:.0036,drop:665,dt:208,w:2.4},{n:'Molo',c:'#23476b',ch:210,tp:75,tpT:98,k:.0048,drop:585,dt:203,w:2.4}];
+  const bt=(t,c)=>{if(t<=c.tp){const u=t/c.tp;return c.ch-(c.ch-c.tpT)*(1-(1-u)**2.2)}const u=(1-Math.exp(-c.k*(t-c.tp)))/(1-Math.exp(-c.k*(c.drop-c.tp)));return c.tpT+(c.dt-c.tpT)*u};
+  const mmss=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+  const draw=()=>{const W=box.clientWidth,H=box.clientHeight,small=W<560,m={l:40,r:small?12:120,t:18,b:30};
+    const X=t=>m.l+t/780*(W-m.l-m.r),Y=v=>m.t+(1-(v-80)/(222-80))*(H-m.t-m.b);
+    let o='';
+    for(let v=100;v<=220;v+=40){o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6ded4"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}°</text>`}
+    for(let t=0;t<=780;t+=small?240:120){o+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle">${t/60} min</text>`}
+    o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(196)}" y2="${Y(196)}" stroke="#1d1410" stroke-dasharray="4 5"/><text x="${X(30)}" y="${Y(196)-8}" style="fill:#1d1410">primo crack, 196°</text>`;
+    curve.slice().reverse().forEach(c=>{const raw=[];for(let t=0;t<=c.drop;t+=5)raw.push(bt(t,c));const sm=raw.map((v,i)=>{if(i<2||i>raw.length-3)return v;let a=0,n=0;for(let j=Math.max(0,i-5);j<=Math.min(raw.length-1,i+5);j++){a+=raw[j];n++}return a/n});let d='';sm.forEach((v,i)=>{d+=(i?'L':'M')+X(i*5).toFixed(1)+' '+Y(v).toFixed(1)});
+      o+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="${c.w}" stroke-linejoin="round"/><circle cx="${X(c.drop)}" cy="${Y(c.dt)}" r="4.5" fill="${c.c}"/>`});
+    curve.forEach((c,j)=>{const ex=X(c.drop),ey=Y(c.dt);
+      if(small){return}
+      const lx=W-m.r+14,ly=Y(222)+14+j*46;
+      o+=`<path d="M${ex+5} ${ey}L${lx-24} ${ey}L${lx-6} ${ly-5}" fill="none" stroke="${c.c}" stroke-width="1"/><text class="nm" x="${lx}" y="${ly}" style="fill:${c.c}">${c.n}</text><text x="${lx}" y="${ly+16}">${c.dt}° a ${mmss(c.drop)}</text>`});
+    o+=`<text x="${X(100)+8}" y="${Y(88)+4}">punto di minimo</text>`;
+    s.innerHTML=o;document.getElementById('leg').hidden=!small};
+  const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
